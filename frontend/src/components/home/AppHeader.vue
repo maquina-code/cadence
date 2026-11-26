@@ -12,6 +12,7 @@
 			<Logo
 				width="164"
 				height="48"
+				show-name
 			/>
 		</RouterLink>
 

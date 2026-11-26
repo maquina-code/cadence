@@ -4,6 +4,12 @@ import { useColorScheme } from '@/composables/useColorScheme'
 
 import logoUrl from '@/assets/logo-cgear.png'
 
+withDefaults(defineProps<{
+	showName?: boolean,
+}>(), {
+	showName: false,
+})
+
 const { isDark } = useColorScheme()
 
 const CustomLogo = computed(() => {
@@ -19,7 +25,7 @@ const CustomLogo = computed(() => {
 </script>
 
 <template>
-	<div>
+	<div :class="{ 'logo-with-name': showName }">
 		<img
 			v-if="!CustomLogo"
 			:src="logoUrl"
@@ -32,6 +38,11 @@ const CustomLogo = computed(() => {
 			alt="Cadence"
 			class="logo"
 		>
+		<span
+			v-if="showName"
+			class="app-name"
+			aria-hidden="true"
+		>Cadence</span>
 	</div>
 </template>
 
@@ -40,5 +51,21 @@ const CustomLogo = computed(() => {
 	color: var(--logo-text-color);
 	max-inline-size: 168px;
 	max-block-size: 48px;
+}
+
+.logo-with-name {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+}
+
+.app-name {
+	color: var(--logo-text-color);
+	font-family: $vikunja-font;
+	font-size: 1.5rem;
+	font-weight: 700;
+	letter-spacing: -.02em;
+	line-height: 1;
+	white-space: nowrap;
 }
 </style>

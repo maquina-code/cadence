@@ -38,4 +38,12 @@ describe('Logo.vue', () => {
 
 		expect(wrapper.find('img').attributes('src')).toBe('https://example.com/logo.png')
 	})
+
+	it('renders the app name only when showName is set', () => {
+		expect(mount(Logo).find('.app-name').exists()).toBe(false)
+
+		const wrapper = mount(Logo, {props: {showName: true}})
+
+		expect(wrapper.find('.app-name').text()).toBe('Cadence')
+	})
 })
