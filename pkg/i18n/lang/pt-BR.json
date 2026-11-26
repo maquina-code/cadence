@@ -1,1 +1,203 @@
-{}
+{
+    "notifications": {
+        "greeting": "Olá, %[1]s,",
+        "email_confirm": {
+            "subject": "%[1]s, confirme seu endereço de email no Cadence",
+            "subject_new": "%[1]s + Cadence = <3",
+            "welcome":  "Boas-vindas ao Cadence!",
+            "confirm": "Para confirmar seu endereço de email, clique no link abaixo:"
+        },
+        "email_change": {
+            "subject": "Foi solicitada a alteração do email da sua conta Cadence",
+            "requested": "Alguém solicitou a alteração do endereço de email da sua conta para %[1]s. Seu endereço atual continua ativo até que o novo seja confirmado.",
+            "warning": "Se não foi você, altere sua senha imediatamente e cancele a alteração pendente nas configurações da sua conta."
+        },
+        "identity": {
+            "linked": {
+                "subject": "%[1]s foi vinculado à sua conta Cadence",
+                "message": "Sua conta %[1]s foi vinculada à sua conta Cadence em %[2]s. Agora você pode entrar com ela.",
+                "warning": "Se não foi você, altere sua senha imediatamente e depois desvincule-a nas configurações da sua conta."
+            }
+        },
+        "password": {
+            "changed": {
+                "subject": "Sua senha no Cadence foi alterada",
+                "success": "A senha da sua conta foi alterada com sucesso.",
+                "warning": "Se não foi você, alguém pode ter comprometido sua conta. Nesse caso, entre em contato com o administrador do seu servidor."
+            },
+            "reset": {
+                "subject": "Redefina sua senha no Cadence",
+                "instructions": "Para redefinir sua senha, clique no link abaixo:",
+                "valid_duration": "Este link é válido por 24 horas."
+            }
+        },
+        "totp": {
+            "invalid": {
+                "subject": "Alguém tentou entrar na sua conta Cadence, mas não conseguiu",
+                "message": "Alguém tentou entrar na sua conta com o usuário e a senha corretos, mas com um código TOTP errado.",
+                "warning": "**Se não foi você, outra pessoa conhece sua senha. Defina uma nova imediatamente!**"
+            },
+            "account_locked": {
+                "subject": "Desativamos sua conta no Cadence",
+                "message": "Alguém tentou entrar com suas credenciais, mas não informou um código TOTP válido.",
+                "disabled": "Após 10 tentativas sem sucesso, desativamos sua conta e redefinimos sua senha. Para definir uma nova, siga as instruções do email de redefinição que acabamos de enviar.",
+                "reset_instructions": "Se você não recebeu o email com as instruções de redefinição, pode solicitar um novo a qualquer momento em [%[1]s](%[2]s)."
+            }
+        },
+        "login": {
+            "failed": {
+                "subject": "Alguém tentou entrar na sua conta Cadence, mas errou a senha",
+                "message": "Alguém tentou entrar na sua conta com a senha errada três vezes seguidas.",
+                "warning": "Se não foi você, pode ser alguém tentando invadir sua conta.",
+                "enhance_security": "Para aumentar a segurança da sua conta, você pode definir uma senha mais forte ou ativar a autenticação TOTP nas configurações:"
+            },
+            "account_locked": {
+                "message": "Alguém tentou entrar na sua conta com a senha errada muitas vezes seguidas."
+            }
+        },
+        "account": {
+            "deletion": {
+                "confirm": {
+                    "subject": "Confirme a exclusão da sua conta Cadence",
+                    "request": "Você solicitou a exclusão da sua conta. Para confirmar, clique no link abaixo:",
+                    "valid_duration": "Este link é válido por 24 horas.",
+                    "schedule_info": "Após a confirmação, agendaremos a exclusão da sua conta para daqui a três dias e enviaremos outro email antes disso.",
+                    "consequences": "Se você prosseguir com a exclusão da sua conta, removeremos todos os projetos e tarefas que você criou. Tudo o que você compartilhou com outro usuário ou equipe passará a pertencer a eles.",
+                    "changed_mind": "Se você não solicitou a exclusão ou mudou de ideia, basta ignorar este email."
+                },
+                "scheduled": {
+                    "subject_days": "Sua conta Cadence será excluída em %[1]s dias",
+                    "subject_tomorrow": "Sua conta Cadence será excluída amanhã",
+                    "request_reminder": "Você solicitou recentemente a exclusão da sua conta Cadence.",
+                    "deletion_time_days": "Excluiremos sua conta em %[1]s dias.",
+                    "deletion_time_tomorrow": "Excluiremos sua conta amanhã.",
+                    "changed_mind": "Se mudou de ideia, clique no link abaixo para cancelar a exclusão e siga as instruções:"
+                },
+                "completed": {
+                    "subject": "Sua conta Cadence foi excluída",
+                    "confirmation": "Conforme solicitado, excluímos sua conta Cadence.",
+                    "permanent": "Esta exclusão é permanente. Se você não fez um backup e precisa dos seus dados de volta, fale com o seu administrador."
+                }
+            }
+        },
+        "task": {
+            "reminder": {
+                "subject": "Lembrete de \"%[1]s\" (%[2]s)",
+                "message": "Este é um lembrete da tarefa \"%[1]s\" (%[2]s)."
+            },
+            "comment": {
+                "subject": "Re: %[1]s (%[2]s)",
+                "mentioned_subject": "%[1]s mencionou você em um comentário em \"%[2]s\" (%[3]s)"
+            },
+            "assigned": {
+                "subject_to_assignee": "Você foi atribuído a \"%[1]s\" (%[2]s)",
+                "message_to_assignee": "%[1]s atribuiu você a \"%[2]s\".",
+                "subject_to_others": "\"%[1]s\" (%[2]s) foi atribuída a %[3]s",
+                "message_to_others": "%[1]s atribuiu esta tarefa a %[2]s.",
+                "subject_to_others_self": "\"%[1]s\" (%[2]s) foi atribuída por %[3]s a si mesmo",
+                "message_to_others_self": "%[1]s atribuiu esta tarefa a si mesmo."
+            },
+            "deleted": {
+                "subject": "\"%[1]s\" (%[2]s) foi excluída",
+                "message": "%[1]s excluiu a tarefa \"%[2]s\" (%[3]s)"
+            },
+            "created": {
+                "subject": "\"%[1]s\" (%[2]s) foi criada",
+                "message": "%[1]s criou a tarefa \"%[2]s\" (%[3]s)"
+            },
+            "mentioned": {
+                "subject_new": "%[1]s mencionou você em uma nova tarefa \"%[2]s\" (%[3]s)",
+                "subject": "%[1]s mencionou você na tarefa \"%[2]s\" (%[3]s)"
+            },
+            "overdue": {
+                "subject": "A tarefa \"%[1]s\" (%[2]s) está atrasada",
+                "message": "Este é um lembrete da tarefa \"%[1]s\" (%[2]s), que está atrasada %[3]s e ainda não foi concluída.",
+                "multiple_subject": "Suas tarefas atrasadas",
+                "multiple_message": "Você tem tarefas atrasadas:",
+                "assigned_heading": "Atribuídas a você",
+                "followed_heading": "Tarefas que você acompanha",
+                "overdue_since": "há %[1]s",
+                "overdue_now": "agora",
+                "overdue": "atrasada %[1]s"
+            }
+        },
+        "project": {
+            "created": "%[1]s criou o projeto \"%[2]s\""
+        },
+        "team": {
+            "member_added": {
+                "subject": "%[1]s adicionou você à equipe \"%[2]s\" no Cadence",
+                "message": "%[1]s acabou de adicionar você à equipe %[2]s no Cadence."
+            }
+        },
+        "data_export": {
+            "ready": {
+                "subject": "Sua exportação de dados do Cadence está pronta",
+                "message": "Sua exportação de dados do Cadence está pronta para download. Clique no botão abaixo para baixá-la:",
+                "availability": "O download ficará disponível pelos próximos 7 dias."
+            }
+        },
+        "migration": {
+            "done": {
+                "subject": "A migração de %[1]s para o Cadence foi concluída",
+                "imported": "O Cadence importou todas as listas/projetos, tarefas, notas, lembretes e arquivos de %[1]s aos quais você tem acesso.",
+                "have_fun": "Aproveite seus novos (velhos) projetos!"
+            },
+            "failed": {
+                "subject": "A migração de %[1]s para o Cadence falhou",
+                "message": "Parece que a mudança de %[1]s não saiu como planejado desta vez.",
+                "retry": "Mas não se preocupe! Tente de novo, começando da mesma forma que antes. Às vezes esses problemas acontecem por falhas do lado de %[1]s, e tentar novamente costuma resolver.",
+                "error": "Encontramos um pequeno erro no caminho: `%[2]s`.",
+                "report": "Por favor, avise-nos sobre isso [no fórum](https://community.vikunja.io/) ou em qualquer um dos canais habituais para que possamos investigar o motivo da falha.",
+                "working_on_it": "Já estamos de olho nessa mensagem de erro e vamos resolvê-la em breve."
+            }
+        },
+        "api_token": {
+            "expiring": {
+                "week": {
+                    "subject": "Seu token de API \"%[1]s\" expira em breve",
+                    "message": "Seu token de API \"%[1]s\" expira em %[2]s (em %[3]s). Se ainda precisar dele, crie um novo token antes que expire."
+                },
+                "day": {
+                    "subject": "Seu token de API \"%[1]s\" expira amanhã",
+                    "message": "Seu token de API \"%[1]s\" expira em %[2]s (em %[3]s). Se ainda precisar dele, crie um novo token antes que expire."
+                },
+                "action": "Gerenciar tokens de API"
+            }
+        },
+        "common": {
+            "have_nice_day": "Tenha um ótimo dia!",
+            "copy_url": "Se o botão acima não funcionar, copie o link abaixo e cole na barra de endereço do seu navegador:",
+            "actions": {
+                "open_task": "Abrir tarefa no Cadence",
+                "open_vikunja": "Abrir o Cadence",
+                "open_project": "Abrir projeto",
+                "open_team": "Abrir equipe",
+                "download": "Baixar",
+                "reset_password": "Redefinir sua senha",
+                "go_to_settings": "Ir para as configurações",
+                "confirm_email": "Confirmar seu endereço de email",
+                "abort_deletion": "Cancelar a exclusão",
+                "confirm_account_deletion": "Confirmar a exclusão da minha conta",
+                "change_notification_settings_link": "Você pode alterar suas configurações de notificação [aqui](%[1]s).",
+                "left_comment": "%[1]s deixou um comentário",
+                "mentioned_you_comment": "%[1]s mencionou você em um comentário",
+                "mentioned_you": "%[1]s mencionou você",
+                "mentioned_you_new_task": "%[1]s mencionou você em uma nova tarefa"
+            }
+        }
+    },
+    "time": {
+        "since_years": "um ano|%[1]d anos",
+        "since_weeks": "uma semana|%[1]d semanas",
+        "since_days": "um dia|%[1]d dias",
+        "since_hours": "uma hora|%[1]d horas",
+        "since_minutes": "um minuto|%[1]d minutos",
+        "list_last_separator": "e"
+    },
+    "feeds": {
+        "notifications": {
+            "title": "Notificações do Cadence para %[1]s"
+        }
+    }
+}
