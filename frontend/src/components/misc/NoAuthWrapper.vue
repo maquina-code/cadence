@@ -117,32 +117,11 @@ useTitle(() => title.value)
 	}
 
 	@media screen and (min-width: $tablet) {
-		background: url("@/assets/no-auth-image.jpg") no-repeat bottom/cover;
+		background: url("@/assets/no-auth-image.webp") no-repeat bottom/cover;
 		position: relative;
 
 		&.has-message {
 			justify-content: space-between;
-		}
-
-		// Darken mainly the lower part of the photo where the white heading sits so
-		// the text keeps a reliable contrast ratio across the whole image.
-		&::before {
-			content: "";
-			position: absolute;
-			inset-block-start: 0;
-			inset-inline-start: 0;
-			inset-inline-end: 0;
-			inset-block-end: 0;
-			background-image: linear-gradient(
-				to top,
-				rgba(0, 0, 0, 0.7) 0%,
-				rgba(0, 0, 0, 0.4) 35%,
-				rgba(0, 0, 0, 0.15) 100%
-			);
-		}
-
-		> * {
-			position: relative;
 		}
 	}
 }
@@ -172,5 +151,9 @@ useTitle(() => title.value)
 .image-title {
 	color: hsl(0deg, 0%, 100%);
 	font-size: 2.5rem;
+	// Keeps the white heading readable on top of the photo without darkening it.
+	text-shadow:
+		0 1px 2px rgba(0, 0, 0, 0.6),
+		0 2px 12px rgba(0, 0, 0, 0.45);
 }
 </style>
