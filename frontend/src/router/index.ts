@@ -69,6 +69,8 @@ const router = createRouter({
 			component: Login,
 			meta: {
 				title: 'user.auth.login',
+				heading: 'misc.welcomeBack',
+				lead: 'user.auth.loginLead',
 			},
 		},
 		{

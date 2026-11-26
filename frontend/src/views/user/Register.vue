@@ -94,7 +94,7 @@
 			<XButton
 				id="register-submit"
 				:loading="isLoading"
-				class="mie-2"
+				class="is-fullwidth"
 				:disabled="!everythingValid"
 				@click="submit"
 			>
@@ -111,7 +111,7 @@
 				<strong class="is-uppercase">{{ $t('demo.everythingWillBeDeleted') }}</strong>
 			</Message>
 
-			<p class="mbs-2">
+			<p class="mbs-4 has-text-centered">
 				{{ $t('user.auth.alreadyHaveAnAccount') }}
 				<RouterLink
 					:to="{ name: 'user.login' }"

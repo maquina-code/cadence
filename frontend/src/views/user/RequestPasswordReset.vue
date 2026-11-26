@@ -37,10 +37,9 @@
 				autocomplete="email"
 			/>
 
-			<div class="is-flex">
+			<div class="reset-actions">
 				<XButton
 					type="submit"
-					class="mie-2"
 					:loading="passwordResetMutation.isPending.value"
 				>
 					{{ $t('user.auth.resetPasswordAction') }}
@@ -81,3 +80,10 @@ async function requestPasswordReset() {
 	}
 }
 </script>
+
+<style lang="scss" scoped>
+.reset-actions {
+	display: grid;
+	gap: .625rem;
+}
+</style>

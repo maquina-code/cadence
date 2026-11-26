@@ -38,19 +38,10 @@
 				@focusout="validateUsernameField()"
 			/>
 			<div class="field">
-				<div class="label-with-link">
-					<label
-						class="label"
-						for="password"
-					>{{ $t('user.auth.password') }}</label>
-					<RouterLink
-						v-if="localAuthEnabled"
-						:to="{ name: 'user.password-reset.request' }"
-						class="reset-password-link"
-					>
-						{{ $t('user.auth.forgotPassword') }}
-					</RouterLink>
-				</div>
+				<label
+					class="label"
+					for="password"
+				>{{ $t('user.auth.password') }}</label>
 				<Password
 					v-model="password"
 					:validate-initially="validatePasswordInitially"
@@ -71,20 +62,33 @@
 				inputmode="numeric"
 				@keyup.enter="submit"
 			/>
-			<FormCheckbox
-				v-model="rememberMe"
-				:label="$t('user.auth.remember')"
-			/>
+			<div class="login-options">
+				<!-- Wrapped so the checkbox stays a last child and keeps its own bottom margin off. -->
+				<div>
+					<FormCheckbox
+						v-model="rememberMe"
+						:label="$t('user.auth.remember')"
+					/>
+				</div>
+				<RouterLink
+					v-if="localAuthEnabled"
+					:to="{ name: 'user.password-reset.request' }"
+					class="reset-password-link"
+				>
+					{{ $t('user.auth.forgotPassword') }}
+				</RouterLink>
+			</div>
 
 			<XButton
 				:loading="isLoading"
+				class="is-fullwidth"
 				@click="submit"
 			>
 				{{ $t('user.auth.login') }}
 			</XButton>
 			<p
 				v-if="registrationEnabled"
-				class="mbs-2"
+				class="login-register"
 			>
 				{{ $t('user.auth.noAccountYet') }}
 				<RouterLink
@@ -99,13 +103,14 @@
 
 		<div
 			v-if="!isDesktop && hasOpenIdProviders"
-			class="mbs-4"
+			class="login-providers"
+			:class="{'has-divider': localAuthEnabled || ldapAuthEnabled}"
 		>
 			<XButton
 				v-for="(p, k) in openidConnect.providers"
 				:key="k"
 				variant="secondary"
-				class="is-fullwidth mbs-2"
+				class="is-fullwidth"
 				@click="redirectToProvider(p)"
 			>
 				{{ $t('user.auth.loginWith', {provider: p.name}) }}
@@ -251,22 +256,63 @@ async function submit() {
 </script>
 
 <style lang="scss" scoped>
+.login-options {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .5rem 1rem;
+	margin-block: 1.25rem 1.5rem;
+	font-size: .875rem;
+
+	// Drawn by hand: the native box ignores the app's dark theme and stays white.
+	:deep(input[type='checkbox']) {
+		appearance: none;
+		flex: none;
+		inline-size: 1.125rem;
+		block-size: 1.125rem;
+		margin: 0;
+		border: 1.5px solid var(--grey-500);
+		border-radius: .3125rem;
+		background: var(--white) center / .75rem no-repeat;
+		transition: background-color $transition, border-color $transition;
+
+		&:hover {
+			border-color: var(--primary);
+		}
+
+		&:checked {
+			border-color: var(--primary);
+			background-color: var(--primary);
+			background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l3 3 6-6.6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+		}
+	}
+}
+
 .reset-password-link {
-	display: inline-block;
+	font-weight: 600;
+}
+
+.login-register {
+	margin-block-start: 1.5rem;
+	text-align: center;
+	color: var(--text-muted);
 }
 
 // Underline links sitting inside body text so they're not distinguished by color alone
 .inline-link {
+	font-weight: 600;
 	text-decoration: underline;
 }
 
-.label-with-link {
-	display: flex;
-	justify-content: space-between;
-	margin-block-end: .5rem;
+.login-providers {
+	display: grid;
+	gap: .625rem;
 
-	.label {
-		margin-block-end: 0;
+	&.has-divider {
+		margin-block-start: 1.75rem;
+		padding-block-start: 1.75rem;
+		border-block-start: 1px solid var(--grey-200);
 	}
 }
 </style>
