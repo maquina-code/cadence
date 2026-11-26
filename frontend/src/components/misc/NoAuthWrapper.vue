@@ -68,7 +68,8 @@ const props = withDefaults(
 
 const isDesktop = isDesktopApp()
 const hasStoredApiUrl = isDesktop && localStorage.getItem('API_URL') !== null
-const shouldShowApiConfig = computed(() => props.showApiConfig && (!isDesktop || hasStoredApiUrl))
+// Web users reach the server they loaded the page from; only the desktop app needs to switch servers here.
+const shouldShowApiConfig = computed(() => props.showApiConfig && hasStoredApiUrl)
 
 const configStore = useConfigStore()
 const motd = computed(() => configStore.motd)
