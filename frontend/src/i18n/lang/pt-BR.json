@@ -1,13 +1,36 @@
 {
-  "404": {
-    "title": "Não encontrado",
-    "text": "A página que você solicitou não existe."
-  },
   "home": {
     "welcomeNight": "Boa noite, {username}!",
+    "welcomeNightOwl": "Olá, coruja noturna {username}",
+    "welcomeNightBurning": "Virando a noite, {username}?",
+    "welcomeNightQuiet": "Horas tranquilas, {username}",
+    "welcomeNightLate": "Já é tarde, {username}",
+    "welcomeNightMoonlit": "Planejando ao luar, {username}?",
     "welcomeMorning": "Bom dia, {username}!",
+    "welcomeMorningHey": "Olá {username}, pronto para começar?",
+    "welcomeMorningFresh": "Um novo começo, {username}",
+    "welcomeMorningCoffee": "Café e tarefas, {username}?",
+    "welcomeMorningRise": "Acorde e planeje, {username}",
+    "welcomeMorningBack": "Bem-vindo de volta, {username}",
+    "welcomeMondayFresh": "Semana nova, {username}",
+    "welcomeTuesday": "Boa terça-feira, {username}",
+    "welcomeWednesdayMid": "Já é meio da semana, {username}",
+    "welcomeThursday": "Quase lá, {username}",
+    "welcomeFridayPush": "Reta final da sexta, {username}?",
+    "welcomeSaturday": "Modo fim de semana, {username}",
+    "welcomeSundaySession": "Sessão de domingo, {username}?",
     "welcomeDay": "Olá, {username}!",
+    "welcomeDayBack": "De volta à ação, {username}",
+    "welcomeDayFocus": "Vamos focar, {username}",
+    "welcomeDayKeepGoing": "Continue assim, {username}",
+    "welcomeDayWhatsNext": "Qual é a próxima, {username}?",
+    "welcomeDayGood": "Boa tarde, {username}",
     "welcomeEvening": "Boa noite, {username}!",
+    "welcomeEveningWind": "Desacelerando, {username}?",
+    "welcomeEveningReturns": "{username} está de volta",
+    "welcomeEveningWrap": "Hora de encerrar, {username}?",
+    "welcomeEveningOneMore": "Mais uma coisa, {username}?",
+    "welcomeEveningStill": "Ainda por aqui, {username}?",
     "lastViewed": "Visto por último",
     "addToHomeScreen": "Adicione este aplicativo à sua tela inicial para um acesso mais rápido e melhor experiência.",
     "goToOverview": "Ir para Visão Geral",
@@ -21,10 +44,15 @@
     "everythingWillBeDeleted": "Tudo será excluído periodicamente!",
     "accountWillBeDeleted": "Sua conta será excluída, incluindo todos os projetos, tarefas e anexos que você possa criar."
   },
+  "404": {
+    "title": "Não encontrado",
+    "text": "A página que você solicitou não existe."
+  },
   "ready": {
     "loading": "Cadence está carregando…",
     "errorOccured": "Ocorreu um erro:",
     "checkApiUrl": "Por favor, verifique se a URL da API está correta.",
+    "rateLimited": "O servidor recebeu requisições demais. Aguarde um momento e recarregue a página.",
     "noApiUrlConfigured": "Nenhuma URL de API foi configurada. Por favor, defina uma abaixo:"
   },
   "offline": {
@@ -39,9 +67,11 @@
       "email": "Endereço de e-mail",
       "emailPlaceholder": "por exemplo, frederic{'@'}vikunja.io",
       "password": "Senha",
+      "passwordPlaceholder": "Sua senha",
       "forgotPassword": "Esqueceu sua senha?",
       "resetPassword": "Redefinir sua senha",
       "resetPasswordAction": "Envie-me um link para redefinir a senha",
+      "resetPasswordSuccess": "Verifique sua caixa de entrada! Você deve ter recebido um e-mail com instruções para redefinir sua senha.",
       "confirmEmailSuccess": "Você confirmou com sucesso seu e-mail! Você pode fazer o login agora.",
       "totpTitle": "Código de Autenticação de Dois Fatores",
       "totpPlaceholder": "ex. 123456",
@@ -50,51 +80,192 @@
       "loginWith": "Faça o login com {provider}",
       "authenticating": "Autenticando…",
       "openIdStateError": "O Estado não se iguala, recusando-se a continuar!",
+      "openIdGeneralError": "Ocorreu um erro ao autenticar com o serviço de terceiros.",
+      "openIdTotpRequired": "Sua conta exige autenticação de dois fatores. Informe seu código TOTP e entre novamente.",
+      "openIdTotpSubmit": "Continuar",
+      "oauthMissingParams": "Parâmetros OAuth obrigatórios ausentes: {params}",
+      "oauthRedirectedToApp": "Você foi redirecionado para o aplicativo. Agora você pode fechar esta aba.",
+      "desktopTryDemo": "Experimentar a demonstração",
+      "desktopCustomServer": "URL do servidor personalizado",
+      "desktopCustomServerDescription": "Informe a URL do seu servidor Cadence para começar.",
+      "desktopWaitingForAuth": "Aguardando autenticação…",
+      "desktopOAuthError": "Falha na autenticação: {error}",
       "logout": "Sair",
       "emailInvalid": "Por favor, insira um endereço de e-mail válido.",
       "usernameRequired": "Por favor, insira um nome de usuário.",
+      "usernameMustNotContainSpace": "O nome de usuário não pode conter espaços.",
+      "usernameMustNotLookLikeUrl": "O nome de usuário não pode parecer uma URL.",
       "passwordRequired": "Por favor, insira uma senha.",
+      "passwordNotMin": "A senha deve ter pelo menos 8 caracteres.",
+      "passwordNotMax": "A senha deve ter no máximo 72 caracteres.",
       "showPassword": "Exibir senha",
       "hidePassword": "Ocultar senha",
       "noAccountYet": "Não possui uma conta ainda?",
       "alreadyHaveAnAccount": "Já possui uma conta?",
-      "remember": "Permanecer conectado"
+      "remember": "Permanecer conectado",
+      "registrationDisabled": "O cadastro está desativado.",
+      "passwordResetTokenMissing": "O token de redefinição de senha está ausente.",
+      "registrationFailed": "Ocorreu um erro durante o cadastro. Verifique os dados informados e tente novamente.",
+      "registrationConfirmEmail": "Sua conta foi criada com sucesso! Verifique sua caixa de entrada e clique no link do e-mail de confirmação antes de entrar.",
+      "inviteInvalid": "Este link de convite é inválido ou expirou.",
+      "inviteLoadFailed": "Não foi possível carregar este convite. Tente novamente.",
+      "inviteTeams": "Você vai entrar em: {teams}"
     },
     "settings": {
+      "bots": {
+        "title": "Usuários bot",
+        "description": "Usuários bot são usuários exclusivos da API que pertencem a você. Eles podem ser adicionados a projetos, receber tarefas e se autenticar com tokens de API. Não podem fazer login de forma interativa.",
+        "namePlaceholder": "Meu assistente",
+        "create": "Criar bot",
+        "createSuccess": "O bot \"{username}\" foi criado.",
+        "enable": "Ativar",
+        "tokensInactive": "Tokens de API de um bot desativado são rejeitados. Ative o bot para criar ou usar tokens.",
+        "badge": "Bot",
+        "badgeOwner": "Bot, criado por {user}",
+        "delete": {
+          "header": "Excluir este usuário bot",
+          "text1": "Tem certeza de que deseja excluir o usuário bot \"{username}\"?",
+          "text2": "Esta ação é irreversível. Todos os tokens de API deste bot serão revogados."
+        }
+      },
       "title": "Configurações",
       "newPasswordTitle": "Atualize Sua Senha",
+      "newPassword": "Nova senha",
+      "currentPassword": "Senha atual",
       "currentPasswordPlaceholder": "Sua senha atual",
       "passwordUpdateSuccess": "A senha foi atualizada com sucesso.",
       "updateEmailTitle": "Atualizar seu endereço de e-mail",
+      "updateEmailNew": "Novo endereço de e-mail",
+      "updateEmailSuccess": "Seu endereço de e-mail foi atualizado com sucesso.",
+      "updateEmailPending": "Seu novo endereço de e-mail {email} está aguardando confirmação. Até que você clique no link enviado para lá, seu endereço atual continua ativo.",
+      "updateEmailPendingSuccess": "Enviamos um link de confirmação para o seu novo endereço. Seu endereço atual continua ativo até que você confirme.",
+      "updateEmailResend": "Reenviar e-mail de confirmação",
+      "updateEmailResendSuccess": "Enviamos um novo link de confirmação para você.",
+      "updateEmailCancel": "Cancelar alteração",
+      "updateEmailCancelSuccess": "A alteração de e-mail foi cancelada.",
+      "updateEmailConfirmed": "Seu novo endereço de e-mail foi confirmado.",
       "general": {
         "title": "Configurações Gerais",
+        "name": "Meu nome",
+        "newName": "O novo nome",
         "savedSuccess": "As configurações foram atualizadas com sucesso.",
+        "emailReminders": "Enviar lembretes de tarefas por e-mail",
         "overdueReminders": "Envie-me um resumo de minhas tarefas pendentes diariamente",
         "discoverableByName": "Permitir que outros usuários me adicionem como membro para equipes ou projetos quando pesquisam meu nome",
         "discoverableByEmail": "Permitir que outros usuários me adicionem como membro de equipes ou projetos quando eles pesquisam meu e-mail completo",
         "playSoundWhenDone": "Tocar um som ao marcar as tarefas como feitas",
+        "allowIconChanges": "Mostrar logotipos especiais em certas épocas",
+        "alwaysShowBucketTaskCount": "Sempre mostrar a contagem de tarefas nos buckets do Kanban",
+        "showKanbanCardUpdated": "Mostrar quando uma tarefa foi alterada pela última vez nos cartões do Kanban",
+        "defaultTaskRelationType": "Tipo de relação de tarefa padrão",
         "weekStart": "A semana começa em",
         "weekStartSunday": "Domingo",
         "weekStartMonday": "Segunda-feira",
+        "weekStartTuesday": "Terça-feira",
+        "weekStartWednesday": "Quarta-feira",
+        "weekStartThursday": "Quinta-feira",
+        "weekStartFriday": "Sexta-feira",
+        "weekStartSaturday": "Sábado",
         "language": "Idioma",
+        "defaultProject": "Projeto padrão",
+        "defaultView": "Visualização padrão",
+        "timezone": "Fuso horário",
         "overdueTasksRemindersTime": "Horário do e-mail de lembrete de tarefas pendentes",
-        "filterUsedOnOverview": "Salvo filtro utilizado na visão geral"
+        "quickAddDefaultReminders": "Lembretes padrão para adição rápida",
+        "quickAddDefaultRemindersDescription": "Esses lembretes serão adicionados automaticamente a toda tarefa criada pela adição mágica rápida que tenha data de vencimento.",
+        "quickAddDefaultRemindersHint": "Adicione um ou mais lembretes relativos à data de vencimento da tarefa. Deixe vazio para desativar.",
+        "filterUsedOnOverview": "Salvo filtro utilizado na visão geral",
+        "showLastViewed": "Mostrar os últimos projetos visualizados na página de visão geral",
+        "minimumPriority": "Prioridade mínima visível das tarefas",
+        "dateDisplay": "Formato de exibição de data",
+        "dateDisplayOptions": {
+          "relative": "Relativa (ex.: há 3 dias)",
+          "mm-dd-yyyy": "MM-DD-YYYY",
+          "dd-mm-yyyy": "DD-MM-YYYY",
+          "yyyy-mm-dd": "YYYY-MM-DD",
+          "mm/dd/yyyy": "MM/DD/YYYY",
+          "dd/mm/yyyy": "DD/MM/YYYY",
+          "yyyy/mm/dd": "YYYY/MM/DD"
+        },
+        "timeFormat": "Formato de hora",
+        "defaultDueTime": "Hora de vencimento padrão",
+        "defaultDueTimeDescription": "Usada como hora padrão ao definir a data de vencimento de uma tarefa sem especificar a hora, incluindo seleções no seletor de data e a adição mágica rápida.",
+        "timeTrackingDefaultStart": "Hora de início do preenchimento inteligente do controle de tempo",
+        "timeFormatOptions": {
+          "12h": "12 horas (AM/PM)",
+          "24h": "24 horas (HH:mm)"
+        },
+        "externalUserNameChange": "Seu nome é gerenciado pelo seu provedor de login ({provider}). Para alterá-lo, atualize-o lá."
+      },
+      "sections": {
+        "personalInformation": "Informações pessoais",
+        "taskAndNotifications": "Projetos e tarefas",
+        "privacy": "Privacidade",
+        "localization": "Localização",
+        "appearance": "Aparência e comportamento",
+        "desktop": "Aplicativo desktop"
+      },
+      "desktop": {
+        "quickEntryShortcut": "Atalho de entrada rápida",
+        "shortcutRecorderPlaceholder": "Clique para definir o atalho",
+        "shortcutRecorderRecording": "Pressione uma combinação de teclas…",
+        "shortcutRecorderClear": "Limpar atalho"
       },
       "totp": {
         "title": "Autenticação de Dois Fatores",
         "enroll": "Inscrever-se",
+        "finishSetupPart1": "Para concluir a configuração, use este segredo no seu aplicativo TOTP (Google Authenticator ou similar):",
         "finishSetupPart2": "Depois disso, digite um código de seu aplicativo abaixo.",
         "scanQR": "Alternativamente, você pode escanear este código QR:",
         "passcode": "Código",
+        "passcodePlaceholder": "Um código gerado pelo seu aplicativo TOTP",
+        "confirmNotice": "Depois de ativar a autenticação de dois fatores, você será desconectado de todas as sessões e precisará entrar novamente.",
         "setupSuccess": "Você configurou a autenticação de dois fatores com sucesso!",
         "enterPassword": "Por favor, Digite sua senha",
         "disable": "Desativar a autenticação de dois fatores",
+        "confirmSuccess": "Você ativou a autenticação de dois fatores com sucesso!",
         "disableSuccess": "A autenticação de dois fatores foi desativada com êxito."
+      },
+      "linkedAccounts": {
+        "title": "Contas vinculadas",
+        "description": "Vincule uma conta de um provedor de identidade para entrar com ela, além da sua senha.",
+        "provider": "Provedor",
+        "linkedAt": "Vinculada em",
+        "none": "Você ainda não vinculou nenhuma conta.",
+        "link": "Vincular {provider}",
+        "unlink": "Desvincular",
+        "unlinkHeader": "Desvincular {provider}",
+        "unlinkText": "Você não poderá mais entrar com esta conta. Informe sua senha para confirmar.",
+        "linkSuccess": "A conta foi vinculada com sucesso.",
+        "unlinkSuccess": "A conta foi desvinculada com sucesso.",
+        "confirmTitle": "Vincular {provider} à sua conta",
+        "confirmAccount": "Conta a vincular:",
+        "confirmText": "Informe sua senha para vincular esta conta {provider} à sua conta Cadence. Depois, você poderá entrar com qualquer uma delas.",
+        "confirm": "Vincular conta",
+        "noSession": "Você precisa estar conectado para vincular uma conta. Entre com sua senha e comece a vinculação novamente pelas configurações.",
+        "backToLinkedAccounts": "Voltar para contas vinculadas"
       },
       "caldav": {
         "title": "CalDAV",
+        "howTo": "Você pode conectar o Cadence a clientes CalDAV para ver e gerenciar todas as suas tarefas em diferentes clientes. Insira esta URL no seu cliente:",
+        "urlLabel": "URL do CalDAV",
         "more": "Mais informações sobre CalDAV em Cadence",
-        "tokens": "CalDAV Tokens"
+        "tokens": "CalDAV Tokens",
+        "tokensHowTo": "Para a autenticação CalDAV, você pode usar a senha normal da sua conta ou um token CalDAV dedicado.",
+        "createToken": "Criar um token CalDAV",
+        "tokenCreated": "Aqui está o seu novo token: {token}",
+        "deleteSuccess": "O token CalDAV foi excluído com sucesso.",
+        "wontSeeItAgain": "Anote-o ou guarde-o em local seguro — você não poderá vê-lo novamente.",
+        "mustUseToken": "Você precisa criar um token CalDAV para usar o CalDAV com qualquer cliente de terceiros. Insira o token no campo de senha do seu cliente.",
+        "usernameIs": "Seu nome de usuário para o CalDAV é: {0}",
+        "apiTokenHint": "Você também pode usar um token de API com permissão de CalDAV. Crie um em {link}."
+      },
+      "feeds": {
+        "title": "Feed Atom",
+        "howTo": "Você pode se inscrever nas suas notificações do Cadence em qualquer leitor de feeds compatível com Atom. Use a seguinte URL:",
+        "usernameIs": "Seu nome de usuário para o feed é: {0}",
+        "apiTokenHint": "Autentique-se com um token de API que tenha a permissão {scope}. Crie um em {link}.",
+        "tokenTitle": "Feed Atom"
       },
       "avatar": {
         "title": "Avatar",
@@ -104,7 +275,9 @@
         "upload": "Carregar",
         "uploadAvatar": "Carregar Avatar",
         "statusUpdateSuccess": "O status de Avatar foi atualizado com sucesso!",
-        "setSuccess": "O avatar foi definido com sucesso!"
+        "setSuccess": "O avatar foi definido com sucesso!",
+        "ldap": "Seu avatar é sincronizado automaticamente a partir do serviço de diretório da sua organização (LDAP). Você pode pedir informações à sua equipe de TI sobre como alterá-lo.",
+        "openid": "Seu avatar é sincronizado automaticamente a partir do seu provedor de login ({provider}). Para alterá-lo, atualize-o lá."
       },
       "quickAddMagic": {
         "title": "Modo de adição mágica rápida",
@@ -120,6 +293,13 @@
           "dark": "Escuro"
         }
       },
+      "backgroundBrightness": {
+        "title": "Brilho do plano de fundo"
+      },
+      "webhooks": {
+        "title": "Notificações de webhook",
+        "description": "Configure URLs de webhook para receber requisições POST quando eventos de lembrete ou de atraso forem disparados. Esses webhooks recebem eventos de todos os seus projetos."
+      },
       "apiTokens": {
         "title": "Tokens de API",
         "general": "Tokens de API permitem que você use a API do Cadence sem as credenciais de usuário.",
@@ -131,9 +311,18 @@
         "90d": "90 Dias",
         "permissionExplanation": "As permissões controlam as ações que um token de API pode realizar.",
         "titleRequired": "O título é obrigatório",
+        "expiryInvalid": "Escolha uma data de expiração no futuro.",
+        "permissionRequired": "Selecione pelo menos uma permissão da lista.",
         "expired": "Este token venceu {ago}.",
         "tokenCreatedSuccess": "Aqui está seu novo token de API: {token}",
         "tokenCreatedNotSeeAgain": "Guarde em um local seguro, você não poderá visualizá-lo novamente!",
+        "presets": {
+          "title": "Predefinições rápidas",
+          "readOnly": "Somente leitura",
+          "tasks": "Gerenciamento de tarefas",
+          "projects": "Gerenciamento de projetos",
+          "fullAccess": "Acesso total"
+        },
         "delete": {
           "header": "Excluir este token",
           "text1": "Você tem certeza que deseja apagar este token \"{token}\"?",
@@ -144,6 +333,64 @@
           "titlePlaceholder": "Insira um título que você lembrará depois",
           "expiresAt": "Expira em",
           "permissions": "Permissões"
+        }
+      },
+      "sessions": {
+        "title": "Sessões",
+        "description": "Estes são todos os dispositivos atualmente conectados à sua conta. Você pode revogar qualquer sessão para desconectar o dispositivo. Pode levar até 10 minutos para a revogação ter efeito total.",
+        "deviceInfo": "Dispositivo",
+        "ipAddress": "Endereço IP",
+        "lastActive": "Última atividade",
+        "current": "Sessão atual",
+        "delete": {
+          "header": "Revogar sessão",
+          "text": "Tem certeza de que deseja revogar esta sessão? O dispositivo será desconectado. Pode levar até 10 minutos para a sessão expirar por completo."
+        },
+        "deleteSuccess": "Sessão revogada com sucesso. Pode levar até 10 minutos para a sessão expirar por completo.",
+        "noOtherSessions": "Nenhuma outra sessão ativa."
+      },
+      "mcp": {
+        "intro": "Conecte um assistente de IA às suas tarefas, projetos e etiquetas com o Model Context Protocol (MCP).",
+        "more": "Mais informações sobre o MCP no Cadence",
+        "endpoint": "Endpoint MCP",
+        "tokens": "Tokens MCP",
+        "manageTokens": "Gerenciar todos os tokens de API",
+        "created": "Seu token MCP está pronto. Escolha seu cliente abaixo para conectá-lo.",
+        "client": "Qual cliente você usa?",
+        "chooseClient": "Escolha um cliente",
+        "clientHelp": "Guia de configuração do {client}",
+        "typedPreset": "Ferramentas tipadas de leitura e escrita",
+        "clients": {
+          "claudeCode": {
+            "command": "Execute este comando em um terminal: {value}",
+            "verify": "Inicie uma sessão do Claude Code e execute /mcp para verificar a conexão."
+          },
+          "codex": {
+            "environment": "Defina o token no ambiente do seu shell: {value}",
+            "command": "Adicione o servidor MCP: {value}",
+            "config": "Como alternativa, adicione isto a ~/.codex/config.toml depois de definir a variável de ambiente: {value}",
+            "note": "Inicie o Codex a partir do shell em que você definiu VIKUNJA_MCP_TOKEN. Defina-a novamente em cada novo shell ou guarde-a com segurança no ambiente do seu shell."
+          },
+          "claudeDesktop": {
+            "open": "Abra Customize → Connectors → Add custom connector. Em planos Team ou Enterprise, um proprietário o adiciona em Organization settings → Connectors.",
+            "url": "Dê ao conector o nome Cadence e insira esta URL: {value}",
+            "auth": "Defina Authentication como No sign-in.",
+            "header": "Em Request headers, escolha authorization e cole este valor completo, incluindo Bearer e o espaço, depois adicione o conector: {value}",
+            "beta": "Os cabeçalhos de requisição estão em beta para um conjunto limitado de organizações. Se esta seção não aparecer, a conexão com o Cadence ainda não está disponível para a sua conta."
+          },
+          "mistral": {
+            "open": "Na barra lateral esquerda, abra Context → Connectors → Add Connector → Add Custom Connector.",
+            "url": "Dê ao conector o nome Cadence, insira esta URL e selecione Connect: {value}",
+            "token": "Escolha a autenticação HTTP Bearer e cole este token: {value}"
+          },
+          "chatgpt": {
+            "unavailable": "O ChatGPT exige OAuth para se conectar ao Cadence. O OAuth do MCP ainda não é compatível, portanto este token não pode ser usado no ChatGPT."
+          },
+          "other": {
+            "title": "Outro",
+            "url": "Use o transporte HTTP streamable com este endpoint: {value}",
+            "header": "Envie este cabeçalho de autorização em todas as requisições: {value}"
+          }
         }
       }
     },
@@ -169,13 +416,16 @@
       "descriptionPasswordRequired": "Por favor, digite sua senha para prosseguir:",
       "request": "Solicitar uma cópia dos meus dados do Cadence",
       "success": "Você solicitou com sucesso seus dados Cadence! Nós lhe enviaremos um e-mail assim que estiver pronto para download.",
-      "downloadTitle": "Faça o download de seus dados Cadence exportados"
+      "downloadTitle": "Faça o download de seus dados Cadence exportados",
+      "ready": "Sua exportação está pronta para download. Você pode baixá-la até {0}.",
+      "requestNew": "Solicitar outra exportação"
     }
   },
   "project": {
     "archivedMessage": "Este projeto está arquivado. Não é possível criar novas ou editar tarefas para ele.",
     "archived": "Arquivado",
     "showArchived": "Mostrar arquivados",
+    "title": "Título",
     "color": "Cor",
     "projects": "Projetos",
     "parent": "Projeto Pai",
@@ -184,6 +434,12 @@
     "shared": "Projetos compartilhados",
     "noDescriptionAvailable": "Nenhuma descrição do projeto está disponível.",
     "inboxTitle": "Caixa de entrada",
+    "myOpenTasksFilterTitle": "Minhas tarefas em aberto",
+    "favorite": "Marcar este projeto como favorito",
+    "unfavorite": "Remover este projeto dos favoritos",
+    "openSettingsMenu": "Abrir menu de configurações do projeto",
+    "description": "Descrição do projeto",
+    "favoriteDescription": "Este projeto tem todas as tarefas marcadas como favoritas.",
     "create": {
       "header": "Novo projeto",
       "titlePlaceholder": "O título do projeto será aqui…",
@@ -195,6 +451,8 @@
       "title": "Arquivar \"{project}\"",
       "archive": "Arquivar este projeto",
       "unarchive": "Desarquivar este projeto",
+      "unarchiveText": "Você poderá criar tarefas ou editá-lo.",
+      "archiveText": "Você não poderá editar este projeto nem criar tarefas até desarquivá-lo.",
       "success": "O projeto foi arquivado com sucesso."
     },
     "background": {
@@ -205,16 +463,31 @@
       "poweredByUnsplash": "Fornecido por Unsplash",
       "loadMore": "Carregar mais fotos",
       "success": "O plano de fundo foi definido com sucesso!",
-      "removeSuccess": "O plano de fundo foi removido com sucesso!"
+      "removeSuccess": "O plano de fundo foi removido com sucesso!",
+      "searchError": "Falha ao carregar planos de fundo do Unsplash.",
+      "retry": "Tentar novamente",
+      "setBackground": "Definir como plano de fundo do projeto",
+      "setBackgroundBy": "Definir foto de {author} como plano de fundo do projeto",
+      "noPermission": "Você precisa de acesso de escrita a este projeto para alterar o plano de fundo."
     },
     "delete": {
       "title": "Excluir \"{project}\"",
-      "header": "Excluir este projeto"
+      "header": "Excluir este projeto",
+      "success": "O projeto foi movido para a lixeira.",
+      "toTrash": "Move este projeto e {tasks} para a lixeira. Eles são excluídos permanentemente após {days} dias.",
+      "toTrashFallback": "Move este projeto e tudo o que está nele para a lixeira. Ele é excluído permanentemente após {days} dias.",
+      "toTrashWithSubProjects": "Move este projeto, {subProjects} e {tasks} para a lixeira. Eles são excluídos permanentemente após {days} dias.",
+      "subProjects": "{count} subprojeto | {count} subprojetos",
+      "tasks": "nenhuma tarefa | {count} tarefa | {count} tarefas",
+      "timeEntries": "{entries} de {people} serão mantidos, mas desvinculados do projeto após {days} dias.",
+      "timeEntryCount": "{count} registro de tempo | {count} registros de tempo",
+      "people": "{count} pessoa | {count} pessoas"
     },
     "duplicate": {
       "title": "Duplicar este projeto",
       "label": "Duplicar",
       "text": "Selecionar um projeto pai que deve conter o projeto duplicado:",
+      "shares": "Copiar compartilhamentos (usuários, equipes e compartilhamentos por link) para o duplicado",
       "success": "O projeto foi duplicado com sucesso."
     },
     "edit": {
@@ -237,6 +510,7 @@
         "title": "Compartilhar Link",
         "what": "O que é um link de compartilhamento?",
         "explanation": "Compartilhar Links permite que você compartilhe facilmente uma lista com outros usuários que não têm uma conta na Cadence.",
+        "create": "Criar um compartilhamento por link",
         "name": "Nome (opcional)",
         "namePlaceholder": "ex. Lorem Ipsum",
         "nameExplanation": "Todas as ações feitas por este compartilhamento de link aparecerão com o nome.",
@@ -256,22 +530,51 @@
         "shared": "Compartilhado com estes {type}",
         "you": "Você",
         "notShared": "Não compartilhado com nenhum {type} ainda.",
+        "remove": "Remover {type}",
+        "sharable": "projeto",
         "removeHeader": "Remover um {type} da {sharable}",
         "removeText": "Você tem certeza de que quer remover este {sharable} do {type}? Isto não pode ser desfeito!",
+        "removeCleanupText": "Quem perder o acesso a este projeto, ou aos projetos dentro dele, por causa disso também perderá:",
         "removeSuccess": "O {sharable} foi removido com sucesso do {type}.",
         "addedSuccess": "O {type} foi adicionado com sucesso.",
-        "updatedSuccess": "O {type} foi adicionado com sucesso."
+        "updatedSuccess": "O {type} foi adicionado com sucesso.",
+        "search": "Busque um(a) {type} para compartilhar este projeto",
+        "permissionFor": "Permissão para {sharable}"
+      },
+      "accessCleanup": {
+        "others": {
+          "assignments": "as atribuições de tarefas dessa pessoa",
+          "subscriptions": "as inscrições dessa pessoa em tarefas e projetos",
+          "webhooks": "os webhooks criados por ela"
+        },
+        "self": {
+          "assignments": "suas atribuições de tarefas",
+          "subscriptions": "suas inscrições em tarefas e projetos",
+          "webhooks": "os webhooks que você criou"
+        }
+      },
+      "permission": {
+        "title": "Permissão",
+        "read": "Somente leitura",
+        "readWrite": "Leitura e escrita",
+        "admin": "Administrador"
       },
       "attributes": {
         "link": "Link",
         "delete": "Excluir"
       }
     },
+    "first": {
+      "title": "Primeira visualização"
+    },
     "list": {
       "title": "Lista",
       "add": "Adicionar",
+      "addPlaceholder": "Adicionar uma tarefa…",
       "empty": "Este projeto está vazio no momento.",
-      "editTask": "Editar Tarefa"
+      "newTaskCta": "Criar uma tarefa.",
+      "editTask": "Editar Tarefa",
+      "sort": "Ordenar"
     },
     "gantt": {
       "title": "Gantt",
@@ -279,11 +582,32 @@
       "default": "Padrão",
       "month": "Mês",
       "day": "Dia",
-      "hour": "Hora"
+      "hour": "Hora",
+      "chartLabel": "Gráfico de Gantt do projeto",
+      "taskBarsForRow": "Barras de tarefa da linha {rowId}",
+      "taskBarLabel": "Tarefa: {task}. De {startDate} a {endDate}. {dateType}. Clique para editar, arraste para mover.",
+      "scheduledDates": "Datas agendadas",
+      "estimatedDates": "Datas estimadas",
+      "resizeStartDate": "Redimensionar data de início da tarefa {task}",
+      "resizeEndDate": "Redimensionar data de término da tarefa {task}",
+      "timelineHeader": "Cabeçalho da linha do tempo com meses e dias",
+      "monthsRow": "Linha de meses",
+      "daysRow": "Linha de dias",
+      "monthLabel": "Mês: {month}",
+      "dayLabel": "Dia: {date}, {weekday}",
+      "dayLabelToday": "Hoje: {date}, {weekday}",
+      "taskAriaLabel": "Tarefa: {task}",
+      "taskAriaLabelById": "Tarefa {id}",
+      "partialDatesStart": "Somente data de início (sem fim definido)",
+      "partialDatesEnd": "Somente data de término (sem início definido)",
+      "expandGroup": "Expandir grupo: {task}",
+      "collapseGroup": "Recolher grupo: {task}",
+      "toggleRelationArrows": "Alternar setas de relação"
     },
     "table": {
       "title": "Tabela",
-      "columns": "Colunas"
+      "columns": "Colunas",
+      "sortBy": "Ordenar por {column}"
     },
     "kanban": {
       "title": "Kanban",
@@ -299,6 +623,7 @@
       "addTaskPlaceholder": "Digite o título da tarefa…",
       "addTask": "Adicionar uma tarefa",
       "addAnotherTask": "Adicionar outra tarefa",
+      "addBucket": "Criar um bucket",
       "addBucketPlaceholder": "Digite o título do novo bucket…",
       "deleteHeaderBucket": "Excluir o bucket",
       "deleteBucketText1": "Tem certeza que deseja excluir este bucket?",
@@ -306,7 +631,10 @@
       "deleteBucketSuccess": "O bucket foi excluído com sucesso.",
       "bucketTitleSavedSuccess": "O título do bucket foi salvo com sucesso.",
       "bucketLimitSavedSuccess": "O limite do bucket foi salvo com sucesso.",
-      "collapse": "Recolher este bucket"
+      "collapse": "Recolher este bucket",
+      "bucketLimitReached": "Você atingiu o limite do bucket. Remova tarefas ou aumente o limite para adicionar novas tarefas.",
+      "bucketLimitReachedShort": "Limite atingido",
+      "bucketOptions": "Opções do bucket"
     },
     "pseudo": {
       "favorites": {
@@ -318,19 +646,67 @@
       "targetUrl": "URL destino",
       "targetUrlInvalid": "Por favor, insira uma URL válida.",
       "events": "Eventos",
+      "eventsHint": "Selecione todos os eventos sobre os quais este webhook deve receber atualizações (dentro do projeto atual).",
       "mustSelectEvents": "Você precisa selecionar ao menos um evento.",
+      "selectAllEvents": "Selecionar tudo",
       "delete": "Excluir este webhook",
       "deleteText": "Tem certeza de que deseja excluir este webhook? Os destinos externos não serão mais notificados sobre seus eventos.",
       "deleteSuccess": "O webhook foi removido com sucesso.",
       "create": "Criar um webhook",
       "secret": "Segredo",
+      "basicauthuser": "Usuário do Basic Auth",
+      "basicauthpassword": "Senha do Basic Auth",
+      "basicauthlink": "Usar Basic Auth?",
       "secretHint": "Se fornecido, todas as requisições para a URL de destino do webhook serão assinadas usando HMAC.",
       "secretDocs": "Confira a documentação para obter mais detalhes sobre como usar segredos."
+    },
+    "views": {
+      "header": "Editar visualizações",
+      "title": "Título",
+      "actions": "Ações",
+      "kind": "Tipo",
+      "bucketConfigMode": "Modo de configuração de buckets",
+      "bucketConfig": "Configuração de buckets",
+      "bucketConfigManual": "Manual",
+      "filter": "Filtro",
+      "bucketFilter": "Filtro para {title}",
+      "create": "Criar visualização",
+      "createSuccess": "A visualização foi criada com sucesso.",
+      "titleRequired": "Informe um título.",
+      "delete": "Excluir esta visualização",
+      "edit": "Editar esta visualização",
+      "deleteText": "Tem certeza de que deseja remover esta visualização? Não será mais possível usá-la para ver as tarefas deste projeto. Esta ação não excluirá nenhuma tarefa. Isso não pode ser desfeito!",
+      "deleteSuccess": "A visualização foi excluída com sucesso.",
+      "onlyAdminsCanEdit": "Somente administradores do projeto podem editar visualizações.",
+      "updateSuccess": "A visualização foi atualizada com sucesso.",
+      "includeSubprojects": "Incluir subprojetos",
+      "includeSubprojectsHint": "Mostrar tarefas de todos os subprojetos deste projeto.",
+      "includeSubprojectsFromView": "Ativado nas configurações desta visualização. Altere lá para desativar."
     }
   },
   "filters": {
+    "modes": {
+      "simple": "Simples",
+      "advanced": "Avançado",
+      "tooAdvanced": "Este filtro é avançado demais para o modo Simples.",
+      "clear": "Limpar e usar o modo Simples"
+    },
+    "simple": {
+      "showDone": "Mostrar tarefas concluídas",
+      "minPriority": "Prioridade mínima",
+      "search": "Buscar tarefas",
+      "labelPlaceholder": "Filtrar por etiqueta…",
+      "assigneePlaceholder": "Filtrar por responsável…",
+      "unknownLabel": "Etiqueta desconhecida #{id}",
+      "unknownProject": "Projeto desconhecido #{id}",
+      "until": "até {date}"
+    },
     "title": "Filtros",
     "clear": "Limpar Filtros",
+    "showResults": "Mostrar resultados",
+    "noResults": "Nenhum resultado",
+    "fromView": "A visualização atual também tem um filtro definido:",
+    "fromViewBoth": "Ele será usado em combinação com o que você digitar aqui.",
     "attributes": {
       "title": "Título",
       "titlePlaceholder": "O título do filtro salvo fica aqui…",
@@ -341,6 +717,7 @@
     "create": {
       "title": "Novo filtro salvo",
       "description": "Um filtro salvo é um projeto virtual que é calculado a partir de um conjunto de filtros cada vez que ele é acessado.",
+      "action": "Criar filtro salvo",
       "titleRequired": "Por favor, forneça um título para o filtro."
     },
     "delete": {
@@ -351,6 +728,81 @@
     "edit": {
       "title": "Editar este filtro salvo",
       "success": "O filtro foi salvo com sucesso."
+    },
+    "query": {
+      "label": "Consulta do filtro",
+      "placeholder": "Digite uma busca ou consulta de filtro…",
+      "help": {
+        "intro": "Para filtrar tarefas, você pode usar uma sintaxe de consulta semelhante a SQL. Os campos disponíveis para filtragem incluem:",
+        "link": "Como isso funciona?",
+        "canUseDatemath": "Você pode usar date math para definir datas relativas. Clique no valor da data em uma consulta para saber mais.",
+        "fields": {
+          "done": "Se a tarefa está concluída ou não",
+          "priority": "O nível de prioridade da tarefa (1-5)",
+          "percentDone": "A porcentagem de conclusão da tarefa (0-100)",
+          "dueDate": "A data de vencimento da tarefa",
+          "startDate": "A data de início da tarefa",
+          "endDate": "A data de término da tarefa",
+          "doneAt": "A data e a hora em que a tarefa foi concluída",
+          "assignees": "Os responsáveis pela tarefa",
+          "createdBy": "O usuário que criou a tarefa (correspondência por nome de usuário)",
+          "labels": "As etiquetas associadas à tarefa",
+          "project": "O projeto ao qual a tarefa pertence (disponível apenas para filtros salvos, não no nível de projeto)",
+          "reminders": "Os lembretes da tarefa como um campo de data; retorna todas as tarefas com pelo menos um lembrete que corresponda à consulta",
+          "created": "A data e a hora em que a tarefa foi criada",
+          "updated": "A data e a hora da última alteração da tarefa"
+        },
+        "operators": {
+          "intro": "Os operadores disponíveis para filtragem incluem:",
+          "notEqual": "Diferente de",
+          "equal": "Igual a",
+          "greaterThan": "Maior que",
+          "greaterThanOrEqual": "Maior ou igual a",
+          "lessThan": "Menor que",
+          "lessThanOrEqual": "Menor ou igual a",
+          "like": "Corresponde a um padrão (usando o curinga %)",
+          "in": "Corresponde a qualquer valor de uma lista de valores separados por vírgula",
+          "notIn": "Corresponde a qualquer valor que não esteja em uma lista de valores separados por vírgula"
+        },
+        "logicalOperators": {
+          "intro": "Para combinar várias condições, você pode usar os seguintes operadores lógicos:",
+          "and": "Operador AND, corresponde se todas as condições forem verdadeiras",
+          "or": "Operador OR, corresponde se qualquer uma das condições for verdadeira",
+          "parentheses": "Parênteses para agrupar condições"
+        },
+        "examples": {
+          "intro": "Aqui estão alguns exemplos de consultas de filtro:",
+          "priorityEqual": "Corresponde a tarefas com nível de prioridade 4",
+          "dueDatePast": "Corresponde a tarefas com data de vencimento no passado",
+          "undoneHighPriority": "Corresponde a tarefas não concluídas com nível de prioridade 3 ou superior",
+          "assigneesIn": "Corresponde a tarefas atribuídas a \"user1\" ou \"user2\"",
+          "createdByEqual": "Corresponde a tarefas criadas por \"user1\"",
+          "priorityOneOrTwoPastDue": "Corresponde a tarefas com nível de prioridade 1 ou 2 e data de vencimento no passado"
+        }
+      }
+    }
+  },
+  "sorting": {
+    "manually": "Manualmente",
+    "apply": "Aplicar ordenação",
+    "description": "Escolha como as tarefas desta lista são ordenadas. Na ordenação manual, você pode arrastar e soltar tarefas para reordená-las.",
+    "options": {
+      "titleAsc": "Título (A–Z)",
+      "titleDesc": "Título (Z–A)",
+      "priorityDesc": "Prioridade (maior primeiro)",
+      "priorityAsc": "Prioridade (menor primeiro)",
+      "dueDateAsc": "Data de vencimento (mais próxima primeiro)",
+      "dueDateDesc": "Data de vencimento (mais distante primeiro)",
+      "startDateAsc": "Data de início (mais próxima primeiro)",
+      "startDateDesc": "Data de início (mais distante primeiro)",
+      "endDateAsc": "Data de término (mais próxima primeiro)",
+      "endDateDesc": "Data de término (mais distante primeiro)",
+      "percentDoneDesc": "% concluído (mais concluídas primeiro)",
+      "percentDoneAsc": "% concluído (menos concluídas primeiro)",
+      "createdDesc": "Criação (mais recentes primeiro)",
+      "createdAsc": "Criação (mais antigas primeiro)",
+      "updatedDesc": "Atualização (mais recentes primeiro)",
+      "updatedAsc": "Atualização (mais antigas primeiro)"
     }
   },
   "migrate": {
@@ -367,7 +819,52 @@
     "importUpload": "Para importar os dados do {name} para Cadence, clique no botão abaixo para selecionar um arquivo.",
     "upload": "Enviar arquivo",
     "migrationStartedWillReciveEmail": "O Cadence irá importar suas listas/projetos, tarefas, lembretes e arquivos de '{service}'. Como isso vai demorar um pouco, nós vamos te enviar um e-mail uma vez concluído. Você pode fechar esta janela agora.",
-    "migrationInProgress": "Uma migração está atualmente em andamento. Por favor, aguarde até ela ser concluída."
+    "migrationFinished": "A importação do {service} foi concluída. Tudo o que foi importado já está disponível nos seus projetos.",
+    "migrationFailed": "A importação do {service} falhou: {reason}",
+    "failure": {
+      "reported": "A importação do {service} falhou. Fomos notificados sobre o erro e estamos trabalhando em uma correção.",
+      "interrupted": "A importação do {service} foi interrompida antes de terminar. Inicie-a novamente.",
+      "credentials": "Não foi possível verificar as credenciais do {service}. Conecte-o novamente.",
+      "queue": "Não foi possível enfileirar a importação do {service}. Inicie-a novamente.",
+      "upload": "Não foi possível armazenar o arquivo enviado. Envie-o novamente."
+    },
+    "migrationInProgress": "Uma migração está atualmente em andamento. Por favor, aguarde até ela ser concluída.",
+    "credentials": {
+      "description": "Informe o endereço da sua instância do {name} e como o Cadence deve fazer login. O Cadence importa todos os projetos e quadros aos quais você tem acesso; as credenciais são usadas apenas nesta importação e não são armazenadas.",
+      "url": "URL do {name}",
+      "authMethod": "Entrar com",
+      "apiKey": "Chave de API",
+      "apiKeyRequired": "Informe uma chave de API.",
+      "authPassword": "Nome de usuário e senha",
+      "start": "Iniciar importação"
+    },
+    "planka": {
+      "apiKeyHelp": "Uma chave de API precisa ser criada para sua conta por um administrador do Planka. Copiar o token do navegador não funciona.",
+      "passwordHelp": "Funciona apenas para contas locais do Planka sem autenticação de dois fatores que já entraram no Planka pelo menos uma vez. Contas que usam single sign-on precisam de uma chave de API."
+    },
+    "csv": {
+      "description": "Importe tarefas de um arquivo CSV com mapeamento personalizado de colunas.",
+      "uploadDescription": "Selecione um arquivo CSV para importar. O arquivo deve conter dados de tarefas com cabeçalhos na primeira linha.",
+      "selectFile": "Selecionar arquivo CSV",
+      "columnMappingDescription": "Mapeie cada coluna do seu arquivo CSV para um atributo da tarefa. O Cadence detectou automaticamente os mapeamentos mais prováveis. A pré-visualização abaixo será atualizada automaticamente quando você alterar as configurações.",
+      "parsingOptions": "Opções de análise",
+      "delimiter": "Delimitador",
+      "dateFormat": "Formato de data",
+      "skipRows": "Ignorar linhas",
+      "mapColumns": "Mapear colunas",
+      "example": "ex.:",
+      "preview": "Pré-visualização",
+      "previewDescription": "Mostrando as primeiras 5 de {count} tarefas que serão importadas.",
+      "import": "Importar tarefas",
+      "untitled": "Tarefa sem título",
+      "ignore": "Ignorar",
+      "delimiters": {
+        "comma": "Vírgula (,)",
+        "semicolon": "Ponto e vírgula (;)",
+        "tab": "Tabulação",
+        "pipe": "Barra vertical (|)"
+      }
+    }
   },
   "label": {
     "title": "Etiquetas",
@@ -376,6 +873,7 @@
     "newCTA": "Você não tem nenhuma etiqueta atualmente.",
     "create": {
       "header": "Nova etiqueta",
+      "title": "Criar uma etiqueta",
       "titleRequired": "Por favor, especifique um título.",
       "success": "A etiqueta foi criada com sucesso."
     },
@@ -394,14 +892,24 @@
   "sharing": {
     "authenticating": "Autenticando…",
     "passwordRequired": "Este projeto compartilhado requer uma senha. Por favor, digite-a abaixo:",
-    "invalidPassword": "A senha é inválida."
+    "error": "Ocorreu um erro.",
+    "invalidPassword": "A senha é inválida.",
+    "accessDenied": "Acesso negado. Verifique suas permissões e tente novamente.",
+    "serverError": "Ocorreu um erro no servidor. Tente novamente mais tarde.",
+    "projectLoadError": "Falha ao carregar as informações do projeto.",
+    "retry": "Tentar novamente"
   },
   "navigation": {
     "overview": "Visão geral",
     "upcoming": "Em breve",
     "settings": "Configurações",
     "imprint": "Imprimir",
-    "privacy": "Política de Privacidade"
+    "privacy": "Política de Privacidade",
+    "closeSidebar": "Fechar barra lateral",
+    "home": "Início do Cadence",
+    "toggleChildProjects": "Alternar subprojetos",
+    "main": "Navegação principal",
+    "savedFilters": "Filtros salvos"
   },
   "misc": {
     "loading": "Carregando…",
@@ -432,9 +940,27 @@
     "created": "Criado em",
     "createdBy": "Criado por {0}",
     "actions": "Ações",
-    "cannotBeUndone": "Isso não pode ser desfeito!"
+    "cannotBeUndone": "Isso não pode ser desfeito!",
+    "avatarOfUser": "Imagem de perfil de {user}",
+    "closeBanner": "Fechar banner",
+    "closeDialog": "Fechar diálogo",
+    "imagePreview": "Pré-visualização da imagem",
+    "zoomIn": "Aumentar zoom",
+    "zoomOut": "Diminuir zoom",
+    "resetZoom": "Redefinir zoom",
+    "imageLoadFailed": "Falha ao carregar a imagem",
+    "videoPreview": "Pré-visualização do vídeo",
+    "pdfPreview": "Pré-visualização do PDF",
+    "videoLoadFailed": "Este vídeo não pode ser reproduzido no seu navegador.",
+    "closeQuickActions": "Fechar ações rápidas",
+    "skipToContent": "Ir para o conteúdo principal",
+    "sortBy": "Ordenar por",
+    "dateRange": "Período",
+    "notSet": "Não definido",
+    "user": "Usuário"
   },
   "input": {
+    "projectColor": "Cor do projeto",
     "resetColor": "Restaurar Cor",
     "datepicker": {
       "today": "Hoje",
@@ -443,10 +969,29 @@
       "thisWeekend": "Este fim de semana",
       "laterThisWeek": "Mais tarde, esta semana",
       "nextWeek": "Próxima semana",
-      "chooseDate": "Escolha uma data"
+      "nextWeekend": "Próximo fim de semana",
+      "endOfMonth": "Fim do mês",
+      "inAMonth": "Em um mês",
+      "chooseDate": "Escolha uma data",
+      "quickSelect": "Seleção rápida",
+      "clear": "Limpar",
+      "noDate": "Nenhuma data definida",
+      "previousMonth": "Mês anterior",
+      "nextMonth": "Próximo mês",
+      "time": {
+        "hours": "Horas",
+        "minutes": "Minutos",
+        "hourUp": "Uma hora depois",
+        "hourDown": "Uma hora antes",
+        "minuteUp": "Cinco minutos depois",
+        "minuteDown": "Cinco minutos antes"
+      },
+      "month": "Mês",
+      "year": "Ano"
     },
     "editor": {
       "edit": "Editar",
+      "label": "Editor de texto rico",
       "heading1": "Título 1",
       "heading1Tooltip": "Cabeçalho grande de seção.",
       "heading2": "Título 2",
@@ -466,8 +1011,13 @@
       "orderedList": "Lista ordenada",
       "orderedListTooltip": "Cria uma lista com numeração.",
       "link": "Link",
+      "urlPlaceholder": "URL",
       "image": "Imagem",
       "imageTooltip": "Carregar uma imagem do computador.",
+      "altText": "Texto alternativo",
+      "altTextPlaceholder": "Descreva esta imagem",
+      "toolbarLabel": "Formatação de texto",
+      "more": "Mais opções de formatação",
       "horizontalRule": "Linha horizontal",
       "horizontalRuleTooltip": "Divida uma seção.",
       "text": "Texto",
@@ -494,17 +1044,53 @@
         "toggleHeaderCell": "Ativar/Desativar cabeçalho de célula",
         "mergeOrSplit": "Mesclar ou dividir",
         "fixTables": "Corrigir tabelas"
+      },
+      "emoji": {
+        "empty": "Nenhum emoji encontrado"
+      }
+    },
+    "emojiPicker": {
+      "title": "Seletor de emoji",
+      "search": "Pesquisar emoji",
+      "skinTone": "Tom de pele",
+      "categories": "Categorias de emoji",
+      "results": "Resultados da pesquisa",
+      "loadError": "Não foi possível carregar os emojis.",
+      "tones": {
+        "light": "Claro",
+        "mediumLight": "Médio-claro",
+        "medium": "Médio",
+        "mediumDark": "Médio-escuro",
+        "dark": "Escuro"
+      },
+      "groups": {
+        "recent": "Usados recentemente",
+        "smileys": "Carinhas e emoções",
+        "people": "Pessoas e corpo",
+        "nature": "Animais e natureza",
+        "food": "Comidas e bebidas",
+        "travel": "Viagens e lugares",
+        "activities": "Atividades",
+        "objects": "Objetos",
+        "symbols": "Símbolos",
+        "flags": "Bandeiras"
       }
     },
     "multiselect": {
-      "selectPlaceholder": "Clique ou pressione Enter para selecionar"
+      "createPlaceholder": "Criar",
+      "selectPlaceholder": "Clique ou pressione Enter para selecionar",
+      "removeItem": "Remover este item",
+      "clear": "Limpar seleção",
+      "moreResultsHint": "Mostrando os primeiros {shown} de {total} resultados. Refine sua pesquisa para encontrar o restante."
     },
     "datepickerRange": {
       "to": "Para",
       "from": "De",
       "fromto": "{from} até {to}",
+      "date": "Data",
       "ranges": {
         "today": "Hoje",
+        "tomorrow": "Amanhã",
         "thisWeek": "Esta semana",
         "restOfThisWeek": "O resto desta semana",
         "nextWeek": "Próxima semana",
@@ -517,6 +1103,27 @@
         "lastMonth": "Último mês",
         "thisYear": "Este ano",
         "restOfThisYear": "O resto deste ano"
+      },
+      "values": {
+        "now": "Agora",
+        "startOfToday": "Início de hoje",
+        "endOfToday": "Fim de hoje",
+        "beginningOflastWeek": "Início da semana passada",
+        "endOfLastWeek": "Fim da semana passada",
+        "beginningOfThisWeek": "Início desta semana",
+        "endOfThisWeek": "Fim desta semana",
+        "startOfNextWeek": "Início da próxima semana",
+        "endOfNextWeek": "Fim da próxima semana",
+        "in7Days": "Em 7 dias",
+        "beginningOfLastMonth": "Início do mês passado",
+        "endOfLastMonth": "Fim do mês passado",
+        "startOfThisMonth": "Início deste mês",
+        "endOfThisMonth": "Fim deste mês",
+        "startOfNextMonth": "Início do próximo mês",
+        "endOfNextMonth": "Fim do próximo mês",
+        "in30Days": "Em 30 dias",
+        "startOfThisYear": "Início deste ano",
+        "endOfThisYear": "Fim deste ano"
       }
     },
     "datemathHelp": {
@@ -552,35 +1159,75 @@
     }
   },
   "task": {
+    "new": "Criar uma tarefa",
     "createSuccess": "A tarefa foi criada com sucesso.",
+    "bulkCreateUnexpectedResponse": "O servidor retornou um número inesperado de tarefas criadas.",
+    "addReminder": "Adicionar um lembrete…",
+    "removeReminder": "Remover este lembrete",
     "doneSuccess": "A tarefa foi marcada como feita com sucesso.",
     "undoneSuccess": "A tarefa foi desmarcada como feita com sucesso.",
+    "readOnlyCheckbox": "Você tem apenas acesso de leitura a esta tarefa e não pode marcá-la como concluída.",
+    "movedToProject": "A tarefa foi movida para {project}.",
     "undo": "Desfazer",
     "checklistTotal": "{checked} de {total} tarefas",
     "checklistAllDone": "{total} tarefas",
     "show": {
       "titleCurrent": "Tarefas atuais",
+      "noDates": "Mostrar tarefas sem data",
       "overdue": "Mostrar tarefas atrasadas",
       "fromuntil": "Tarefas de {from} até {until}",
       "select": "Selecione um intervalo de datas",
-      "noTasks": "Nada a fazer — Tenha um ótimo dia!"
+      "noTasks": "Nada a fazer — Tenha um ótimo dia!",
+      "filterByLabel": "Filtrando pela etiqueta {label}",
+      "clearLabelFilter": "Limpar filtro de etiqueta",
+      "savedFilterIgnored": "Seu filtro salvo da página inicial não é aplicado ao visualizar tarefas por etiqueta."
     },
     "detail": {
       "chooseDueDate": "Clique aqui para definir a data de vencimento",
       "chooseStartDate": "Clique aqui para definir uma data de início",
       "chooseEndDate": "Clique aqui para definir uma data de término",
+      "removeDueDate": "Remover data de vencimento",
+      "removeStartDate": "Remover data de início",
+      "removeEndDate": "Remover data de término",
+      "removeColor": "Remover cor",
+      "removeRepeat": "Remover intervalo de repetição",
+      "removeAssignee": "Remover {user} como responsável",
       "move": "Mover tarefa para um projeto diferente",
       "done": "Marcar tarefa como concluída!",
       "undone": "Marcar como não concluído",
       "created": "Criado {0} por {1}",
       "updated": "Atualizado {0}",
       "doneAt": "Concluído {0}",
+      "titleRequired": "O título da tarefa não pode ficar vazio.",
       "updateSuccess": "A tarefa foi salva com sucesso.",
+      "deleteSuccess": "A tarefa foi movida para a lixeira.",
+      "duplicateSuccess": "A tarefa foi duplicada com sucesso.",
+      "noBucket": "Sem bucket",
+      "bucketSelectLabel": "Bucket do Kanban: {bucket}",
+      "bucketChangedSuccess": "O bucket da tarefa foi alterado com sucesso.",
       "belongsToProject": "Esta tarefa pertence ao projeto '{project}'",
+      "back": "Voltar ao projeto",
       "due": "Vence {at}",
+      "overdue": "Atrasada",
+      "closeTaskDetail": "Fechar detalhes da tarefa",
+      "title": "Detalhes da tarefa",
+      "markAsDone": "Marcar '{task}' como concluída",
+      "scrollToBottom": "Rolar até o final",
+      "moreActions": "Mais ações",
+      "properties": {
+        "dueDate": "Data de vencimento",
+        "startDate": "Data de início",
+        "endDate": "Data de término"
+      },
       "actions": {
+        "attachments": "Adicionar anexos",
+        "timeTracking": "Registrar tempo",
+        "relatedTasks": "Adicionar relação",
         "moveProject": "Mover",
-        "delete": "Excluir"
+        "duplicate": "Duplicar",
+        "delete": "Excluir",
+        "favorite": "Adicionar aos favoritos",
+        "unfavorite": "Remover dos favoritos"
       }
     },
     "attributes": {
@@ -595,14 +1242,21 @@
       "labels": "Etiquetas",
       "percentDone": "Progresso",
       "priority": "Prioridade",
+      "project": "Projeto",
       "relatedTasks": "Tarefas relacionadas",
       "reminders": "Lembretes",
       "repeat": "Repetir",
+      "comment": "{count} comentário | {count} comentários",
+      "commentCount": "Número de comentários",
+      "attachment": "{count} anexo | {count} anexos",
       "startDate": "Data de ínicio",
       "title": "Título",
-      "updated": "Atualizado"
+      "updated": "Atualizado",
+      "doneAt": "Concluída em"
     },
     "subscription": {
+      "subscribedTaskThroughProject": "Você está inscrito nesta tarefa por meio do projeto dela. Cancelar a inscrição aqui apenas interrompe as notificações desta tarefa.",
+      "subscribedProjectThroughParentProject": "Você está inscrito neste projeto por meio de um projeto pai. Cancelar a inscrição aqui interrompe as notificações deste projeto e de tudo o que há nele.",
       "subscribedProject": "Você está atualmente inscrito para esse projeto e receberá notificações de alterações.",
       "notSubscribedProject": "Você não está inscrito para este projeto e não receberá notificações para alterações.",
       "subscribedTask": "Você está atualmente inscrito a essa tarefa e receberá notificações de alterações.",
@@ -623,11 +1277,19 @@
       "delete": "Excluir anexo",
       "deleteTooltip": "Excluir este anexo",
       "deleteText1": "Tem certeza que deseja excluir o anexo {filename}?",
+      "deleteSuccess": "O anexo foi excluído com sucesso.",
       "copyUrlTooltip": "Copie a Url deste anexo para o uso no texto",
       "setAsCover": "Criar capa",
       "unsetAsCover": "Remover a capa",
       "successfullyChangedCoverImage": "A imagem de capa foi alterada com sucesso.",
-      "usedAsCover": "Imagem da capa"
+      "usedAsCover": "Imagem da capa",
+      "play": "Reproduzir",
+      "playFile": "Reproduzir {file}",
+      "audioError": "Não foi possível reproduzir este arquivo de áudio.",
+      "viewMode": "Visualização de anexos",
+      "viewDetailed": "Mostrar com pré-visualizações grandes",
+      "viewList": "Mostrar como lista",
+      "viewGallery": "Mostrar como galeria"
     },
     "comment": {
       "title": "Comentários",
@@ -639,7 +1301,16 @@
       "delete": "Apagar este comentário",
       "deleteText1": "Tem certeza que deseja apagar este comentário?",
       "deleteSuccess": "O comentário foi apagado com sucesso.",
-      "addedSuccess": "O comentário foi adicionado com sucesso."
+      "addedSuccess": "O comentário foi adicionado com sucesso.",
+      "permalink": "Copiar link permanente deste comentário",
+      "sortNewestFirst": "Mais recentes primeiro",
+      "sortOldestFirst": "Mais antigos primeiro",
+      "reply": "Responder",
+      "jumpToOriginal": "Ir para o comentário original",
+      "deletedComment": "comentário excluído"
+    },
+    "mention": {
+      "noUsersFound": "Nenhum usuário encontrado"
     },
     "deferDueDate": {
       "title": "Data de vencimento antecipada",
@@ -652,15 +1323,20 @@
     },
     "assignee": {
       "placeholder": "Digite para atribuir um usuário…",
+      "placeholderMore": "Atribuir a outro…",
       "selectPlaceholder": "Atribuir este usuário",
       "assignSuccess": "O usuário foi atribuído com sucesso.",
       "unassignSuccess": "O usuário foi desatribuído com sucesso."
     },
     "label": {
+      "placeholder": "Digite para adicionar uma etiqueta…",
       "createPlaceholder": "Adicionar como nova etiqueta",
+      "linkShareCannotCreate": "Não é possível criar novas etiquetas a partir de um link compartilhado. Só é possível adicionar etiquetas já usadas neste projeto.",
+      "removeLabel": "Remover etiqueta {label}",
       "addSuccess": "A etiqueta foi adicionada com sucesso.",
       "removeSuccess": "A etiqueta foi removida com sucesso.",
       "addCreateSuccess": "A etiqueta foi criada e adicionada com sucesso.",
+      "createFailed": "Estas etiquetas não puderam ser criadas e não foram adicionadas: {labels}",
       "delete": {
         "header": "Excluir este marcador",
         "text1": "Tem certeza de que deseja excluir este marcador?",
@@ -678,6 +1354,8 @@
     "relation": {
       "add": "Adicionar uma nova relação de tarefas",
       "new": "Nova Relação de Tarefas",
+      "searchPlaceholder": "Digite para pesquisar uma tarefa a adicionar como relacionada…",
+      "createPlaceholder": "Adicionar como tarefa relacionada",
       "differentProject": "Esta tarefa pertence a um projeto diferente.",
       "noneYet": "Ainda não há relações de tarefas.",
       "delete": "Excluir Relação Entre Tarefas",
@@ -703,6 +1381,9 @@
       "after": "{amount} {unit} antes de {type}",
       "beforeShort": "antes",
       "afterShort": "depois",
+      "periodUnit": "Unidade de tempo",
+      "periodDirection": "Antes ou depois",
+      "periodRelativeTo": "Relativo a",
       "onDueDate": "Na data de vencimento",
       "onStartDate": "Na data de início",
       "onEndDate": "Na data de término",
@@ -710,8 +1391,19 @@
       "dateAndTime": "Data e hora"
     },
     "repeat": {
+      "everyDay": "Todo dia",
+      "everyWeek": "Toda semana",
+      "every30d": "A cada 30 dias",
+      "summary": {
+        "minutes": "A cada minuto | A cada {count} minutos",
+        "hours": "A cada hora | A cada {count} horas",
+        "days": "Todo dia | A cada {count} dias",
+        "weeks": "Toda semana | A cada {count} semanas",
+        "fromCurrentDate": "{interval}, a partir da data de conclusão"
+      },
       "mode": "Modo repetição",
       "monthly": "Mensalmente",
+      "fromCurrentDate": "A partir da data de conclusão",
       "each": "Cada",
       "specifyAmount": "Especifique uma quantidade…",
       "hours": "Horas",
@@ -721,6 +1413,7 @@
     },
     "quickAddMagic": {
       "hint": "Use prefixos mágicos para definir datas de vencimento, responsáveis e outras propriedades da tarefa.",
+      "quickEntryHint": "Use prefixos mágicos para datas, etiquetas e mais. Abra o aplicativo principal do Cadence e confira a dica na entrada de tarefas para mais detalhes.",
       "title": "Adição Mágica Rápida",
       "intro": "Ao criar uma tarefa, você pode usar palavras-chave especiais para adicionar diretamente atributos à tarefa recém-criada. Isto permite adicionar atributos comumente usados a tarefas muito mais rápido.",
       "multiple": "Você pode usar esta opção várias vezes.",
@@ -737,6 +1430,7 @@
       "project4": "Por exemplo: {prefix}\"Etiqueta com espaços\".",
       "dateAndTime": "Data e hora",
       "date": "Qualquer data será usada como data de vencimento para a nova tarefa. Você pode usar datas em qualquer um desses formatos:",
+      "dateWeekday": "qualquer dia da semana, usará a próxima data com esse dia",
       "dateCurrentYear": "usará o ano atual",
       "dateNth": "usará o {day} dia do mês atual",
       "dateTime": "Combine qualquer um dos formatos de data com \"{time}\" (ou {timePM}) para definir uma hora.",
@@ -748,6 +1442,7 @@
     "title": "Equipes",
     "noTeams": "Atualmente você não faz parte de nenhuma equipe.",
     "create": {
+      "title": "Criar uma equipe",
       "success": "A equipe foi criada com sucesso."
     },
     "edit": {
@@ -766,18 +1461,21 @@
         "header": "Excluir a equipe",
         "text1": "Tem certeza de que deseja excluir esta equipe e todos os seus membros?",
         "text2": "Todos os membros da equipe perderão acesso a projetos compartilhados com esta equipe. Isso NÃO PODERÁ SER DESFEITO!",
+        "cleanupText": "Nos projetos a que os membros da equipe perderem o acesso, o seguinte também será excluído:",
         "success": "A equipe foi excluída com sucesso."
       },
       "deleteUser": {
         "header": "Remover um usuário da equipe",
         "text1": "Tem certeza de que deseja remover este usuário da sua equipe?",
         "text2": "Eles perderão acesso a todos os projetos aos quais esta equipe tem acesso. Isso NÃO PODERÁ SER DESFAZENO!",
+        "cleanupText": "Nos projetos a que este usuário perder o acesso, o seguinte também será excluído:",
         "success": "O usuário foi removido da equipe com sucesso."
       },
       "leave": {
         "title": "Sair da Equipe",
         "text1": "Tem certeza de que deseja sair desta equipe?",
         "text2": "Você perderá acesso a todos os projetos aos quais esta equipe tem acesso. Se mudar de ideia, você precisará de um administrador de equipe para adicioná-lo novamente.",
+        "cleanupText": "Nos projetos a que você perder o acesso, o seguinte também será excluído:",
         "success": "Você deixou a equipe com sucesso."
       }
     },
@@ -788,7 +1486,9 @@
       "description": "Descrição",
       "descriptionPlaceholder": "Descreva a equipe aqui, aperte '/' para mais opções…",
       "admin": "Administrador",
-      "member": "Membro"
+      "member": "Membro",
+      "isPublic": "Equipe pública",
+      "isPublicDescription": "Torna a equipe visível publicamente. Quando ativado, qualquer pessoa pode compartilhar projetos com esta equipe, mesmo sem ser membro direto."
     }
   },
   "keyboardShortcuts": {
@@ -803,6 +1503,7 @@
     "task": {
       "title": "Página de tarefas",
       "done": "Marcar tarefa como concluída / desfeita",
+      "doneAndBack": "Marcar tarefa como concluída e voltar",
       "assign": "Atribuir esta tarefa a um usuário",
       "labels": "Adicionar etiquetas a esta tarefa",
       "dueDate": "Alterar a data de vencimento desta tarefa",
@@ -815,7 +1516,12 @@
       "delete": "Excluir esta tarefa",
       "priority": "Alterar a prioridade desta tarefa",
       "favorite": "Marcar esta tarefa como favorita / não favorita",
-      "save": "Salvar a tarefa atual"
+      "openProject": "Abrir o projeto desta tarefa",
+      "save": "Salvar a tarefa atual",
+      "copyIdentifier": "Copiar identificador da tarefa para a área de transferência",
+      "copyIdentifierAndTitle": "Copiar identificador e título da tarefa para a área de transferência",
+      "copyIdentifierTitleAndUrl": "Copiar identificador, título e URL da tarefa para a área de transferência",
+      "copyUrl": "Copiar URL da tarefa para a área de transferência"
     },
     "project": {
       "title": "Exibição de Projeto",
@@ -831,7 +1537,26 @@
       "labels": "Navegar para etiquetas",
       "teams": "Navegar para equipes",
       "projects": "Navegar para projetos"
+    },
+    "list": {
+      "title": "Lista de tarefas",
+      "navigateDown": "Destacar próxima tarefa",
+      "navigateUp": "Destacar tarefa anterior",
+      "open": "Abrir tarefa destacada"
+    },
+    "gantt": {
+      "title": "Gráfico de Gantt",
+      "moveTaskLeft": "Mover tarefa para uma data anterior",
+      "moveTaskRight": "Mover tarefa para uma data posterior",
+      "expandTaskLeft": "Antecipar a data de início da tarefa",
+      "expandTaskRight": "Adiar a data de término da tarefa",
+      "shrinkTaskLeft": "Reduzir tarefa a partir da data de início",
+      "shrinkTaskRight": "Reduzir tarefa a partir da data de término"
     }
+  },
+  "update": {
+    "available": "Uma nova versão do Cadence está disponível.",
+    "do": "Atualizar"
   },
   "menu": {
     "edit": "Editar",
@@ -839,8 +1564,12 @@
     "duplicate": "Duplicar",
     "delete": "Excluir",
     "unarchive": "Desarquivar",
+    "setBackground": "Configurações de plano de fundo",
     "share": "Compartilhar",
-    "createProject": "Criar projeto"
+    "createProject": "Criar projeto",
+    "cantArchiveIsDefault": "Você não pode arquivar isto porque é o seu projeto padrão.",
+    "cantDeleteIsDefault": "Você não pode excluir isto porque é o seu projeto padrão.",
+    "views": "Visualizações"
   },
   "apiConfig": {
     "url": "Cadence URL",
@@ -859,12 +1588,22 @@
   "notification": {
     "title": "Notificações",
     "none": "Você não tem nenhuma notificação. Tenha um bom dia!",
+    "explainer": "As notificações aparecerão aqui quando ocorrerem ações, projetos ou tarefas nos quais você se inscreveu.",
+    "read": "Lidas",
+    "unread": "Não lidas",
     "markAllRead": "Marcar todas as notificações como lidas",
-    "markAllReadSuccess": "Todas as notificações marcadas como lidas."
+    "markAllReadSuccess": "Todas as notificações marcadas como lidas.",
+    "subscribeFeed": "Inscrever-se nas notificações via feed Atom",
+    "clearAll": "Limpar notificações",
+    "clearAllSuccess": "Todas as notificações foram limpas.",
+    "loadMore": "Carregar notificações mais antigas"
   },
   "quickActions": {
+    "title": "Pesquisa e ações rápidas",
+    "notLoggedIn": "Entre primeiro na janela principal do Cadence.",
     "commands": "Comandos",
     "placeholder": "Digite um comando ou pesquise…",
+    "hint": "Você pode usar {project} para limitar a pesquisa a um projeto. Combine {project} ou {label} (etiquetas) com uma consulta para pesquisar uma tarefa com essas etiquetas ou nesse projeto. Use {assignee} para pesquisar apenas equipes. Pesquisar um número encontra a tarefa com esse número, seja o exibido na tarefa ou o que está na URL dela.",
     "tasks": "Tarefas",
     "projects": "Projetos",
     "teams": "Equipes",
@@ -874,13 +1613,31 @@
     "newTeam": "Digite o nome da nova equipe…",
     "createTask": "Criar uma tarefa no projeto atual ({title})",
     "createProject": "Criar um projeto",
+    "removePrefillDescription": "Remover a descrição",
+    "results": "Nenhum resultado | {count} resultado | {count} resultados",
+    "resultTypes": {
+      "command": "Comando",
+      "task": "Tarefa",
+      "project": "Projeto",
+      "team": "Equipe",
+      "label": "Etiqueta"
+    },
     "cmds": {
       "newTask": "Nova tarefa",
       "newProject": "Novo projeto",
       "newTeam": "Nova equipe"
     }
   },
+  "reaction": {
+    "reactedWith": "{user} reagiu com {value}",
+    "reactedWithAnd": "{users} e {lastUser} reagiram com {value}",
+    "reactedWithAndMany": "{users} e mais {num} reagiram com {value}",
+    "add": "Adicionar sua reação"
+  },
   "error": {
+    "error": "Erro",
+    "success": "Sucesso",
+    "0001": "Você não tem permissão para fazer isto.",
     "1001": "Já existe um usuário com esse nome.",
     "1002": "Já existe um usuário com este endereço de e-mail.",
     "1004": "Nenhum usuário e senha especificados.",
@@ -893,15 +1650,42 @@
     "1012": "Endereço de e-mail do usuário não confirmado.",
     "1013": "A senha nova está vazia.",
     "1014": "A senha antiga está vazia.",
+    "1015": "O TOTP já está ativado para este usuário.",
+    "1016": "O TOTP não está ativado para este usuário.",
+    "1017": "O código TOTP é inválido.",
     "1018": "Configuração do tipo de avatar do usuário é inválida.",
+    "1019": "Nenhum endereço de e-mail foi fornecido pelo provedor OpenID. Verifique se o provedor OpenID disponibiliza publicamente um endereço de e-mail para sua conta.",
+    "1020": "Esta conta está desativada. Verifique seus e-mails ou fale com o administrador.",
+    "1021": "Esta conta é gerenciada por um provedor de autenticação de terceiros.",
+    "1022": "O nome de usuário não pode conter espaços.",
+    "1023": "Você não pode fazer isso em um compartilhamento por link.",
+    "1024": "Dados de claim inválidos para o campo {field} do tipo {type}.",
+    "1025": "O fuso horário '{timezone}' é inválido. Selecione um fuso horário válido da lista.",
+    "1035": "Não há nenhuma alteração de e-mail pendente para confirmar.",
+    "1036": "Aguarde um minuto antes de solicitar outro e-mail de confirmação.",
+    "1038": "O escopo personalizado definido pelo provedor OIDC está malformado. Verifique se o provedor OpenID define os dados corretamente para o seu escopo. Confira principalmente se um oidcID foi definido.",
+    "1039": "Este código TOTP já foi utilizado. Aguarde o próximo código.",
+    "1040": "Esta conta está bloqueada devido a muitas tentativas de login malsucedidas. Você pode redefinir sua senha para desbloqueá-la.",
+    "1041": "Muitas tentativas malsucedidas. Aguarde alguns minutos e tente novamente.",
     "2001": "O ID não pode estar vazio ou 0.",
     "2002": "Alguns dos dados da requisição eram inválidos.",
+    "2003": "O fuso horário '{timezone}' é inválido.",
+    "2005": "Este link de convite é inválido ou expirou.",
+    "2006": "Este link de convite não existe.",
+    "2007": "Equipes gerenciadas externamente não podem ser anexadas a um link de convite.",
     "3001": "O Projeto não existe.",
     "3004": "Você precisa ter permissões de leitura nesse projeto para executar essa ação.",
     "3005": "O título do projeto não pode estar em branco.",
     "3006": "O compartilhamento de projeto não existe.",
     "3007": "Já existe um projeto com este identificador.",
     "3008": "O projeto está arquivado e, portanto, só pode ser acessado como somente leitura. Isso também se aplica a todas as tarefas associadas a este projeto.",
+    "3016": "O projeto pai está arquivado. Desarquive o projeto pai primeiro.",
+    "3017": "O projeto padrão deve ser um projeto no qual você possa escrever.",
+    "3018": "Este projeto está na lixeira. Restaure-o primeiro.",
+    "3019": "O projeto pai está na lixeira. Restaure-o primeiro.",
+    "3020": "A hierarquia deste projeto é grande demais para ser movida para baixo do projeto pai escolhido.",
+    "4001": "O título da tarefa não pode ficar vazio.",
+    "4002": "A tarefa não existe.",
     "4003": "Todas as tarefas da edição em massa devem pertencer ao mesmo projeto.",
     "4004": "Precisa de pelo menos uma tarefa quando há edição em massa de tarefas.",
     "4005": "Você não tem o direito de ver a tarefa.",
@@ -919,12 +1703,22 @@
     "4017": "Comparador de filtros de tarefas inválido.",
     "4018": "Concatenador de filtro de tarefas inválido.",
     "4019": "Valor de filtro de tarefas inválido.",
+    "4020": "Este anexo não pertence a essa tarefa.",
+    "4021": "Este usuário já é responsável por essa tarefa.",
+    "4022": "Informe a que o horário do lembrete é relativo.",
+    "4023": "Não é possível criar um ciclo de relações entre tarefas.",
+    "4034": "O arquivo não existe.",
+    "4035": "O arquivo enviado excede o tamanho máximo configurado.",
+    "4040": "Esta tarefa está na lixeira.",
+    "4041": "A hierarquia desta tarefa é grande demais para adicionar mais subtarefas ou tarefas pai.",
     "6001": "O nome da equipe não pode estar vazio.",
     "6002": "A equipe não existe.",
     "6004": "A equipe já tem acesso a esse projeto.",
     "6005": "Usuário já é um membro deste grupo.",
     "6006": "Não é possível excluir o último membro da equipe.",
     "6007": "A equipe não tem acesso ao projeto para executar essa ação.",
+    "6008": "Nenhuma equipe foi encontrada para o ID e o emissor OIDC informados.",
+    "6009": "Nenhuma equipe com a propriedade oidcId foi encontrada para o usuário.",
     "7002": "O usuário já tem acesso a esse projeto.",
     "7003": "Você não tem acesso a esse projeto.",
     "8001": "Esta etiqueta já existe nessa tarefa.",
@@ -936,19 +1730,79 @@
     "10003": "Você não pode remover o último bucket em um projeto.",
     "10004": "Você não pode adicionar a tarefa a este bucket, pois ela já excedeu o limite de tarefas que ele pode manter.",
     "10005": "Só pode haver um bucket concluído por projecto.",
+    "10007": "Uma visualização de projeto pode ter no máximo 100 buckets.",
     "11001": "O filtro salvo não existe.",
     "11002": "Filtros salvos não estão disponíveis para compartilhamentos de links.",
     "12001": "A entidade de subscrição é inválida.",
     "12002": "Você já assinou a entidade em si ou uma entidade pai.",
+    "12003": "Você deve informar um usuário para buscar as inscrições.",
     "13001": "Este link compartilhado requer uma senha para autenticação, mas nenhum foi fornecido.",
-    "error": "Erro",
-    "success": "Sucesso",
-    "0001": "Você não tem permissão para fazer isto."
+    "13002": "A senha do compartilhamento por link informada é inválida.",
+    "13003": "O token do compartilhamento por link informado é inválido.",
+    "14001": "O token de API informado é inválido.",
+    "14002": "A permissão {permission} do grupo {group} é inválida.",
+    "14005": "Já existe uma migração deste serviço em andamento. Aguarde até que ela termine.",
+    "14009": "O arquivo zip informado não contém um arquivo de dados do Cadence. Certifique-se de enviar uma exportação do Cadence.",
+    "14010": "Não foi possível analisar o arquivo informado. Certifique-se de que é um arquivo de exportação válido.",
+    "14011": "O arquivo informado não é um arquivo zip válido.",
+    "14012": "O arquivo informado não contém nenhum dado.",
+    "14013": "A exportação foi criada com uma versão do Cadence antiga demais para ser importada. Crie uma nova exportação com uma versão mais recente.",
+    "14016": "Não foi possível analisar a configuração de importação. Certifique-se de que é um objeto JSON válido.",
+    "14018": "A importação contém mais itens do que o máximo configurado.",
+    "14019": "O estado da migração é inválido ou expirou. Inicie a migração novamente.",
+    "14020": "Um projeto na importação tem mais visualizações do que o permitido.",
+    "14041": "A coluna {column} foi mapeada mais de uma vez. Mapeie cada coluna para apenas um atributo.",
+    "14042": "A linha {row} do arquivo CSV tem mais de {max} etiquetas.",
+    "14201": "O Planka rejeitou as credenciais informadas. Verifique a URL e a chave de API ou o nome de usuário e a senha.",
+    "14202": "A conta do Planka exige uma etapa extra de login (código de dois fatores ou aceite dos termos). Entre no Planka pelo navegador uma vez ou use uma chave de API em vez de nome de usuário e senha.",
+    "14203": "É necessário informar a URL do Planka e uma chave de API ou nome de usuário e senha.",
+    "14204": "Não foi possível acessar uma API do Planka na URL informada. Verifique a URL e se o Cadence consegue acessar a instância.",
+    "14205": "A URL do Planka aponta para um endereço de rede privada ou local, que o Cadence bloqueia por padrão. Um administrador pode permitir isso definindo outgoingrequests.allownonroutableips como true.",
+    "15002": "Esta conta no provedor de identidade já está vinculada a outra conta do Cadence.",
+    "15003": "Você já vinculou uma conta deste provedor. Desvincule-a primeiro.",
+    "15004": "Esta conta vinculada não existe."
   },
   "about": {
-    "title": "Sobre"
+    "title": "Sobre",
+    "version": "Versão: {version}",
+    "frontendVersion": "Versão do frontend: {version}",
+    "apiVersion": "Versão da API: {version}",
+    "proActive": "Pro ativo"
+  },
+  "timeTracking": {
+    "title": "Controle de tempo",
+    "stop": "Parar cronômetro",
+    "running": "Cronômetro em execução",
+    "logTime": "Registrar tempo",
+    "editEntry": "Editar registro",
+    "commentLabel": "Comentário",
+    "form": {
+      "task": "Tarefa",
+      "taskSearch": "Pesquisar uma tarefa…",
+      "commentPlaceholder": "No que você trabalhou?",
+      "save": "Salvar registro",
+      "startTimer": "Iniciar cronômetro",
+      "update": "Atualizar registro",
+      "smartFill": "Preencher com o último registro",
+      "endsSpanningEntriesAt": "Iniciar este cronômetro encerra seus registros de tempo sobrepostos às {time}.",
+      "privateHint": "Sem um projeto ou tarefa, somente você pode ver este registro."
+    },
+    "list": {
+      "emptyTask": "Nenhum tempo registrado para esta tarefa ainda.",
+      "emptyFiltered": "Nenhum tempo registrado para os filtros selecionados.",
+      "total": "Total",
+      "pageTotal": "Total nesta página",
+      "time": "Tempo",
+      "duration": "Duração"
+    },
+    "browse": {
+      "selectRange": "Selecione um intervalo",
+      "userSearch": "Pesquisar um usuário…"
+    },
+    "noProject": "Sem projeto"
   },
   "time": {
+    "justNow": "agora mesmo",
     "units": {
       "seconds": "segundo|segundos",
       "minutes": "minuto|minutos",
@@ -957,5 +1811,151 @@
       "weeks": "semana|semanas",
       "years": "ano|anos"
     }
+  },
+  "admin": {
+    "title": "Administração",
+    "labels": {
+      "users": "Usuários",
+      "tasks": "Tarefas"
+    },
+    "overview": {
+      "shares": "Compartilhamentos",
+      "linkSharesShort": "link",
+      "teamSharesShort": "equipe",
+      "userSharesShort": "usuário",
+      "version": "Versão",
+      "license": "Licença",
+      "licenseValidUntil": "Válida até",
+      "licenseExpiresIn": "em {days} dias",
+      "licenseLastVerified": "Última verificação",
+      "licenseNever": "nunca",
+      "licenseLastCheckFailed": "a última verificação falhou",
+      "licenseFeatures": "Recursos",
+      "licenseInstance": "ID da instância",
+      "licenseManage": "Gerenciar"
+    },
+    "searchUsersPlaceholder": "Pesquisar por nome de usuário ou e-mail…",
+    "users": {
+      "status": "Status",
+      "details": "Detalhes",
+      "detailsTitle": "Usuário: {username}",
+      "issuer": "Emissor",
+      "issuerLocal": "Local",
+      "issuerUrl": "URL do emissor",
+      "subject": "Subject",
+      "statusActive": "Ativo",
+      "statusEmailConfirmation": "Confirmação de e-mail necessária",
+      "statusDisabled": "Desativado",
+      "statusLocked": "Conta bloqueada",
+      "isAdminLabel": "Administrador",
+      "addUser": "Adicionar usuário",
+      "createTitle": "Criar usuário",
+      "nameLabel": "Nome",
+      "skipEmailConfirm": "Pular confirmação de e-mail",
+      "createSubmit": "Criar usuário",
+      "saveButton": "Salvar alterações",
+      "newPasswordLabel": "Nova senha",
+      "setPassword": "Definir senha",
+      "setPasswordSuccess": "A senha de {username} foi atualizada.",
+      "sendResetEmail": "Enviar e-mail de redefinição de senha",
+      "sendResetEmailSuccess": "Um e-mail de redefinição de senha foi enviado para {username}.",
+      "editSettings": "Editar configurações",
+      "settingsTitle": "Configurações de {username}",
+      "settingsEditingOther": "Você está editando as configurações de {username}, não as suas. As alterações se aplicam à conta dessa pessoa.",
+      "backToUsers": "Voltar para usuários",
+      "createdSuccess": "Usuário {username} criado.",
+      "updatedSuccess": "Usuário {username} atualizado.",
+      "deletedSuccess": "Usuário {username} excluído.",
+      "deleteScheduledSuccess": "O usuário {username} receberá um e-mail de confirmação para agendar a exclusão.",
+      "confirmDeleteTitle": "Excluir usuário?",
+      "confirmDeleteIntro": "Como o usuário {username} deve ser excluído?",
+      "deleteModeScheduled": "Agendar exclusão",
+      "deleteModeScheduledHelp": "Agendar exclusão envia ao usuário um e-mail de confirmação, como em uma exclusão de conta iniciada pelo próprio usuário.",
+      "deleteModeNow": "Excluir agora",
+      "deleteModeNowHelp": "Excluir agora remove o usuário e todos os seus dados imediatamente. Esta ação não pode ser desfeita."
+    },
+    "projects": {
+      "ownerLabel": "Proprietário",
+      "reassignOwner": "Reatribuir proprietário",
+      "reassignTitle": "Reatribuir {title}",
+      "reassignedSuccess": "Proprietário do projeto reatribuído.",
+      "newOwnerLabel": "Novo proprietário",
+      "searchPlaceholder": "Pesquisar projetos…",
+      "filterByOwner": "Filtrar por proprietário",
+      "hideDefaultProjects": "Ocultar projetos padrão"
+    },
+    "inviteLinks": {
+      "title": "Links de convite",
+      "create": "Criar link de convite",
+      "name": "Nome do link",
+      "teams": "Equipes para ingressar",
+      "maxUses": "Máximo de usos",
+      "unlimited": "Ilimitado",
+      "uses": "Usos",
+      "expiresAt": "Expira em",
+      "neverExpires": "Nunca expira",
+      "createdBy": "Criado por",
+      "skipEmailConfirm": "Pular confirmação de e-mail",
+      "shownOnce": "Este link é exibido apenas uma vez. Copie-o antes de fechar esta janela.",
+      "url": "Link de convite",
+      "copy": "Copiar link",
+      "copied": "Link copiado",
+      "delete": "Excluir link de convite",
+      "deleteConfirm": "Excluir “{name}”? As pessoas não poderão mais se cadastrar com este link. As contas existentes continuarão ativas.",
+      "deleted": "Link de convite excluído.",
+      "empty": "Nenhum link de convite ainda. Crie um link para convidar pessoas para esta instância.",
+      "futureExpiry": "Escolha uma data de expiração no futuro.",
+      "creatorDeleted": "Usuário excluído"
+    }
+  },
+  "trash": {
+    "restoreSuccess": "A tarefa foi restaurada.",
+    "deleteForeverSuccess": "A tarefa foi excluída permanentemente.",
+    "emptySuccess": "A lixeira foi esvaziada.",
+    "title": "Lixeira",
+    "restore": "Restaurar",
+    "deleteForever": "Excluir permanentemente",
+    "empty": "Esvaziar lixeira",
+    "noTasks": "Não há tarefas na lixeira.",
+    "deletedBy": "Excluída por {user} {since}",
+    "deleted": "Excluída {since}",
+    "daysLeft": "Será excluída permanentemente hoje | Será excluída permanentemente em {count} dia | Será excluída permanentemente em {count} dias",
+    "deleteForeverModal": {
+      "header": "Excluir esta tarefa permanentemente",
+      "text": "Isso exclui permanentemente \"{task}\" com seus comentários, anexos, lembretes e relações. Os registros de tempo permanecem no projeto. Esta ação não pode ser desfeita."
+    },
+    "emptyModal": {
+      "text": "Não há tarefas que você possa excluir. | Isso exclui permanentemente 1 tarefa. Esta ação não pode ser desfeita. | Isso exclui permanentemente {count} tarefas. Esta ação não pode ser desfeita.",
+      "byOthers": "1 delas foi movida para a lixeira por outra pessoa. | {count} delas foram movidas para a lixeira por outras pessoas.",
+      "includeOthers": "Excluir também as tarefas que outras pessoas moveram para a lixeira"
+    },
+    "open": "Abrir lixeira",
+    "taskInTrash": "Esta tarefa está na lixeira. Ela foi excluída {since}.",
+    "taskInTrashBy": "Esta tarefa está na lixeira. {user} a excluiu {since}.",
+    "taskInTrashTitle": "Tarefa na lixeira",
+    "inTrash": "Na lixeira",
+    "daysLeftShort": "será excluída permanentemente hoje | resta {count} dia | restam {count} dias",
+    "deletedByYou": "Excluída por você {since}",
+    "taskInTrashByYou": "Esta tarefa está na lixeira. Você a excluiu {since}.",
+    "tabs": {
+      "label": "Seções da lixeira"
+    },
+    "restoreProjectSuccess": "O projeto foi restaurado.",
+    "restoreParentProject": "Restaurar projeto pai",
+    "deleteProjectForeverSuccess": "O projeto foi excluído permanentemente.",
+    "noProjects": "Não há projetos na lixeira.",
+    "subProjects": "+{count} subprojeto | +{count} subprojetos",
+    "deleteProjectForeverModal": {
+      "header": "Excluir este projeto permanentemente",
+      "text": "Isso exclui permanentemente \"{project}\" com seus subprojetos, tarefas, visualizações e compartilhamentos. Os registros de tempo permanecem com as pessoas que os registraram, sem um projeto. Esta ação não pode ser desfeita."
+    },
+    "emptyProjectsModal": {
+      "text": "Não há projetos que você possa excluir. | Isso exclui permanentemente 1 projeto com tudo o que há nele. Esta ação não pode ser desfeita. | Isso exclui permanentemente {count} projetos com tudo o que há neles. Esta ação não pode ser desfeita.",
+      "byOthers": "1 deles foi movido para a lixeira por outra pessoa. | {count} deles foram movidos para a lixeira por outras pessoas.",
+      "includeOthers": "Excluir também os projetos que outras pessoas moveram para a lixeira"
+    },
+    "projectInTrash": "Este projeto está na lixeira. Ele foi excluído {since}.",
+    "projectInTrashBy": "Este projeto está na lixeira. {user} o excluiu {since}.",
+    "projectInTrashByYou": "Este projeto está na lixeira. Você o excluiu {since}."
   }
 }
