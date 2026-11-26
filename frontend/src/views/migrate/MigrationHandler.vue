@@ -74,7 +74,11 @@
 							:key="i"
 						/>
 					</div>
-					<Logo class="logo" />
+					<img
+						:src="logoUrl"
+						alt="Cadence"
+						class="logo"
+					>
 				</div>
 				<p>{{ $t('migrate.inProgress') }}</p>
 			</div>
@@ -150,7 +154,7 @@ import {computed, nextTick, ref, watch} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useRoute, useRouter} from 'vue-router'
 
-import Logo from '@/assets/logo.svg?component'
+import logoUrl from '@/assets/logo-cgear.png'
 import Message from '@/components/misc/Message.vue'
 import MigrationCredentialsForm, {type PlankaCredentials} from './MigrationCredentialsForm.vue'
 
