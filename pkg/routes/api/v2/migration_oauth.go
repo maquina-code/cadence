@@ -94,6 +94,6 @@ func registerOAuthMigrator(api huma.API, enabled bool, factory func() migration.
 	migrator := func() migration.Migrator { return factory() }
 	registerMigrationStatus(api, name, tags, migrator)
 	registerMigrationMigrate[migrationMigrateBody](api, name, tags,
-		"Starts a migration of the authenticated user's data from this service into Vikunja. The migration runs asynchronously; this returns once it has been queued. Refuses with 400 if the state is missing, expired, already used or was issued to another user, and with 412 if a migration for this service is already running.",
+		"Starts a migration of the authenticated user's data from this service into Cadence. The migration runs asynchronously; this returns once it has been queued. Refuses with 400 if the state is missing, expired, already used or was issued to another user, and with 412 if a migration for this service is already running.",
 		migrator)
 }

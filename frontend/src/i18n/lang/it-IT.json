@@ -37,7 +37,7 @@
       "usernameEmail": "Nome utente o indirizzo e-mail",
       "usernamePlaceholder": "es. frederick",
       "email": "Indirizzo e-mail",
-      "emailPlaceholder": "per es. frederic{'@'}vikunja.io",
+      "emailPlaceholder": "per es. frederic{'@'}example.com",
       "password": "Password",
       "forgotPassword": "Password dimenticata?",
       "resetPassword": "Reimposta la tua password",

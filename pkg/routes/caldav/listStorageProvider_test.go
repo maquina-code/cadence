@@ -56,7 +56,7 @@ func TestSubTask_Create(t *testing.T) {
 VERSION:2.0
 X-PUBLISHED-TTL:PT4H
 X-WR-CALNAME:Project 36 for Caldav tests
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid_child1
 DTSTAMP:20230301T073337Z
@@ -106,7 +106,7 @@ END:VCALENDAR`
 VERSION:2.0
 X-PUBLISHED-TTL:PT4H
 X-WR-CALNAME:Project 36 for Caldav tests
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid_child1
 DTSTAMP:20230301T073337Z
@@ -132,7 +132,7 @@ END:VCALENDAR`
 VERSION:2.0
 X-PUBLISHED-TTL:PT4H
 X-WR-CALNAME:Project 36 for Caldav tests
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid_grand_child1
 DTSTAMP:20230301T073337Z
@@ -195,7 +195,7 @@ END:VCALENDAR`
 VERSION:2.0
 X-PUBLISHED-TTL:PT4H
 X-WR-CALNAME:Project 36 for Caldav tests
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid_child1
 DTSTAMP:20230301T073337Z
@@ -259,7 +259,7 @@ func TestSubTask_Update(t *testing.T) {
 VERSION:2.0
 X-PUBLISHED-TTL:PT4H
 X-WR-CALNAME:Project 36 for Caldav tests
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-test-child-task
 DTSTAMP:20230301T073337Z
@@ -318,7 +318,7 @@ END:VCALENDAR`
 VERSION:2.0
 X-PUBLISHED-TTL:PT4H
 X-WR-CALNAME:Project 36 for Caldav tests
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-test-parent-task
 DTSTAMP:20230301T073337Z
@@ -373,7 +373,7 @@ END:VCALENDAR`
 VERSION:2.0
 X-PUBLISHED-TTL:PT4H
 X-WR-CALNAME:Project 36 for Caldav tests
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-test-child-task
 DTSTAMP:20230301T073337Z
@@ -439,7 +439,7 @@ END:VCALENDAR`
 VERSION:2.0
 X-PUBLISHED-TTL:PT4H
 X-WR-CALNAME:Project 36 for Caldav tests
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-test-child-task
 DTSTAMP:20230301T073337Z
@@ -496,7 +496,7 @@ func TestUpdateResource_TaskIdentity(t *testing.T) {
 	const taskUID = "uid-caldav-test"
 	const taskContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-test
 DTSTAMP:20230301T073337Z
@@ -664,7 +664,7 @@ func TestCreateResource_ExistingUID(t *testing.T) {
 	const taskUID = "uid-caldav-test"
 	const taskContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-test
 DTSTAMP:20230301T073337Z
@@ -721,7 +721,7 @@ END:VCALENDAR`
 
 		_, err := storage.CreateResource("/dav/projects/38/uid-caldav-test-fresh.ics", `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-test-fresh
 DTSTAMP:20230301T073337Z

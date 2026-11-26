@@ -37,7 +37,7 @@
       "usernameEmail": "Nom d’utilisateur·rice ou adresse courriel",
       "usernamePlaceholder": "par ex. frederic",
       "email": "Adresse électronique",
-      "emailPlaceholder": "p. ex. frederic{'@'}vikunja.io",
+      "emailPlaceholder": "p. ex. frederic{'@'}example.com",
       "password": "Mot de passe",
       "forgotPassword": "Mot de passe oublié ?",
       "resetPassword": "Réinitialiser votre mot de passe",

@@ -110,7 +110,7 @@ func TestSavedFilterCollection_ChildHrefs(t *testing.T) {
 func TestPseudoCollection_Writes(t *testing.T) {
 	const newTaskContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-new
 DTSTAMP:20230301T073337Z
@@ -120,7 +120,7 @@ END:VCALENDAR`
 
 	const doneTaskContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-test
 DTSTAMP:20230301T073337Z
@@ -609,7 +609,7 @@ func favoriteTask(t *testing.T, taskID int64, u *user.User) {
 func TestArchivedProject_WritesAreForbidden(t *testing.T) {
 	const taskContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-new
 DTSTAMP:20230301T073337Z
@@ -703,7 +703,7 @@ END:VCALENDAR`
 func TestCreateResource_MissesBeforeDenials(t *testing.T) {
 	const newTaskContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-new
 DTSTAMP:20230301T073337Z
@@ -713,7 +713,7 @@ END:VCALENDAR`
 
 	const existingTaskContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Vikunja Todo App//EN
+PRODID:-//Cadence Todo App//EN
 BEGIN:VTODO
 UID:uid-caldav-test
 DTSTAMP:20230301T073337Z

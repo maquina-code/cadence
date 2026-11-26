@@ -67,7 +67,7 @@ func DiscoverServer(ctx context.Context, input string) (string, *Info, error) {
 	}
 
 	return "", nil, output.New(output.CodeValidation,
-		"couldn't find a Vikunja instance reachable from %q — tried:\n  - %s\nlast error: %v",
+		"couldn't find a Cadence instance reachable from %q — tried:\n  - %s\nlast error: %v",
 		input, strings.Join(attempts, "\n  - "), lastErr)
 }
 

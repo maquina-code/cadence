@@ -168,7 +168,7 @@ func Init(ctx context.Context, opts *Options) (*Result, error) {
 
 	// 2. Server URL.
 	if opts.Server == "" {
-		v, err := prompter.ReadLine("Vikunja server URL: ")
+		v, err := prompter.ReadLine("Cadence server URL: ")
 		if err != nil {
 			return nil, err
 		}
@@ -192,7 +192,7 @@ func Init(ctx context.Context, opts *Options) (*Result, error) {
 	}
 	opts.Server = canonical
 	human := client.New(canonical, "")
-	progress(opts.Out, "Connected to Vikunja %s at %s", info.Version, canonical)
+	progress(opts.Out, "Connected to Cadence %s at %s", info.Version, canonical)
 
 	// 4. Acquire human JWT (transient — used until step 11). Default is the
 	// OAuth flow; --token / --use-password / --username+--password override.
@@ -260,7 +260,7 @@ func Init(ctx context.Context, opts *Options) (*Result, error) {
 	}
 	perms := client.PermissionsForBot(routes)
 	if len(perms) == 0 {
-		return nil, output.New(output.CodeUnknown, "no API token permissions available — Vikunja /routes returned no matching groups")
+		return nil, output.New(output.CodeUnknown, "no API token permissions available — Cadence /routes returned no matching groups")
 	}
 	mintedToken, err := human.CreateToken(ctx, &client.APIToken{
 		Title:       "veans for " + project.Title,
@@ -459,7 +459,7 @@ func validateBotUsername(name string) error {
 	}
 	if linkShareSuffix.MatchString(name) {
 		return output.New(output.CodeValidation,
-			"invalid bot username %q: `link-share-N` is reserved by Vikunja for share-link users",
+			"invalid bot username %q: `link-share-N` is reserved by Cadence for share-link users",
 			name)
 	}
 	return nil
@@ -545,7 +545,7 @@ func pickKanbanView(ctx context.Context, c *client.Client, projectID int64, view
 		}
 	}
 	if len(kanban) == 0 {
-		return nil, output.New(output.CodeNotFound, "no Kanban views on this project — create one in the Vikunja UI first")
+		return nil, output.New(output.CodeNotFound, "no Kanban views on this project — create one in the Cadence UI first")
 	}
 	if viewID != 0 {
 		for _, v := range kanban {
@@ -629,7 +629,7 @@ func bootstrapBuckets(ctx context.Context, c *client.Client, projectID, viewID i
 				case "n", "no":
 					return config.Buckets{}, output.New(output.CodeValidation,
 						"canonical buckets missing — either re-run `veans init` and answer Y to let veans bootstrap them, "+
-							"or create the missing buckets (%s) manually in Vikunja's UI and re-run `veans init`",
+							"or create the missing buckets (%s) manually in Cadence's UI and re-run `veans init`",
 						strings.Join(missing, ", "))
 				case "a", "abort":
 					return config.Buckets{}, output.New(output.CodeValidation, "user aborted bucket bootstrap")
@@ -677,7 +677,7 @@ func bootstrapBuckets(ctx context.Context, c *client.Client, projectID, viewID i
 	if out.Todo == 0 || out.InProgress == 0 || out.InReview == 0 || out.Done == 0 || out.Scrapped == 0 {
 		return config.Buckets{}, output.New(output.CodeValidation,
 			"canonical buckets missing — either re-run `veans init` and let veans bootstrap them, "+
-				"or create the missing canonical buckets (Todo / In Progress / In Review / Done / Scrapped) manually in Vikunja's UI and re-run `veans init`")
+				"or create the missing canonical buckets (Todo / In Progress / In Review / Done / Scrapped) manually in Cadence's UI and re-run `veans init`")
 	}
 	return out, nil
 }

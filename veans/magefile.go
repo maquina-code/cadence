@@ -88,7 +88,7 @@ func (Test) Filter(expr string) error {
 // Set VEANS_E2E_SKIP_BUILD=true to reuse a previously-built binary.
 func (Test) E2E() error {
 	if os.Getenv("VEANS_E2E_API_URL") == "" {
-		return fmt.Errorf("VEANS_E2E_API_URL is not set — start a Vikunja instance and export the URL")
+		return fmt.Errorf("VEANS_E2E_API_URL is not set — start a Cadence instance and export the URL")
 	}
 	if os.Getenv("VEANS_E2E_ADMIN_TOKEN") == "" && os.Getenv("VEANS_E2E_TESTING_TOKEN") == "" {
 		return fmt.Errorf("set VEANS_E2E_ADMIN_TOKEN, or VEANS_E2E_TESTING_TOKEN (matching the API's VIKUNJA_SERVICE_TESTINGTOKEN) so the suite can seed its own admin")

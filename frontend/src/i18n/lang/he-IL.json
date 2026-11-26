@@ -22,7 +22,7 @@
     "accountWillBeDeleted": "חשבונך יימחק, כולל כל הפרויקטים, מטלות ומצורפים."
   },
   "ready": {
-    "loading": "ויקוניה בטעינה…",
+    "loading": "Cadence בטעינה…",
     "errorOccured": "אירעה שגיאה:",
     "checkApiUrl": "נא לבדוק אם לינק ל-api הוא נכון.",
     "noApiUrlConfigured": "חסר לינק ל-api. נא להכניס להלן:"
@@ -37,7 +37,7 @@
       "usernameEmail": "שם משתמש או כתובת אימייל",
       "usernamePlaceholder": "למשל david",
       "email": "כתובת אימייל",
-      "emailPlaceholder": "למשל david{'@'}vikunja.io",
+      "emailPlaceholder": "למשל david{'@'}example.com",
       "password": "סיסמה",
       "forgotPassword": "שכחת סיסמתך?",
       "resetPassword": "לאפס סיסמתך",

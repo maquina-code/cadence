@@ -1,43 +1,39 @@
-<img src="https://vikunja.io/images/vikunja-logo.svg" alt="" style="display: block;width: 50%;margin: 0 auto;" width="50%"/>
+<p align="center">
+	<img src="frontend/src/assets/logo-cgear.png" alt="Cadence" width="160"/>
+</p>
 
-[![Build Status](https://github.com/go-vikunja/vikunja/actions/workflows/ci.yml/badge.svg)](https://github.com/go-vikunja/vikunja/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
-[![Install](https://img.shields.io/badge/download-v2.8.0-brightgreen.svg)](https://vikunja.io/docs/installing)
-[![Docker Pulls](https://img.shields.io/docker/pulls/vikunja/vikunja.svg)](https://hub.docker.com/r/vikunja/vikunja/)
-[![OpenAPI Docs](https://img.shields.io/badge/swagger-docs-brightgreen.svg)](https://try.vikunja.io/api/v2/docs)
 
-# Vikunja
+# Cadence
 
-> The task manager you actually own. 
+> The task manager you actually own.
 
-If Vikunja is useful to you, please consider [supporting the project](https://vikunja.io/support/). You can [buy a coffee](https://www.buymeacoffee.com/kolaente), [sponsor on GitHub](https://github.com/sponsors/kolaente) or buy [a sticker pack](https://vikunja.io/stickers).
-We're also offering [a hosted version of Vikunja](https://vikunja.cloud/) if you want a hassle-free solution for yourself or your team.
-If you or your company needs admin panel, audit logs or time tracking, check out [Vikunja Pro](https://vikunja.io/pro/).
+Cadence is a self-hosted to-do and project management app. It comes with a web app, a desktop app,
+CalDAV sync, an API and an MCP server for AI agents.
 
-> [!NOTE]
-> For the development of Vikunja, we're using LLM-Assisted coding tools in various parts of the codebase.
-> Most contributions made @tink-bot are built that way.
+Cadence is based on [Vikunja](https://vikunja.io), an open source to-do app developed by Vikunja and contributors.
 
 ## Table of contents
 
-- [Security Reports](#security-reports)
-- [Features](#features)
-- [Docs](#docs)
-	- [Roadmap](#roadmap)
-- [Contributing](#contributing)
+- [Running locally](#running-locally)
+- [Documentation](#documentation)
+- [Security reports](#security-reports)
 - [License](#license)
 	- [Unsplash Images](#unsplash-images)
 
-## Security Reports
+## Running locally
 
-If you find any security-related issues you don't want to disclose publicly, please use [the contact information on our website](https://vikunja.io/contact/#security).
+With Docker installed, build and start Cadence from the repository root:
 
-## Features
+```shell
+docker compose up -d --build
+```
 
-See [the features page](https://vikunja.io/features/) on our website for a more exhaustive list or 
-try it on [try.vikunja.io](https://try.vikunja.io)!
+Then open <http://localhost:3456>.
 
-## Docs
+## Documentation
+
+Cadence shares its codebase with Vikunja, so the Vikunja documentation applies to it:
 
 * [Installing](https://vikunja.io/docs/installing/)
 * [Build from source](https://vikunja.io/docs/build-from-sources/)
@@ -45,17 +41,16 @@ try it on [try.vikunja.io](https://try.vikunja.io)!
 * [Magefile](https://vikunja.io/docs/magefile/)
 * [Testing](https://vikunja.io/docs/testing/)
 
-All docs can be found on [the Vikunja home page](https://vikunja.io/docs/).
+Configuration keys and environment variables keep their original names (for example `VIKUNJA_SERVICE_PUBLICURL`).
 
-### Roadmap
+## Security reports
 
-See [the roadmap](https://my.vikunja.cloud/share/QFyzYEmEYfSyQfTOmIRSwLUpkFjboaBqQCnaPmWd/auth) (hosted on Vikunja!) for more!
-
-## Contributing
-
-Please check out the contribution guidelines on [the website](https://vikunja.io/docs/development/).
+If you find a security-related issue you don't want to disclose publicly, please report it privately to the
+maintainers of this repository instead of opening a public issue.
 
 ## License
+
+Cadence is a modified version of Vikunja, copyright 2018-present Vikunja and contributors.
 
 Most of this repository is licensed under [AGPL‑3.0‑or‑later](LICENSE).
 The contents of [`desktop/`](desktop/) are licensed under

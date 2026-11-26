@@ -38,7 +38,7 @@ func (c *Client) CreateBotUser(ctx context.Context, username, name string) (*Bot
 		var oe *output.Error
 		if errors.As(err, &oe) && oe.Code == output.CodeNotFound {
 			return nil, output.Wrap(output.CodeBotUsersUnavailable, err,
-				"this Vikunja instance does not expose /user/bots — upgrade to a newer version")
+				"this Cadence instance does not expose /user/bots — upgrade to a newer version")
 		}
 		return nil, err
 	}

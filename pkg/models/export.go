@@ -42,7 +42,7 @@ import (
 
 // The caller deletes the replaced export only after committing.
 func ExportUserData(s *xorm.Session, u *user.User) (previousExportFileID int64, err error) {
-	dumpFile, err := os.CreateTemp("", "vikunja-export-*.zip")
+	dumpFile, err := os.CreateTemp("", "cadence-export-*.zip")
 	if err != nil {
 		return 0, fmt.Errorf("error creating temp file: %w", err)
 	}

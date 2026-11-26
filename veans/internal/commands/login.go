@@ -54,7 +54,7 @@ back into the terminal instead. Use
 --token to paste in a personal API token, or --use-password / --username
 to force POST /login instead.
 
-Use this after revoking the bot's token in Vikunja's UI, or any time
+Use this after revoking the bot's token in Cadence's UI, or any time
 you want to rotate.`,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			path, err := config.Find("")
@@ -83,8 +83,8 @@ you want to rotate.`,
 	}
 	cmd.Flags().StringVar(&token, "token", "", "JWT or personal API token (skips OAuth/password)")
 	cmd.Flags().BoolVar(&usePassword, "use-password", false, "use POST /login instead of the default OAuth flow")
-	cmd.Flags().StringVar(&username, "username", "", "your Vikunja username (implies --use-password)")
-	cmd.Flags().StringVar(&password, "password", "", "your Vikunja password (implies --use-password; prompted if empty)")
+	cmd.Flags().StringVar(&username, "username", "", "your Cadence username (implies --use-password)")
+	cmd.Flags().StringVar(&password, "password", "", "your Cadence password (implies --use-password; prompted if empty)")
 	cmd.Flags().StringVar(&totp, "totp", "", "TOTP code if your account requires 2FA")
 	return cmd
 }

@@ -6,7 +6,7 @@
                 {
                     "key": "secret",
                     "default_value": "\u003ca-secret\u003e",
-                    "comment": "This secret is used to sign JWT tokens and for other cryptographic operations.\nDefault is a random secret which will be generated at each startup of Vikunja.\n(This means all already issued tokens will be invalid once you restart Vikunja)"
+                    "comment": "This secret is used to sign JWT tokens and for other cryptographic operations.\nDefault is a random secret which will be generated at each startup of Cadence.\n(This means all already issued tokens will be invalid once you restart Cadence)"
                 },
                 {
                     "key": "JWTSecret",
@@ -46,12 +46,12 @@
                 {
                     "key": "publicurl",
                     "default_value": "",
-                    "comment": "The public facing URL where your users can reach Vikunja. Used in emails and for the communication between api and frontend. The url must be a valid http or https url. This setting is required when cors.enable is true."
+                    "comment": "The public facing URL where your users can reach Cadence. Used in emails and for the communication between api and frontend. The url must be a valid http or https url. This setting is required when cors.enable is true."
                 },
                 {
                     "key": "rootpath",
                     "default_value": "\u003crootpath\u003e",
-                    "comment": "The base path on the file system where Vikunja stores its data (database, files, logs, plugins).\nDefaults to the current working directory. When running as a systemd service, this respects the WorkingDirectory= setting.\nVikunja will also look in this path for a config file, so you could provide only this variable to point to a folder\nwith a config file which will then be used.\nWhen a config file is pinned with the `--config` flag, this search is skipped and rootpath defaults to the directory containing that config file.\nA relative rootpath set in a pinned config file is resolved against that same directory."
+                    "comment": "The base path on the file system where Cadence stores its data (database, files, logs, plugins).\nDefaults to the current working directory. When running as a systemd service, this respects the WorkingDirectory= setting.\nVikunja will also look in this path for a config file, so you could provide only this variable to point to a folder\nwith a config file which will then be used.\nWhen a config file is pinned with the `--config` flag, this search is skipped and rootpath defaults to the directory containing that config file.\nA relative rootpath set in a pinned config file is resolved against that same directory."
                 },
                 {
                     "key": "maxitemsperpage",
@@ -106,7 +106,7 @@
                 {
                     "key": "enableemailreminders",
                     "default_value": "true",
-                    "comment": "If enabled, Vikunja will send an email to everyone who is either assigned to a task or created it when a task reminder\nis due."
+                    "comment": "If enabled, Cadence will send an email to everyone who is either assigned to a task or created it when a task reminder\nis due."
                 },
                 {
                     "key": "enableuserdeletion",
@@ -161,7 +161,7 @@
                 {
                     "key": "ipextractionmethod",
                     "default_value": "direct",
-                    "comment": "Method for extracting client IP addresses. 'direct' (default) uses the TCP remote address and ignores forwarding headers — use this when Vikunja faces the internet directly. 'xff' extracts from the X-Forwarded-For header — use this behind proxies like nginx, Traefik, or cloud load balancers. 'realip' extracts from the X-Real-IP header, but only honours it when the header value itself falls into a trusted range (loopback, private networks or 'service.trustedproxies') — it does not check who sent the header, so it cannot report public client IPs. Prefer 'xff' behind a reverse proxy. When using 'xff' or 'realip', configure 'service.trustedproxies' with your proxy CIDR ranges."
+                    "comment": "Method for extracting client IP addresses. 'direct' (default) uses the TCP remote address and ignores forwarding headers — use this when Cadence faces the internet directly. 'xff' extracts from the X-Forwarded-For header — use this behind proxies like nginx, Traefik, or cloud load balancers. 'realip' extracts from the X-Real-IP header, but only honours it when the header value itself falls into a trusted range (loopback, private networks or 'service.trustedproxies') — it does not check who sent the header, so it cannot report public client IPs. Prefer 'xff' behind a reverse proxy. When using 'xff' or 'realip', configure 'service.trustedproxies' with your proxy CIDR ranges."
                 },
                 {
                     "key": "trustedproxies",
@@ -201,7 +201,7 @@
                 {
                     "key": "type",
                     "default_value": "sqlite",
-                    "comment": "Database type to use. Supported values are mysql, postgres and sqlite. Vikunja is able to run with MySQL 8.0+, Mariadb 10.2+, PostgreSQL 12+, and sqlite."
+                    "comment": "Database type to use. Supported values are mysql, postgres and sqlite. Cadence is able to run with MySQL 8.0+, Mariadb 10.2+, PostgreSQL 12+, and sqlite."
                 },
                 {
                     "key": "user",
@@ -226,7 +226,7 @@
                 {
                     "key": "path",
                     "default_value": "./vikunja.db",
-                    "comment": "When using sqlite, this is the path where to store the database file. Can be an absolute path or relative path. \u003cbr/\u003e\nRelative paths are resolved as follows: \u003cbr/\u003e\n- If the config file was pinned with the `--config` flag and this value is not set explicitly, the default is resolved against the anchored rootpath, which is the directory of that config file. \u003cbr/\u003e\n- If `service.rootpath` is explicitly configured (differs from the binary location), the database path is resolved relative to that directory. \u003cbr/\u003e\n- Otherwise, relative paths are resolved to a platform-specific user data directory to prevent database files from being created in system directories (like `C:\\Windows\\System32` on Windows when running as a service): \u003cbr/\u003e\n  - **Windows**: `%LOCALAPPDATA%\\Vikunja` (e.g., `C:\\Users\\username\\AppData\\Local\\Vikunja`) \u003cbr/\u003e\n  - **macOS**: `~/Library/Application Support/Vikunja` \u003cbr/\u003e\n  - **Linux**: `$XDG_DATA_HOME/vikunja` or `~/.local/share/vikunja` \u003cbr/\u003e\n**Recommendation**: Use an absolute path for production deployments, especially when running Vikunja as a Windows service, to have full control over the database location."
+                    "comment": "When using sqlite, this is the path where to store the database file. Can be an absolute path or relative path. \u003cbr/\u003e\nRelative paths are resolved as follows: \u003cbr/\u003e\n- If the config file was pinned with the `--config` flag and this value is not set explicitly, the default is resolved against the anchored rootpath, which is the directory of that config file. \u003cbr/\u003e\n- If `service.rootpath` is explicitly configured (differs from the binary location), the database path is resolved relative to that directory. \u003cbr/\u003e\n- Otherwise, relative paths are resolved to a platform-specific user data directory to prevent database files from being created in system directories (like `C:\\Windows\\System32` on Windows when running as a service): \u003cbr/\u003e\n  - **Windows**: `%LOCALAPPDATA%\\Cadence` (e.g., `C:\\Users\\username\\AppData\\Local\\Cadence`) \u003cbr/\u003e\n  - **macOS**: `~/Library/Application Support/Cadence` \u003cbr/\u003e\n  - **Linux**: `$XDG_DATA_HOME/vikunja` or `~/.local/share/vikunja` \u003cbr/\u003e\n**Recommendation**: Use an absolute path for production deployments, especially when running Cadence as a Windows service, to have full control over the database location."
                 },
                 {
                     "key": "maxopenconnections",
@@ -271,7 +271,7 @@
                 {
                     "key": "schema",
                     "default_value": "public",
-                    "comment": "The PostgreSQL schema to use. Only used with postgres. If you have an existing Vikunja installation where the tables were created in a non-public schema (e.g. via the database user's search_path), you must set this to match that schema name. Vikunja pins the connection's search_path to this schema so that all statements resolve to it."
+                    "comment": "The PostgreSQL schema to use. Only used with postgres. If you have an existing Cadence installation where the tables were created in a non-public schema (e.g. via the database user's search_path), you must set this to match that schema name. Cadence pins the connection's search_path to this schema so that all statements resolve to it."
                 }
             ]
         },
@@ -383,7 +383,7 @@
                 {
                     "key": "forcessl",
                     "default_value": "false",
-                    "comment": "By default, Vikunja uses starttls if the mail server offers it and falls back to plaintext otherwise. Enable this to always connect with implicit TLS (usually port 465) and refuse unencrypted connections."
+                    "comment": "By default, Cadence uses starttls if the mail server offers it and falls back to plaintext otherwise. Enable this to always connect with implicit TLS (usually port 465) and refuse unencrypted connections."
                 }
             ]
         },
@@ -583,17 +583,17 @@
                         {
                             "key": "maxsize",
                             "default_value": "256MB",
-                            "comment": "The maximum total size of decompressed content a Vikunja export file may contain. Exports whose declared uncompressed size exceeds this are rejected before anything is read."
+                            "comment": "The maximum total size of decompressed content a Cadence export file may contain. Exports whose declared uncompressed size exceeds this are rejected before anything is read."
                         },
                         {
                             "key": "maxfiles",
                             "default_value": "10000",
-                            "comment": "The maximum number of files a single Vikunja export may contain."
+                            "comment": "The maximum number of files a single Cadence export may contain."
                         },
                         {
                             "key": "maxuserstorage",
                             "default_value": "1GB",
-                            "comment": "How much file storage a single user may use through Vikunja export imports. Existing storage plus the planned import size must stay below this."
+                            "comment": "How much file storage a single user may use through Cadence export imports. Existing storage plus the planned import size must stay below this."
                         }
                     ]
                 },
@@ -613,17 +613,17 @@
                         {
                             "key": "clientid",
                             "default_value": "",
-                            "comment": "The client id, required for making requests to the Todoist api\nYou need to register your Vikunja instance at https://developer.todoist.com/appconsole.html to get this."
+                            "comment": "The client id, required for making requests to the Todoist api\nYou need to register your Cadence instance at https://developer.todoist.com/appconsole.html to get this."
                         },
                         {
                             "key": "clientsecret",
                             "default_value": "",
-                            "comment": "The client secret, also required for making requests to the Todoist api. Obtain it at https://developer.todoist.com/appconsole.html after registering your Vikunja instance."
+                            "comment": "The client secret, also required for making requests to the Todoist api. Obtain it at https://developer.todoist.com/appconsole.html after registering your Cadence instance."
                         },
                         {
                             "key": "redirecturl",
                             "default_value": "\u003cservice.publicurl\u003e/migrate/todoist",
-                            "comment": "The url where clients are redirected after they authorized Vikunja to access their Todoist items.\nIn Todoist, this is called `OAuth redirect URL` and it needs to match the url you entered when registering\nyour Vikunja instance at the Todoist developer console.\nWhen using the official Vikunja frontend, set this to `\u003cservice.publicurl\u003e/migrate/todoist` (the default value).\nOtherwise, set this to an url which then makes a request to /api/v1/migration/todoist/migrate\nwith the code obtained from the Todoist api."
+                            "comment": "The url where clients are redirected after they authorized Cadence to access their Todoist items.\nIn Todoist, this is called `OAuth redirect URL` and it needs to match the url you entered when registering\nyour Cadence instance at the Todoist developer console.\nWhen using the official Cadence frontend, set this to `\u003cservice.publicurl\u003e/migrate/todoist` (the default value).\nOtherwise, set this to an url which then makes a request to /api/v1/migration/todoist/migrate\nwith the code obtained from the Todoist api."
                         }
                     ]
                 },
@@ -638,12 +638,12 @@
                         {
                             "key": "key",
                             "default_value": "",
-                            "comment": "The client id, required for making requests to the trello api.\nYou need to register your Vikunja instance at https://trello.com/app-key (log in before you visit that link) to get one. Copy the `Personal Key` and set it as the client id. Add your Vikunja domain to the Allowed Origins list."
+                            "comment": "The client id, required for making requests to the trello api.\nYou need to register your Cadence instance at https://trello.com/app-key (log in before you visit that link) to get one. Copy the `Personal Key` and set it as the client id. Add your Cadence domain to the Allowed Origins list."
                         },
                         {
                             "key": "redirecturl",
                             "default_value": "\u003cfrontend url\u003e/migrate/trello",
-                            "comment": "The url where clients are redirected after they authorized Vikunja to access their trello cards.\nThis needs to match the url you entered when registering your Vikunja instance at trello.\nWhen using the official Vikunja frontend, set this to `\u003cservice.publicurl\u003e/migrate/trello` (the default value).\nOtherwise, set this to an url which then makes a request to /api/v1/migration/trello/migrate\nwith the code obtained from the Trello api."
+                            "comment": "The url where clients are redirected after they authorized Cadence to access their trello cards.\nThis needs to match the url you entered when registering your Cadence instance at trello.\nWhen using the official Cadence frontend, set this to `\u003cservice.publicurl\u003e/migrate/trello` (the default value).\nOtherwise, set this to an url which then makes a request to /api/v1/migration/trello/migrate\nwith the code obtained from the Trello api."
                         }
                     ]
                 },
@@ -658,7 +658,7 @@
                         {
                             "key": "clientid",
                             "default_value": "",
-                            "comment": "The client id, required for making requests to the Microsoft graph api.\nSee https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app#register-an-application\nfor information about how to register your Vikunja instance."
+                            "comment": "The client id, required for making requests to the Microsoft graph api.\nSee https://docs.microsoft.com/en-us/azure/active-directory/develop/quickstart-register-app#register-an-application\nfor information about how to register your Cadence instance."
                         },
                         {
                             "key": "clientsecret",
@@ -668,7 +668,7 @@
                         {
                             "key": "redirecturl",
                             "default_value": "\u003cfrontend url\u003e/migrate/microsoft-todo",
-                            "comment": "The url where clients are redirected after they authorized Vikunja to access their Microsoft todo tasks.\nThis needs to match the url you entered when registering your Vikunja instance at Microsoft.\nWhen using the official Vikunja frontend, set this to `\u003cservice.publicurl\u003e/migrate/microsoft-todo` (the default value).\nOtherwise, set this to an url which then makes a request to /api/v1/migration/microsoft-todo/migrate\nwith the code obtained from the Microsoft Todo api."
+                            "comment": "The url where clients are redirected after they authorized Cadence to access their Microsoft todo tasks.\nThis needs to match the url you entered when registering your Cadence instance at Microsoft.\nWhen using the official Cadence frontend, set this to `\u003cservice.publicurl\u003e/migrate/microsoft-todo` (the default value).\nOtherwise, set this to an url which then makes a request to /api/v1/migration/microsoft-todo/migrate\nwith the code obtained from the Microsoft Todo api."
                         }
                     ]
                 }
@@ -793,7 +793,7 @@
                 },
                 {
                     "key": "openid",
-                    "comment": "OpenID configuration will allow users to authenticate through a third-party OpenID Connect compatible provider.\u003cbr/\u003e\nThe provider needs to support the `openid`, `profile` and `email` scopes.\u003cbr/\u003e\n**Note:** Some openid providers (like Gitlab) only make the email of the user available through OpenID if they have set it to be publicly visible.\nIf the email is not public in those cases, authenticating will fail.\u003cbr/\u003e\n**Note 2:** The frontend expects the third party to redirect the user \u003cfrontend-url\u003e/auth/openid/\u003cauth key\u003e after authentication. Please make sure to configure the redirect url in your third party auth service accordingly if you're using the default Vikunja frontend.\nThe frontend will automatically provide the API with the redirect url, composed from the current url where it's hosted.\nIf you want to use the desktop client with OpenID, make sure to allow redirects to `127.0.0.1`.",
+                    "comment": "OpenID configuration will allow users to authenticate through a third-party OpenID Connect compatible provider.\u003cbr/\u003e\nThe provider needs to support the `openid`, `profile` and `email` scopes.\u003cbr/\u003e\n**Note:** Some openid providers (like Gitlab) only make the email of the user available through OpenID if they have set it to be publicly visible.\nIf the email is not public in those cases, authenticating will fail.\u003cbr/\u003e\n**Note 2:** The frontend expects the third party to redirect the user \u003cfrontend-url\u003e/auth/openid/\u003cauth key\u003e after authentication. Please make sure to configure the redirect url in your third party auth service accordingly if you're using the default Cadence frontend.\nThe frontend will automatically provide the API with the redirect url, composed from the current url where it's hosted.\nIf you want to use the desktop client with OpenID, make sure to allow redirects to `127.0.0.1`.",
                     "children": [
                         {
                             "key": "enabled",
@@ -802,7 +802,7 @@
                         },
                         {
                             "key": "providers",
-                            "comment": "A list of enabled providers. You can freely choose the `<provider key>`. Note that you must add at least one key to a config file if you want to read values from an environment variable as the provider won't be known to Vikunja otherwise.",
+                            "comment": "A list of enabled providers. You can freely choose the `<provider key>`. Note that you must add at least one key to a config file if you want to read values from an environment variable as the provider won't be known to Cadence otherwise.",
                             "children": [
                                 {
                                     "key": "<provider key>",
@@ -825,27 +825,27 @@
                                         {
                                             "key": "clientid",
                                             "default_value": "",
-                                            "comment": "The client ID used to authenticate Vikunja at the OpenID Connect provider."
+                                            "comment": "The client ID used to authenticate Cadence at the OpenID Connect provider."
                                         },
                                         {
                                             "key": "clientsecret",
                                             "default_value": "",
-                                            "comment": "The client secret used to authenticate Vikunja at the OpenID Connect provider."
+                                            "comment": "The client secret used to authenticate Cadence at the OpenID Connect provider."
                                         },
                                         {
                                             "key": "scope",
                                             "default_value": "openid email profile",
-                                            "comment": "The scope necessary to use oidc.\nIf you want to use the Feature to create and assign to Vikunja teams via oidc, you have to add the custom \"vikunja_scope\" and check [openid.md](https://vikunja.io/docs/openid/).\ne.g. scope: openid email profile vikunja_scope\nAlternatively, add the `groups` scope to create and assign the teams from your provider's `groups` claim instead, using each group name as the team's unique id.\ne.g. scope: openid email profile groups"
+                                            "comment": "The scope necessary to use oidc.\nIf you want to use the Feature to create and assign to Cadence teams via oidc, you have to add the custom \"vikunja_scope\" and check [openid.md](https://vikunja.io/docs/openid/).\ne.g. scope: openid email profile vikunja_scope\nAlternatively, add the `groups` scope to create and assign the teams from your provider's `groups` claim instead, using each group name as the team's unique id.\ne.g. scope: openid email profile groups"
                                         },
                                         {
                                             "key": "usernamefallback",
                                             "default_value": "false",
-                                            "comment": "Deprecated: will be removed in a future release. Users should link their provider from their account settings instead. This option allows to look for a local account where the OIDC Issuer match the Vikunja local username. Allowed value is either `true` or `false`. If `emailfallback` is also enabled, a local account matching both username and email is preferred, then one matching the email alone.\nUse with caution, this can allow the 3rd party provider to connect to *any* local account and therefore potential account hijaking."
+                                            "comment": "Deprecated: will be removed in a future release. Users should link their provider from their account settings instead. This option allows to look for a local account where the OIDC Issuer match the Cadence local username. Allowed value is either `true` or `false`. If `emailfallback` is also enabled, a local account matching both username and email is preferred, then one matching the email alone.\nUse with caution, this can allow the 3rd party provider to connect to *any* local account and therefore potential account hijaking."
                                         },
                                         {
                                             "key": "emailfallback",
                                             "default_value": "false",
-                                            "comment": "Deprecated: will be removed in a future release. Users should link their provider from their account settings instead. This option allows to look for a local account where the OIDC user's email match the Vikunja local email. Allowed value is either `true` or `false`. Requires the provider to send `email_verified: true`. Also applies when `usernamefallback` is enabled.\nUse with caution, this can allow the 3rd party provider to connect to *any* local account and therefore potential account hijaking."
+                                            "comment": "Deprecated: will be removed in a future release. Users should link their provider from their account settings instead. This option allows to look for a local account where the OIDC user's email match the Cadence local email. Allowed value is either `true` or `false`. Requires the provider to send `email_verified: true`. Also applies when `usernamefallback` is enabled.\nUse with caution, this can allow the 3rd party provider to connect to *any* local account and therefore potential account hijaking."
                                         },
                                         {
                                             "key": "forceuserinfo",
@@ -855,7 +855,7 @@
                                         {
                                             "key": "requireavailability",
                                             "default_value": "false",
-                                            "comment": "This option requires the OpenID Connect provider to be available during Vikunja startup. When set to `true`, Vikunja will crash if it cannot connect to the provider during initialization, allowing container orchestrators like Kubernetes to handle the failure by restarting the application. This is useful in environments where you want to ensure all authentication providers are available before the application starts serving requests. Allowed value is either `true` or `false`."
+                                            "comment": "This option requires the OpenID Connect provider to be available during Cadence startup. When set to `true`, Cadence will crash if it cannot connect to the provider during initialization, allowing container orchestrators like Kubernetes to handle the failure by restarting the application. This is useful in environments where you want to ensure all authentication providers are available before the application starts serving requests. Allowed value is either `true` or `false`."
                                         }
                                     ]
                                 }
@@ -915,52 +915,52 @@
                         {
                             "key": "groupsyncenabled",
                             "default_value": "false",
-                            "comment": "If enabled, Vikunja will automagically add users to teams in Vikunja matching `groupsyncfilter`. The teams will be automatically created and kept in sync by Vikunja."
+                            "comment": "If enabled, Cadence will automagically add users to teams in Cadence matching `groupsyncfilter`. The teams will be automatically created and kept in sync by Cadence."
                         },
                         {
                             "key": "groupsyncfilter",
                             "default_value": "(&(objectclass=*)(|(objectclass=group)(objectclass=groupOfNames)))",
-                            "comment": "The filter to search for group objects in the ldap directory. Only used when `groupsyncenabled` is set to `true`.\nMay contain `{userdn}` (the user's DN) and `{username}` (the user's `attribute.username` value), both escaped. With a placeholder, every matching group is a membership and `attribute.memberid` is ignored; login fails if the value is empty.\nExample (OpenLDAP, direct membership): `(&(objectclass=groupOfNames)(member={userdn}))`\nExample (Active Directory, including nested groups): `(&(objectClass=group)(member:1.2.840.113556.1.4.1941:={userdn}))`\nWithout a placeholder, Vikunja fetches all matching groups and checks their `attribute.memberid` values, which is slow on large directories and misses members of Active Directory groups with more than 1500 members."
+                            "comment": "The filter to search for group objects in the ldap directory. Only used when `groupsyncenabled` is set to `true`.\nMay contain `{userdn}` (the user's DN) and `{username}` (the user's `attribute.username` value), both escaped. With a placeholder, every matching group is a membership and `attribute.memberid` is ignored; login fails if the value is empty.\nExample (OpenLDAP, direct membership): `(&(objectclass=groupOfNames)(member={userdn}))`\nExample (Active Directory, including nested groups): `(&(objectClass=group)(member:1.2.840.113556.1.4.1941:={userdn}))`\nWithout a placeholder, Cadence fetches all matching groups and checks their `attribute.memberid` values, which is slow on large directories and misses members of Active Directory groups with more than 1500 members."
                         },
                         {
                             "key": "groupsyncuseserviceaccount",
                             "default_value": "false",
-                            "comment": "If true, Vikunja re-binds as the service account (binddn/bindpassword) before searching for groups during group sync. Enable this when the authenticating user does not have sufficient rights to enumerate group membership in the directory."
+                            "comment": "If true, Cadence re-binds as the service account (binddn/bindpassword) before searching for groups during group sync. Enable this when the authenticating user does not have sufficient rights to enumerate group membership in the directory."
                         },
                         {
                             "key": "avatarsyncattribute",
                             "default_value": "",
-                            "comment": "The LDAP attribute where an image, decoded as raw bytes, can be found. If provided, Vikunja will use the value as avatar."
+                            "comment": "The LDAP attribute where an image, decoded as raw bytes, can be found. If provided, Cadence will use the value as avatar."
                         },
                         {
                             "key": "attribute",
                             "default_value": "",
-                            "comment": "The directory attributes that are used to create accounts in Vikunja.",
+                            "comment": "The directory attributes that are used to create accounts in Cadence.",
                             "children": [
                                 {
                                     "key": "username",
                                     "default_value": "uid",
-                                    "comment": "The LDAP attribute used to set the username in Vikunja."
+                                    "comment": "The LDAP attribute used to set the username in Cadence."
                                 },
                                 {
                                     "key": "email",
                                     "default_value": "mail",
-                                    "comment": "The LDAP attribute used to set the email in Vikunja."
+                                    "comment": "The LDAP attribute used to set the email in Cadence."
                                 },
                                 {
                                     "key": "displayname",
                                     "default_value": "displayName",
-                                    "comment": "The LDAP attribute used to set the displayed name in Vikunja."
+                                    "comment": "The LDAP attribute used to set the displayed name in Cadence."
                                 },
                                 {
                                     "key": "memberid",
                                     "default_value": "member",
-                                    "comment": "The LDAP attribute used to check group membership of a team in Vikunja. Only used when groups are synced to Vikunja and `groupsyncfilter` contains neither `{userdn}` nor `{username}`."
+                                    "comment": "The LDAP attribute used to check group membership of a team in Cadence. Only used when groups are synced to Cadence and `groupsyncfilter` contains neither `{userdn}` nor `{username}`."
                                 },
                                 {
                                     "key": "id",
                                     "default_value": "",
-                                    "comment": "An immutable LDAP attribute used to match LDAP users to Vikunja accounts and LDAP groups to Vikunja teams, so renaming a user's login name or moving or renaming a group in the directory keeps the account or team and its shares. Use `objectGUID` for Active Directory or `entryUUID` for OpenLDAP. If empty, users are matched by `attribute.username` and groups by their DN.\nWhen set on an existing installation, existing accounts and teams are migrated gradually, each on the next login of that user or of a member of that group. The switch is one-way: unsetting or changing this attribute later creates new accounts and teams, and the old ones keep their data and shares but no longer match. While this is set, users must not be able to edit their own `attribute.username` value: a user who sets it to another user's id value could take over that user's migrated account."
+                                    "comment": "An immutable LDAP attribute used to match LDAP users to Cadence accounts and LDAP groups to Cadence teams, so renaming a user's login name or moving or renaming a group in the directory keeps the account or team and its shares. Use `objectGUID` for Active Directory or `entryUUID` for OpenLDAP. If empty, users are matched by `attribute.username` and groups by their DN.\nWhen set on an existing installation, existing accounts and teams are migrated gradually, each on the next login of that user or of a member of that group. The switch is one-way: unsetting or changing this attribute later creates new accounts and teams, and the old ones keep their data and shares but no longer match. While this is set, users must not be able to edit their own `attribute.username` value: a user who sets it to another user's id value could take over that user's migrated account."
                                 }
                             ]
                         }
@@ -975,7 +975,7 @@
                 {
                     "key": "enabled",
                     "default_value": "false",
-                    "comment": "If set to true, enables a /metrics endpoint for prometheus to collect metrics about Vikunja. You can query it from `/api/v1/metrics`."
+                    "comment": "If set to true, enables a /metrics endpoint for prometheus to collect metrics about Cadence. You can query it from `/api/v1/metrics`."
                 },
                 {
                     "key": "username",
@@ -1087,7 +1087,7 @@
                 {
                     "key": "proxyurl",
                     "default_value": "",
-                    "comment": "Deprecated: use outgoingrequests.proxyurl instead. The URL of [a mole instance](https://github.com/frain-dev/mole) to use to proxy outgoing webhook requests. You should use this and configure appropriately if you're not the only one using your Vikunja instance. More info about why: https://webhooks.fyi/best-practices/webhook-providers#implement-security-on-egress-communication. Must be used in combination with `webhooks.password` (see below)."
+                    "comment": "Deprecated: use outgoingrequests.proxyurl instead. The URL of [a mole instance](https://github.com/frain-dev/mole) to use to proxy outgoing webhook requests. You should use this and configure appropriately if you're not the only one using your Cadence instance. More info about why: https://webhooks.fyi/best-practices/webhook-providers#implement-security-on-egress-communication. Must be used in combination with `webhooks.password` (see below)."
                 },
                 {
                     "key": "proxypassword",
@@ -1097,7 +1097,7 @@
                 {
                     "key": "allownonroutableips",
                     "default_value": "false",
-                    "comment": "Deprecated: use outgoingrequests.allownonroutableips instead. If set to true, webhook target URLs may resolve to non-globally-routable IP addresses (private networks, loopback, link-local, etc). When false (the default), Vikunja blocks outgoing webhook requests to these addresses to prevent SSRF attacks. Set this to true if you need webhooks to reach services on your internal network."
+                    "comment": "Deprecated: use outgoingrequests.allownonroutableips instead. If set to true, webhook target URLs may resolve to non-globally-routable IP addresses (private networks, loopback, link-local, etc). When false (the default), Cadence blocks outgoing webhook requests to these addresses to prevent SSRF attacks. Set this to true if you need webhooks to reach services on your internal network."
                 }
             ]
         },
@@ -1138,12 +1138,12 @@
                 {
                     "key": "allownonroutableips",
                     "default_value": "false",
-                    "comment": "If set to true, outgoing HTTP requests (webhooks, avatar downloads, migration imports, and the license check) may resolve to non-globally-routable IP addresses. When false (the default), Vikunja blocks these to prevent SSRF attacks. Requests sent through a proxy are not checked, since the proxy resolves the target: filtering them is the proxy's job, and a generic forward proxy does not filter. Set to true only if you need these to reach services on your internal network."
+                    "comment": "If set to true, outgoing HTTP requests (webhooks, avatar downloads, migration imports, and the license check) may resolve to non-globally-routable IP addresses. When false (the default), Cadence blocks these to prevent SSRF attacks. Requests sent through a proxy are not checked, since the proxy resolves the target: filtering them is the proxy's job, and a generic forward proxy does not filter. Set to true only if you need these to reach services on your internal network."
                 },
                 {
                     "key": "proxyurl",
                     "default_value": "",
-                    "comment": "The URL of an HTTP proxy, for example [a mole instance](https://github.com/frain-dev/mole), to use for outgoing HTTP requests: webhooks, avatar downloads, migration imports, OpenID Connect, and the license check. You should use this and configure appropriately if you're not the only one using your Vikunja instance. More info about why: https://webhooks.fyi/best-practices/webhook-providers#implement-security-on-egress-communication. Credentials can be part of the URL (`http://user:password@proxy:3128`) or set with `outgoingrequests.proxypassword`. If not set, the standard `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY` environment variables are used. Connections to the proxy itself are exempt from the `allownonroutableips` check, since the proxy resolves proxied targets."
+                    "comment": "The URL of an HTTP proxy, for example [a mole instance](https://github.com/frain-dev/mole), to use for outgoing HTTP requests: webhooks, avatar downloads, migration imports, OpenID Connect, and the license check. You should use this and configure appropriately if you're not the only one using your Cadence instance. More info about why: https://webhooks.fyi/best-practices/webhook-providers#implement-security-on-egress-communication. Credentials can be part of the URL (`http://user:password@proxy:3128`) or set with `outgoingrequests.proxypassword`. If not set, the standard `HTTP_PROXY`, `HTTPS_PROXY` and `NO_PROXY` environment variables are used. Connections to the proxy itself are exempt from the `allownonroutableips` check, since the proxy resolves proxied targets."
                 },
                 {
                     "key": "proxypassword",
@@ -1158,7 +1158,7 @@
                 {
                     "key": "enabled",
                     "default_value": "false",
-                    "comment": "If set to true, Vikunja will automatically request a TLS certificate from Let's Encrypt and use it to serve Vikunja over TLS. By enabling this option, you agree to Let's Encrypt's TOS.\nYou must configure a `service.publicurl` with a valid TLD where Vikunja is reachable to make this work. Furthermore, it is recommended to set `service.interface` to `:443` if you're using this."
+                    "comment": "If set to true, Cadence will automatically request a TLS certificate from Let's Encrypt and use it to serve Cadence over TLS. By enabling this option, you agree to Let's Encrypt's TOS.\nYou must configure a `service.publicurl` with a valid TLD where Cadence is reachable to make this work. Furthermore, it is recommended to set `service.interface` to `:443` if you're using this."
                 },
                 {
                     "key": "email",
@@ -1198,7 +1198,7 @@
                 {
                     "key": "key",
                     "default_value": "",
-                    "comment": "The license key for Vikunja. If empty or absent, Vikunja runs in community mode with all non-licensed features available. For instances without internet access, this can be an offline license token generated in Console for this instance's ID (shown by `vikunja license instance-id`). Offline tokens are verified locally without contacting the license server."
+                    "comment": "The license key (issued by Vikunja). If empty or absent, Cadence runs in community mode with all non-licensed features available. For instances without internet access, this can be an offline license token generated in Console for this instance's ID (shown by `vikunja license instance-id`). Offline tokens are verified locally without contacting the license server."
                 }
             ]
         }

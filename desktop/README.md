@@ -1,8 +1,8 @@
-# Vikunja desktop
+# Cadence desktop
 
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 
-The Vikunja frontend all repackaged as an electron app to run as a desktop app!
+The Cadence frontend all repackaged as an electron app to run as a desktop app!
 
 ## Dev
 
@@ -22,7 +22,7 @@ Then, copy the frontend to this directory:
 ```
 cd desktop
 cp -r ../frontend/dist frontend/
-sed -i 's/\/api\/v1//g' frontend/index.html # Make sure to trigger the "enter the Vikunja url" prompt
+sed -i 's/\/api\/v1//g' frontend/index.html # Make sure to trigger the "enter the Cadence url" prompt
 ```
 
 Then you can run the desktop app like this:

@@ -37,7 +37,7 @@
       "usernameEmail": "Uživatelské jméno nebo e-mail",
       "usernamePlaceholder": "např. Jarmil",
       "email": "E-mailová adresa",
-      "emailPlaceholder": "např. jarmil{'@'}vikunja.io",
+      "emailPlaceholder": "např. jarmil{'@'}example.com",
       "password": "Heslo",
       "forgotPassword": "Zapomenuté heslo?",
       "resetPassword": "Obnovit heslo",
@@ -238,7 +238,7 @@
     },
     "export": {
       "title": "Exportovat data účtu",
-      "description": "Můžete si vyžádat kopii všech vašich dat Vikunje. To zahrnuje projekty, úkoly a vše, co je s nimi spojeno. Tato data můžete importovat v libovolné instanci Cadence prostřednictvím migrační funkce.",
+      "description": "Můžete si vyžádat kopii všech vašich dat Cadence. To zahrnuje projekty, úkoly a vše, co je s nimi spojeno. Tato data můžete importovat v libovolné instanci Cadence prostřednictvím migrační funkce.",
       "descriptionPasswordRequired": "Pokračujte zadáním vašeho hesla:",
       "request": "Požádat o kopii mých dat",
       "success": "Úspěšně jste požádali o svá data! Jakmile budou připravena ke stažení, pošleme Vám e-mail.",

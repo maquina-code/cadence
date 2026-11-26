@@ -50,7 +50,7 @@ Filters can be combined; they're AND-ed together:
   --mine           only tasks assigned to the veans bot
   --branch [name]  only tasks tagged 'veans:branch:<name>' (defaults to the
                    current git branch when used without a value)
-  --filter <expr>  raw Vikunja filter expression (see Vikunja docs); applied
+  --filter <expr>  raw Cadence filter expression (see Cadence docs); applied
                    server-side
   --status <s>     filter by status (todo|in-progress|in-review|completed|scrapped),
                    may be repeated`,
@@ -74,7 +74,7 @@ Filters can be combined; they're AND-ed together:
 	cmd.Flags().BoolVar(&f.mine, "mine", false, "only tasks assigned to the veans bot")
 	cmd.Flags().StringVar(&f.branch, "branch", "", "only tasks tagged 'veans:branch:<name>' (omit value for current branch)")
 	cmd.Flags().Lookup("branch").NoOptDefVal = "__auto__"
-	cmd.Flags().StringVar(&f.filter, "filter", "", "raw Vikunja filter expression, applied server-side")
+	cmd.Flags().StringVar(&f.filter, "filter", "", "raw Cadence filter expression, applied server-side")
 	cmd.Flags().StringSliceVar(&f.statuses, "status", nil, "filter by status (repeatable)")
 	addFieldsFlag(cmd, &fieldsRaw)
 	return cmd

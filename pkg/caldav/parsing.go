@@ -240,7 +240,7 @@ func GetCaldavTodosForTasks(project *models.ProjectWithTasksAndBuckets, projectT
 
 	caldavConfig := &Config{
 		Name:   project.Title,
-		ProdID: "Vikunja Todo App",
+		ProdID: "Cadence Todo App",
 	}
 
 	return ParseTodos(caldavConfig, caldavtodos)

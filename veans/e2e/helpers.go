@@ -81,7 +81,7 @@ func New(t *testing.T) *Harness {
 
 	apiURL := strings.TrimRight(os.Getenv("VEANS_E2E_API_URL"), "/")
 	if apiURL == "" {
-		t.Fatal("VEANS_E2E_API_URL is not set — point it at a Vikunja instance, or pass -short to skip the e2e suite")
+		t.Fatal("VEANS_E2E_API_URL is not set — point it at a Cadence instance, or pass -short to skip the e2e suite")
 	}
 	binary, err := buildOrLocate()
 	if err != nil {

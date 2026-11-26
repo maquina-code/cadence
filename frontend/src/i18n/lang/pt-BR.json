@@ -65,7 +65,7 @@
       "usernameEmail": "Nome de usuário ou endereço de e-mail",
       "usernamePlaceholder": "por exemplo, frederick",
       "email": "Endereço de e-mail",
-      "emailPlaceholder": "por exemplo, frederic{'@'}vikunja.io",
+      "emailPlaceholder": "por exemplo, frederic{'@'}example.com",
       "password": "Senha",
       "passwordPlaceholder": "Sua senha",
       "forgotPassword": "Esqueceu sua senha?",
@@ -85,7 +85,6 @@
       "openIdTotpSubmit": "Continuar",
       "oauthMissingParams": "Parâmetros OAuth obrigatórios ausentes: {params}",
       "oauthRedirectedToApp": "Você foi redirecionado para o aplicativo. Agora você pode fechar esta aba.",
-      "desktopTryDemo": "Experimentar a demonstração",
       "desktopCustomServer": "URL do servidor personalizado",
       "desktopCustomServerDescription": "Informe a URL do seu servidor Cadence para começar.",
       "desktopWaitingForAuth": "Aguardando autenticação…",
@@ -369,7 +368,7 @@
             "environment": "Defina o token no ambiente do seu shell: {value}",
             "command": "Adicione o servidor MCP: {value}",
             "config": "Como alternativa, adicione isto a ~/.codex/config.toml depois de definir a variável de ambiente: {value}",
-            "note": "Inicie o Codex a partir do shell em que você definiu VIKUNJA_MCP_TOKEN. Defina-a novamente em cada novo shell ou guarde-a com segurança no ambiente do seu shell."
+            "note": "Inicie o Codex a partir do shell em que você definiu CADENCE_MCP_TOKEN. Defina-a novamente em cada novo shell ou guarde-a com segurança no ambiente do seu shell."
           },
           "claudeDesktop": {
             "open": "Abra Customize → Connectors → Add custom connector. Em planos Team ou Enterprise, um proprietário o adiciona em Organization settings → Connectors.",

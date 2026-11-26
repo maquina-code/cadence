@@ -59,7 +59,7 @@ func NewSSRFSafeHTTPClient() *http.Client {
 func newHTTPClient(proxy func(*http.Request) (*url.URL, error)) *http.Client {
 	transport := http.DefaultTransport.(*http.Transport).Clone()
 	transport.Proxy = proxy
-	transport.ProxyConnectHeader = http.Header{"User-Agent": []string{"Vikunja/" + version.Version}}
+	transport.ProxyConnectHeader = http.Header{"User-Agent": []string{"Cadence/" + version.Version}}
 
 	return &http.Client{
 		Timeout:   time.Duration(config.OutgoingRequestsTimeoutSeconds.GetInt()) * time.Second,

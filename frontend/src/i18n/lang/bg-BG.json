@@ -37,7 +37,7 @@
       "usernameEmail": "Потребителско име или имейл адрес",
       "usernamePlaceholder": "напр. frederick",
       "email": "Имейл адрес",
-      "emailPlaceholder": "напр. frederic{'@'}vikunja.io",
+      "emailPlaceholder": "напр. frederic{'@'}example.com",
       "password": "Парола",
       "forgotPassword": "Забравена парола?",
       "resetPassword": "Нулиране на паролата",

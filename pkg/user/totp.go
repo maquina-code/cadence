@@ -106,7 +106,7 @@ func EnrollTOTP(ctx context.Context, s *xorm.Session, user *User, password strin
 	}
 
 	key, err := totp.Generate(totp.GenerateOpts{
-		Issuer:      "Vikunja",
+		Issuer:      "Cadence",
 		AccountName: user.Username,
 	})
 	if err != nil {

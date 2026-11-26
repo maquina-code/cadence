@@ -121,7 +121,7 @@ const baseStore = useBaseStore()
 }
 
 .offline {
-	background: url('@/assets/llama-nightscape.jpg') no-repeat center;
+	background: url('@/assets/offline-background.jpg') no-repeat center;
 	background-size: cover;
 	block-size: 100vh;
 }

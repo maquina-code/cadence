@@ -36,11 +36,11 @@
     "welcomeEveningOneMore": "Még egy apróság, {username}?",
     "welcomeEveningStill": "Még mindig a teendők felett, {username}?",
     "lastViewed": "Utoljára megtekintve",
-    "addToHomeScreen": "A gyorsabb hozzáférés és kényelmesebb használat érdekében add hozzá a Vikunját alkalmazásként a kezdőképernyődhöz!",
+    "addToHomeScreen": "A gyorsabb hozzáférés és kényelmesebb használat érdekében add hozzá a Cadence-t alkalmazásként a kezdőképernyődhöz!",
     "goToOverview": "Tovább az áttekintéshez",
     "project": {
-      "importText": "Projektjeid és feladataid importálása más szolgáltatásokból Vikunjába:",
-      "import": "Adataid importálása Vikunjába"
+      "importText": "Projektjeid és feladataid importálása más szolgáltatásokból Cadence-be:",
+      "import": "Adataid importálása Cadence-be"
     }
   },
   "demo": {
@@ -65,7 +65,7 @@
       "usernameEmail": "Felhasználónév vagy e-mail cím",
       "usernamePlaceholder": "Például: frigyes",
       "email": "E-mail cím",
-      "emailPlaceholder": "Például: frigyes{'@'}vikunja.io",
+      "emailPlaceholder": "Például: frigyes{'@'}example.com",
       "password": "Jelszó",
       "passwordPlaceholder": "A jelszavad",
       "forgotPassword": "Elfelejtetted a jelszad?",
@@ -85,7 +85,6 @@
       "openIdTotpSubmit": "Folytatás",
       "oauthMissingParams": "Hiányoznak a kötelező OAuth-paraméterek: {params}",
       "oauthRedirectedToApp": "Átirányítottunk az alkalmazásba. Most már bezárhatod ezt a böngészőlapot.",
-      "desktopTryDemo": "Próbáld ki a demót",
       "desktopCustomServer": "Egyéni szerver URL",
       "desktopCustomServerDescription": "A kezdéshez add meg a Cadence szervered URL-jét.",
       "desktopWaitingForAuth": "Várakozás a hitelesítésre…",
@@ -247,9 +246,9 @@
       },
       "caldav": {
         "title": "CalDAV",
-        "howTo": "A Vikunját CalDAV-kliensekhez csatlakoztathatod, így különböző kliensekről is megtekintheted és kezelheted az összes feladatodat. Add meg ezt az URL-t a kliensedben:",
+        "howTo": "A Cadence-t CalDAV-kliensekhez csatlakoztathatod, így különböző kliensekről is megtekintheted és kezelheted az összes feladatodat. Add meg ezt az URL-t a kliensedben:",
         "urlLabel": "CalDAV URL",
-        "more": "További információ a CalDAV-ról Vikunjában",
+        "more": "További információ a CalDAV-ról Cadence-ben",
         "tokens": "CalDAV Tokenek",
         "tokensHowTo": "A CalDAV-hitelesítéshez használhatod a normál fiókjelszavadat, vagy egy külön CalDAV-tokent.",
         "createToken": "CalDAV token létrehozása",
@@ -351,7 +350,7 @@
       },
       "mcp": {
         "intro": "Csatlakoztass MI asszisztenst a feladataidhoz, projektjeidhez és címkéidhez a Model Context Protocol (MCP) segítségével.",
-        "more": "További információk az MCP-ről Vikunjában",
+        "more": "További információk az MCP-ről Cadence-ben",
         "endpoint": "MCP végpont",
         "tokens": "MCP tokenek",
         "manageTokens": "Az összes API token kezelése",
@@ -369,22 +368,22 @@
             "environment": "Állítsd be a tokent a shell környezetedben: {value}",
             "command": "Add hozzá az MCP szervert: {value}",
             "config": "Alternatív megoldásként a környezeti változó beállítása után add hozzá ezt a ~/.codex/config.toml fájlhoz: {value}",
-            "note": "A Codexet abból a shellből indítsd, amelyben beállítottad a VIKUNJA_MCP_TOKEN-t. Minden új shellben állítsd be újra, vagy tárold biztonságosan a shell környezeti változóiban."
+            "note": "A Codexet abból a shellből indítsd, amelyben beállítottad a CADENCE_MCP_TOKEN-t. Minden új shellben állítsd be újra, vagy tárold biztonságosan a shell környezeti változóiban."
           },
           "claudeDesktop": {
             "open": "Nyisd meg a Testreszabás → Csatlakozók → Egyéni csatlakozó hozzáadása menüpontot. Csapat, vagy Vállalati csomag esetén a tulajdonos a Szervezeti beállítások → Csatlakozók alatt adhatja hozzá.",
-            "url": "Nevezd el a csatlakozót Vikunjának, majd add meg ezt az URL-címet: {value}",
+            "url": "Nevezd el a csatlakozót Cadence-enak, majd add meg ezt az URL-címet: {value}",
             "auth": "Állítsd a hitelesítést „Nincs bejelentkezés” értékre.",
             "header": "A Request headers alatt válaszd ki az authorization-t, majd illeszd be ezt a teljes értéket, beleértve a Bearer-t és az utána lévő szóközt, ezután add hozzá a csatlakozót: {value}",
             "beta": "A kérésfejlécek bétában vannak és csak korlátozott számú szervezet számára érhetők el. Ha ez a szakasz hiányzik, a Cadence csatlakoztatása még nem érhető el a fiókodhoz."
           },
           "mistral": {
             "open": "A bal oldalsávban nyisd meg a Context → Connectors → Add Connector → Add Custom Connector elemet.",
-            "url": "Nevezd el a csatlakozót Vikunjának, add meg ezt az URL-t, majd válaszd a Csatlakozás lehetőséget: {value}",
+            "url": "Nevezd el a csatlakozót Cadence-enak, add meg ezt az URL-t, majd válaszd a Csatlakozás lehetőséget: {value}",
             "token": "Válaszd a HTTP Bearer hitelesítési módot és illeszd be ezt a tokent: {value}"
           },
           "chatgpt": {
-            "unavailable": "A ChatGPT-nek OAuth szükséges a Vikunjához való csatlakozáshoz. Az MCP OAuth még nem támogatott, ezért ez a token nem használható a ChatGPT-ben."
+            "unavailable": "A ChatGPT-nek OAuth szükséges a Cadence-hez való csatlakozáshoz. Az MCP OAuth még nem támogatott, ezért ez a token nem használható a ChatGPT-ben."
           },
           "other": {
             "title": "Egyéb",
@@ -414,7 +413,7 @@
       "title": "Exportálás (Cadence Export)",
       "description": "Kérhetsz másolatot az összes Cadence-adatodról. Ez magában foglalja a projekteket, feladatokat és mindent, ami ezekhez kapcsolódik. Ezeket az adatokat bármely Cadence példányba importálhatod a migrációs felületen keresztül.",
       "descriptionPasswordRequired": "Kérlek, add meg jelszavad a folytatáshoz:",
-      "request": "Másolatot kérek a Vikunjában lévő adataimról",
+      "request": "Másolatot kérek a Cadence-ben lévő adataimról",
       "success": "Sikeresen lekérted Cadence-adataid! Amint készen áll a letöltésre, e-mailt küldünk.",
       "downloadTitle": "Exportált Cadence-adataid letöltése",
       "ready": "Az exportálás készen áll a letöltésre. {0} -ig töltheted le.",
@@ -807,7 +806,7 @@
   },
   "migrate": {
     "title": "Importálás",
-    "titleService": "Importáld {name} adataidat Vikunjába",
+    "titleService": "Importáld {name} adataidat Cadence-be",
     "description": "A kezdéshez kattints az alábbi, harmadik féltől származó szolgáltatások egyikének logójára.",
     "descriptionDo": "A Cadence importálja az összes listát, feladatot, jegyzetet, emlékeztetőt és fájlt, amelyhez hozzáférsz.",
     "authorize": "Ha engedélyezni szeretnéd Cadence számára, hogy hozzáférjen {name} fiókodhoz, kattints az alábbi gombra.",
@@ -816,7 +815,7 @@
     "alreadyMigrated1": "Úgy tűnik, már importáltad a dolgaidat a(z) {name} webhelyről {date} időpontban.",
     "alreadyMigrated2": "Az újbóli importálás lehetséges, de előfordulhat, hogy ismétlődések keletkeznek. Biztos vagy ebben?",
     "confirm": "Biztos vagyok benne, kezdjük az átvezetést!",
-    "importUpload": "Ha adatokat szeretnél importálni a(z) {name} webhelyről Vikunjába, kattints az alábbi gombra a fájl kiválasztásához.",
+    "importUpload": "Ha adatokat szeretnél importálni a(z) {name} webhelyről Cadence-be, kattints az alábbi gombra a fájl kiválasztásához.",
     "upload": "Fájl feltöltése",
     "migrationStartedWillReciveEmail": "A Cadence most átemeli listáid/projektjeid, feladataid, jegyzeteid, emlékeztetőid és fájljaid a {service} szolgáltatásból. Mivel ez eltart egy ideig, küldünk neked egy e-mailt, mikor végeztünk. Ezt az ablakot bezárhatod.",
     "migrationFinished": "A(z) {service} szolgáltatásból történő importálás befejeződött. Minden, amit importáltál, mostantól elérhető a projektjeidben.",

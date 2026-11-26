@@ -116,7 +116,7 @@ func (err *ErrNoPlankaAtURL) HTTPError() web.HTTPError {
 	return web.HTTPError{
 		HTTPCode: http.StatusBadRequest,
 		Code:     ErrCodeNoPlankaAtURL,
-		Message:  "Could not reach a Planka API at the given url. Check the url and that Vikunja can reach the instance.",
+		Message:  "Could not reach a Planka API at the given url. Check the url and that Cadence can reach the instance.",
 	}
 }
 
@@ -135,6 +135,6 @@ func (err *ErrPlankaHostNotAllowed) HTTPError() web.HTTPError {
 	return web.HTTPError{
 		HTTPCode: http.StatusBadRequest,
 		Code:     ErrCodePlankaHostNotAllowed,
-		Message:  "The Planka URL points to a private or local network address, which Vikunja blocks by default. An administrator can allow it by setting outgoingrequests.allownonroutableips to true.",
+		Message:  "The Planka URL points to a private or local network address, which Cadence blocks by default. An administrator can allow it by setting outgoingrequests.allownonroutableips to true.",
 	}
 }

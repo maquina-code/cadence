@@ -37,7 +37,7 @@
       "usernameEmail": "Brukernavn eller e-postadresse",
       "usernamePlaceholder": "f.eks. frederick",
       "email": "E-postadresse",
-      "emailPlaceholder": "f.eks. frederic{'@'}vikunja.io",
+      "emailPlaceholder": "f.eks. frederic{'@'}example.com",
       "password": "Passord",
       "forgotPassword": "Glemt passordet?",
       "resetPassword": "Tilbakestill passordet ditt",

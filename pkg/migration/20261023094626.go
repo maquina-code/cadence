@@ -64,7 +64,7 @@ func repairWebhooksTable20261023094626(tx *xorm.Engine) error {
 			return err
 		}
 		if !empty {
-			return fmt.Errorf("the webhooks table is missing the events column but contains rows; back them up, drop the webhooks table and restart Vikunja to recreate it")
+			return fmt.Errorf("the webhooks table is missing the events column but contains rows; back them up, drop the webhooks table and restart Cadence to recreate it")
 		}
 
 		if err := tx.DropTables("webhooks"); err != nil {

@@ -65,7 +65,7 @@
       "usernameEmail": "Kullanıcı adı veya e-posta",
       "usernamePlaceholder": "ör. Ahmet",
       "email": "E-posta adresi",
-      "emailPlaceholder": "ör. ahmet{'@'}vikunja.io",
+      "emailPlaceholder": "ör. ahmet{'@'}example.com",
       "password": "Şifre",
       "passwordPlaceholder": "Şifren",
       "forgotPassword": "Şifreni mi unuttun?",
@@ -85,7 +85,6 @@
       "openIdTotpSubmit": "Devam et",
       "oauthMissingParams": "Gerekli OAuth parametreleri eksik: {params}",
       "oauthRedirectedToApp": "Uygulamaya yönlendirildin. Bu sekmeyi artık kapatabilirsin.",
-      "desktopTryDemo": "Demoyu dene",
       "desktopCustomServer": "Özel Sunucu Adresi",
       "desktopCustomServerDescription": "Hemen başlamak için Cadence sunucunun adresini gir.",
       "desktopWaitingForAuth": "Giriş yapılması bekleniyor…",
@@ -348,7 +347,7 @@
             "environment": "Anahtarı ortam değişkenlerine ekle: {value}",
             "command": "MCP sunucusunu ekle: {value}",
             "config": "Alternatif olarak, ortam değişkenini tanımladıktan sonra şunu ~/.codex/config.toml dosyasına ekle: {value}",
-            "note": "Codex'i VIKUNJA_MCP_TOKEN değişkenini tanımladığın terminalden başlat. Yeni terminallerde tekrar tanımla ya da kabuk profiline kalıcı olarak kaydet."
+            "note": "Codex'i CADENCE_MCP_TOKEN değişkenini tanımladığın terminalden başlat. Yeni terminallerde tekrar tanımla ya da kabuk profiline kalıcı olarak kaydet."
           },
           "claudeDesktop": {
             "open": "Özelleştir → Bağlayıcılar → Özel bağlayıcı ekle yolunu izle. Ekip veya Kurumsal planda yönetici bunu Organizasyon ayarları → Bağlayıcılar altından ekler.",

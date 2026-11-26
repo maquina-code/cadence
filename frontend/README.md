@@ -1,13 +1,10 @@
-# Web frontend for Vikunja
+# Web frontend for Cadence
 
 > The todo app to organize your life.
 
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
-[![Translation](https://badges.crowdin.net/vikunja/localized.svg)](https://crowdin.com/project/vikunja)
 
-This is the web frontend for Vikunja, written in Vue.js.
-
-Take a look at [our roadmap](https://my.vikunja.cloud/share/UrdhKPqumxDXUbYpEGJLSIyNTwAnbBzVlwdDpRbv/auth) (hosted on Vikunja!) for a list of things we're currently working on!
+This is the web frontend for Cadence, written in Vue.js.
 
 For general information about the project, refer to the top-level readme of this repo.
 

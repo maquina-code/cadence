@@ -405,7 +405,7 @@ func linesToSkipBeforeHeader(file io.ReaderAt, size int64) (int, error) {
 
 // Migrate takes a ticktick export, parses it and imports everything in it into Vikunja.
 // @Summary Import all projects, tasks etc. from a TickTick backup export
-// @Description Imports all projects, tasks, notes, reminders, subtasks and files from a TickTick backup export into Vikunja.
+// @Description Imports all projects, tasks, notes, reminders, subtasks and files from a TickTick backup export into Cadence.
 // @tags migration
 // @Accept x-www-form-urlencoded
 // @Produce json

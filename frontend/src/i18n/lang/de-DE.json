@@ -65,7 +65,7 @@
       "usernameEmail": "Anmeldename oder E-Mail-Adresse",
       "usernamePlaceholder": "z.B. frederick",
       "email": "E-Mail-Adresse",
-      "emailPlaceholder": "z.B. frederic{'@'}vikunja.io",
+      "emailPlaceholder": "z.B. frederic{'@'}example.com",
       "password": "Passwort",
       "passwordPlaceholder": "Dein Passwort",
       "forgotPassword": "Passwort vergessen?",
@@ -85,7 +85,6 @@
       "openIdTotpSubmit": "Weiter",
       "oauthMissingParams": "Erforderliche OAuth-Parameter fehlen: {params}",
       "oauthRedirectedToApp": "Du wurdest zur App weitergeleitet. Du kannst diesen Tab jetzt schließen.",
-      "desktopTryDemo": "Demo ausprobieren",
       "desktopCustomServer": "Eigene Server-URL",
       "desktopCustomServerDescription": "Gib die URL deines Cadence Servers ein, um loszulegen.",
       "desktopWaitingForAuth": "Warte auf Authentifizierung…",
@@ -369,7 +368,7 @@
             "environment": "Setze das Token in deiner Shell-Umgebung: {value}",
             "command": "Füge den MCP-Server hinzu: {value}",
             "config": "Alternativ kannst du {value} in die Umgebungsvariable in ~/.codex/config.toml einfügen.",
-            "note": "Starte Codex in der Shell, in der du VIKUNJA_MCP_TOKEN gesetzt hast. Setze es in jeder neuen Shell erneut oder speichere es sicher in deiner Shell-Umgebung."
+            "note": "Starte Codex in der Shell, in der du CADENCE_MCP_TOKEN gesetzt hast. Setze es in jeder neuen Shell erneut oder speichere es sicher in deiner Shell-Umgebung."
           },
           "claudeDesktop": {
             "open": "Öffne „Anpassen“ → „Connectors“ → „Benutzerdefinierten Connector hinzufügen“. Bei Team oder Enterprise fügt ein Owner ihn unter „Organisationseinstellungen“ → „Connectors“ hinzu.",

@@ -26,7 +26,7 @@ import (
 
 // Info is the handler to get infos about this vikunja instance
 // @Summary Info
-// @Description Returns the version, frontendurl, motd and various settings of Vikunja
+// @Description Returns the version, frontendurl, motd and various settings of Cadence
 // @tags service
 // @Produce json
 // @Success 200 {object} shared.VikunjaInfos

@@ -65,7 +65,7 @@
       "usernameEmail": "用户名或郵箱地址",
       "usernamePlaceholder": "例如：frederick",
       "email": "電子郵箱地址",
-      "emailPlaceholder": "例如：frederic{'@'}vikunja.io",
+      "emailPlaceholder": "例如：frederic{'@'}example.com",
       "password": "密碼",
       "passwordPlaceholder": "密碼",
       "forgotPassword": "忘記密碼？",

@@ -65,7 +65,7 @@
       "usernameEmail": "Ім'я користувача або email",
       "usernamePlaceholder": "наприклад, Максим",
       "email": "Е.скринька",
-      "emailPlaceholder": "напр. maksym{'@'}vikunja.io",
+      "emailPlaceholder": "напр. maksym{'@'}example.com",
       "password": "Пароль",
       "passwordPlaceholder": "Ваш пароль",
       "forgotPassword": "Поновити пароль?",
@@ -85,7 +85,6 @@
       "openIdTotpSubmit": "Продовжити",
       "oauthMissingParams": "Відсутні обов'язкові OAuth параметри: {params}",
       "oauthRedirectedToApp": "Вас переспрямовано до застосунку. Тепер можна закрити цю вкладку.",
-      "desktopTryDemo": "Спробувати демо",
       "desktopCustomServer": "Власна URL-адреса сервера",
       "desktopCustomServerDescription": "Введіть URL-адресу вашого сервера Cadence, щоб розпочати.",
       "desktopWaitingForAuth": "Очікування автентифікації…",
@@ -349,7 +348,7 @@
             "environment": "Встановіть токен у середовищі вашої оболонки: {value}",
             "command": "Додайте сервер MCP: {value}",
             "config": "Або додайте це до ~/.codex/config.toml після встановлення змінної середовища: {value}",
-            "note": "Запустіть Codex з оболонки, де ви встановили VIKUNJA_MCP_TOKEN. Встановлюйте його знову в кожній новій оболонці або надійно збережіть у середовищі оболонки."
+            "note": "Запустіть Codex з оболонки, де ви встановили CADENCE_MCP_TOKEN. Встановлюйте його знову в кожній новій оболонці або надійно збережіть у середовищі оболонки."
           },
           "claudeDesktop": {
             "open": "Відкрийте Налаштування → Конектори → Додати користувацький конектор. У Team або Enterprise власник додає його в Налаштування організації → Конектори.",

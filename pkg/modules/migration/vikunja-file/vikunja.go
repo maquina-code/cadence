@@ -47,7 +47,7 @@ import (
 	"xorm.io/builder"
 )
 
-const logPrefix = "[Vikunja File Import] "
+const logPrefix = "[Cadence File Import] "
 
 // minZipEntryCap ensures data.json / filters.json / VERSION entries can
 // still be read when files.maxsize is tiny.
@@ -111,7 +111,7 @@ type ErrVikunjaFileImportTooLarge struct {
 }
 
 func (err *ErrVikunjaFileImportTooLarge) Error() string {
-	return "The Vikunja export is too large: " + err.Reason
+	return "The Cadence export is too large: " + err.Reason
 }
 
 // ErrCodeVikunjaFileImportTooLarge holds the unique world-error code of this error
@@ -122,7 +122,7 @@ func (err *ErrVikunjaFileImportTooLarge) HTTPError() web.HTTPError {
 	return web.HTTPError{
 		HTTPCode: http.StatusBadRequest,
 		Code:     ErrCodeVikunjaFileImportTooLarge,
-		Message:  "The Vikunja export is too large: " + err.Reason,
+		Message:  "The Cadence export is too large: " + err.Reason,
 	}
 }
 
@@ -373,13 +373,13 @@ func (v *FileMigrator) ValidateFile(file io.ReaderAt, size int64) error {
 }
 
 // Migrate takes a vikunja file export, parses it and imports everything in it into Vikunja.
-// @Summary Import all projects, tasks etc. from a Vikunja data export
-// @Description Imports all projects, tasks, notes, reminders, subtasks and files from a Vikunjda data export into Vikunja.
+// @Summary Import all projects, tasks etc. from a Cadence data export
+// @Description Imports all projects, tasks, notes, reminders, subtasks and files from a Cadence data export into Cadence.
 // @tags migration
 // @Accept x-www-form-urlencoded
 // @Produce json
 // @Security JWTKeyAuth
-// @Param import formData string true "The Vikunja export zip file."
+// @Param import formData string true "The Cadence export zip file."
 // @Success 200 {object} models.Message "A message telling you the migration was started."
 // @Failure 500 {object} models.Message "Internal server error"
 // @Router /migration/vikunja-file/migrate [post]

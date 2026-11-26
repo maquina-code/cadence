@@ -99,7 +99,7 @@ func (m *Migration) Name() string {
 
 // AuthURL returns the url users need to authenticate against
 // @Summary Get the auth url from trello
-// @Description Returns the auth url where the user needs to get its auth code. This code can then be used to migrate everything from trello to Vikunja.
+// @Description Returns the auth url where the user needs to get its auth code. This code can then be used to migrate everything from trello to Cadence.
 // @tags migration
 // @Produce json
 // @Security JWTKeyAuth
@@ -118,7 +118,7 @@ func (m *Migration) AuthURL(state string) string {
 		"&scope=read" +
 		"&callback_method=fragment" +
 		"&response_type=token" +
-		"&name=Vikunja%20Migration" +
+		"&name=Cadence%20Migration" +
 		"&key=" + config.MigrationTrelloKey.GetString() +
 		"&return_url=" + url.QueryEscape(returnURL+sep+"state="+url.QueryEscape(state))
 }

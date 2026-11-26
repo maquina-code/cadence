@@ -32,7 +32,7 @@ import (
 func Root(version string) *cobra.Command {
 	root := &cobra.Command{
 		Use:           "veans",
-		Short:         "veans — a beans-shaped CLI for Vikunja",
+		Short:         "veans — a beans-shaped CLI for Cadence",
 		SilenceUsage:  true,
 		SilenceErrors: true,
 		Version:       version,

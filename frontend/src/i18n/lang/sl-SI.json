@@ -12,8 +12,8 @@
     "addToHomeScreen": "Dodajte aplikacijo na začetni zaslon za hitrejši dostop in izboljšano izkušnjo.",
     "goToOverview": "Pojdite na pregled",
     "project": {
-      "importText": "Uvozite vaše projekte in naloge iz drugih storitev v Vikunjo:",
-      "import": "Uvozite podatke v Vikunjo"
+      "importText": "Uvozite vaše projekte in naloge iz drugih storitev v Cadence:",
+      "import": "Uvozite podatke v Cadence"
     }
   },
   "demo": {
@@ -37,7 +37,7 @@
       "usernameEmail": "Uporabniško ime ali e-poštni naslov",
       "usernamePlaceholder": "npr. Janez",
       "email": "E-poštni naslov",
-      "emailPlaceholder": "npr. janez{'@'}vikunja.io",
+      "emailPlaceholder": "npr. janez{'@'}example.com",
       "password": "Geslo",
       "forgotPassword": "Ste pozabili svoje geslo?",
       "resetPassword": "Ponastavite geslo",
@@ -111,7 +111,7 @@
       },
       "caldav": {
         "title": "CalDAV",
-        "more": "Več informacij o CalDAV v Vikunji",
+        "more": "Več informacij o CalDAV v Cadence",
         "tokens": "CalDAV žetoni"
       },
       "avatar": {
@@ -140,7 +140,7 @@
       },
       "apiTokens": {
         "title": "API žetoni",
-        "general": "API žetoni vam omogočajo uporabo Vikunjinega API-ja brez uporabniških poverilnic.",
+        "general": "API žetoni vam omogočajo uporabo Cadence API-ja brez uporabniških poverilnic.",
         "apiDocs": "Poglejte si API dokumentacijo",
         "createAToken": "Ustvarite žeton",
         "createToken": "Ustvarite žeton",
@@ -257,7 +257,7 @@
       "links": {
         "title": "Deli povezave",
         "what": "Kaj je povezava za skupno rabo?",
-        "explanation": "Povezave za skupno rabo omogočajo preprosto deljenje projekta z drugimi uporabniki, ki nimajo računa na Vikunji.",
+        "explanation": "Povezave za skupno rabo omogočajo preprosto deljenje projekta z drugimi uporabniki, ki nimajo računa na Cadence.",
         "create": "Ustvari novo povezavo za skupno rabo",
         "name": "Naziv (neobvezno)",
         "namePlaceholder": "npr. Lorem Ipsum",
@@ -453,16 +453,16 @@
   },
   "migrate": {
     "title": "Uvoz iz drugih storitev",
-    "titleService": "Uvozi svoje podatke v Vikunjo iz {name}",
+    "titleService": "Uvozi svoje podatke v Cadence iz {name}",
     "description": "Klikni na logotip ene od spodnjih storitev, da začneš.",
     "descriptionDo": "Cadence bo uvozil vse sezname, naloge, opombe, opomnike in datoteke, do katerih imate dostop.",
-    "authorize": "Če želite pooblastiti Vikunjo za dostop do vašega računa {name}, kliknite spodnji gumb.",
+    "authorize": "Če želite pooblastiti Cadence za dostop do vašega računa {name}, kliknite spodnji gumb.",
     "getStarted": "Začnimo",
     "inProgress": "Uvažam…",
     "alreadyMigrated1": "Videti je, da ste že uvozili svoje stvari iz {name} ob {date}.",
     "alreadyMigrated2": "Ponoven uvoz je možen, vendar lahko povzroči dvojnike. Ali ste prepričani?",
     "confirm": "Prepričan sem, prosim takoj začnimo uvažati!",
-    "importUpload": "Kliknite spodnji gumb, da izberete datoteko za uvoz podatkov iz {name} v Vikunjo.",
+    "importUpload": "Kliknite spodnji gumb, da izberete datoteko za uvoz podatkov iz {name} v Cadence.",
     "upload": "Naloži datoteko",
     "migrationStartedWillReciveEmail": "Cadence bo uvozil vaše sezname/projekte, naloge, zapiske, opomnike in datoteke iz {service}. Ker bo to trajalo nekaj časa, vam bomo, ko bo končano, poslali e-pošto. To okno lahko zdaj zaprete.",
     "migrationInProgress": "Uvoz je trenutno v teku. Počakajte, da se konča."

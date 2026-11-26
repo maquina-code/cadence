@@ -65,7 +65,7 @@
       "usernameEmail": "Nom d'usuari o adreça electrònica",
       "usernamePlaceholder": "p. ex. joan",
       "email": "Adreça electrònica",
-      "emailPlaceholder": "p. ex. joan{'@'}vikunja.io",
+      "emailPlaceholder": "p. ex. joan{'@'}example.com",
       "password": "Contrasenya",
       "passwordPlaceholder": "La teva contrasenya",
       "forgotPassword": "Has oblidat la contrasenya?",
@@ -85,7 +85,6 @@
       "openIdTotpSubmit": "Continua",
       "oauthMissingParams": "Paràmetres OAuth obligatoris que falten: {params}",
       "oauthRedirectedToApp": "T'hem redirigit a l'aplicació. Ara pots tancar aquesta pestanya.",
-      "desktopTryDemo": "Prova la demostració",
       "desktopCustomServer": "URL personalitzada del servidor",
       "desktopCustomServerDescription": "Introdueix l'URL del teu servidor Cadence per començar.",
       "desktopWaitingForAuth": "Esperant l'autenticació…",
@@ -349,7 +348,7 @@
             "environment": "Estableix el token a l'entorn de la consola: {value}",
             "command": "Afegeix el servidor MCP: {value}",
             "config": "Alternativament, afegeix això a ~/.codex/config.toml després d'haver establert la variable d'entorn: {value}",
-            "note": "Inicia el Codex des de la consola on hagis establert VIKUNJA_MCP_TOKEN. Torna a establir-lo en cada nova consola o desa'l de manera segura en el teu entorn de consola."
+            "note": "Inicia el Codex des de la consola on hagis establert CADENCE_MCP_TOKEN. Torna a establir-lo en cada nova consola o desa'l de manera segura en el teu entorn de consola."
           },
           "claudeDesktop": {
             "open": "Obre Personalitza → Connectors → Afegeix un connector personalitzat. A Team o Enterprise, un propietari l'afegeix a Configuració de l'organització → Connectors.",

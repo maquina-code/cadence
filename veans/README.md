@@ -1,10 +1,10 @@
 # veans
 
-A beans-shaped CLI for Vikunja. Drop it into a repo, run `veans init`, paste a
+A beans-shaped CLI for Cadence. Drop it into a repo, run `veans init`, paste a
 hook snippet into your coding agent's settings, and the agent immediately
-knows to track its work in Vikunja instead of in `TodoWrite` or `.beans/`.
+knows to track its work in Cadence instead of in `TodoWrite` or `.beans/`.
 
-veans is a thin Go binary that wraps Vikunja's REST API with an opinionated
+veans is a thin Go binary that wraps Cadence's REST API with an opinionated
 agent-friendly surface and emits a system prompt teaching agents the workflow
 (claim → work → in-review → human closes). The agent prompt is re-emitted on
 every `SessionStart` and `PreCompact`, so context never goes stale.
@@ -15,7 +15,7 @@ every `SessionStart` and `PreCompact`, so context never goes stale.
 # 1. Build (or download) the binary
 cd veans && mage build && sudo install ./veans /usr/local/bin/
 
-# 2. In a repo with a Vikunja instance reachable
+# 2. In a repo with a Cadence instance reachable
 veans init --server https://vikunja.example.com
 
 # 3. Wire it into Claude Code (.claude/settings.json):
@@ -40,7 +40,7 @@ without breaking sessions in unrelated repos.
 ## What `veans init` does
 
 1. Authenticates as you. Default is OAuth 2.0 Authorization Code + PKCE
-   against Vikunja's built-in authorization server (Vikunja 2.3+ — no
+   against Cadence's built-in authorization server (Cadence 2.3+ — no
    client registration needed). veans opens the authorize URL in your
    browser and catches the redirect on a loopback port.
 
@@ -57,7 +57,7 @@ without breaking sessions in unrelated repos.
 2. Asks you to pick a project and a Kanban view.
 3. Bootstraps the canonical buckets if missing: `Todo`, `In Progress`,
    `In Review`, `Done`, `Scrapped`.
-4. Creates a `bot-<repo-name>` user (Vikunja bot user — no password, no
+4. Creates a `bot-<repo-name>` user (Cadence bot user — no password, no
    email, can't log in interactively).
 5. Shares the project with the bot at read+write.
 6. Mints a long-lived API token for the bot via `PUT /tokens` with
@@ -150,7 +150,7 @@ mage clean              # remove built binary
 
 ## End-to-end tests
 
-The suite in `e2e/` assumes a running Vikunja API. Locally, point it at any
+The suite in `e2e/` assumes a running Cadence API. Locally, point it at any
 dev instance:
 
 ```sh
@@ -160,7 +160,7 @@ export VEANS_E2E_ADMIN_PASS=12345678   # canonical fixture password
 mage test:e2e
 ```
 
-CI spins Vikunja up the same way the frontend Playwright suite does — see
+CI spins Cadence up the same way the frontend Playwright suite does — see
 `.github/workflows/veans-e2e.yml`. The workflow builds the parent API
 binary, starts it with `VIKUNJA_DATABASE_TYPE=sqlite`,
 `VIKUNJA_DATABASE_PATH=memory`, fixtures from `pkg/db/fixtures/`, and runs
@@ -188,7 +188,7 @@ PR lands.
 
 - OAuth 2.0 device flow (RFC 8628) — would replace the headless
   paste-back step; not implemented upstream yet.
-- Project-scoped API tokens — Vikunja doesn't ship them yet. The
+- Project-scoped API tokens — Cadence doesn't ship them yet. The
   credential schema's `scope` field is forward-compatible for when it does.
 - Auto-installing hook snippets. We print them; you paste them.
 - Merge-hook GitHub Action that auto-closes tasks on PR merge — separate

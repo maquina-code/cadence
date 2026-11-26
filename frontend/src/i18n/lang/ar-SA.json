@@ -36,7 +36,7 @@
       "usernameEmail": "اسم المستخدم أو البريد الإلكتروني",
       "usernamePlaceholder": "مثال: ahmed",
       "email": "عنوان البريد الإلكتروني",
-      "emailPlaceholder": "مثال: ahmed{'@'}vikunja.io",
+      "emailPlaceholder": "مثال: ahmed{'@'}example.com",
       "password": "كلمة المرور",
       "forgotPassword": "نسيت كلمة المرور؟",
       "resetPassword": "إعادة تعيين كلمة المرور",

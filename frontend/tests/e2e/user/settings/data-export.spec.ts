@@ -24,7 +24,7 @@ test.describe('Data export', () => {
 		const downloaded = page.waitForEvent('download')
 		await page.getByRole('button', {name: 'Download', exact: true}).click()
 		const download = await downloaded
-		expect(download.suggestedFilename()).toBe('vikunja-export.zip')
+		expect(download.suggestedFilename()).toBe('cadence-export.zip')
 		const bytes = await readFile((await download.path())!)
 		expect(bytes.subarray(0, 2).toString()).toBe('PK')
 	})

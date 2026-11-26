@@ -314,7 +314,7 @@ func ensureNoDuplicates20260720120000(tx *xorm.Engine, table string, cols []stri
 	if len(rows) > 0 {
 		// Some unique-indexed columns hold secrets (token_hash, oauth codes, ...) — never log the values.
 		return fmt.Errorf(
-			"cannot recreate the unique index on %s (%s) because %d sets of duplicate values exist — remove the duplicates manually, then restart Vikunja",
+			"cannot recreate the unique index on %s (%s) because %d sets of duplicate values exist — remove the duplicates manually, then restart Cadence",
 			table, strings.Join(cols, ", "), len(rows))
 	}
 	return nil

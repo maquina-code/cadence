@@ -65,7 +65,7 @@
       "usernameEmail": "Nazwa użytkownika lub adres e-mail",
       "usernamePlaceholder": "np. frederick",
       "email": "Adres e-mail",
-      "emailPlaceholder": "np. frederic{'@'}vikunja.io",
+      "emailPlaceholder": "np. frederic{'@'}example.com",
       "password": "Hasło",
       "passwordPlaceholder": "Twoje hasło",
       "forgotPassword": "Zapomniałeś hasła?",
@@ -85,7 +85,6 @@
       "openIdTotpSubmit": "Kontynuuj",
       "oauthMissingParams": "Brak wymaganych parametrów OAuth: {params}",
       "oauthRedirectedToApp": "Przekierowano Cię do aplikacji. Możesz zamknąć tę kartę.",
-      "desktopTryDemo": "Wypróbuj demo",
       "desktopCustomServer": "Własny adres URL serwera",
       "desktopCustomServerDescription": "Aby rozpocząć, wprowadź adres URL swojego serwera Cadence.",
       "desktopWaitingForAuth": "Oczekiwanie na uwierzytelnienie…",
@@ -247,9 +246,9 @@
       },
       "caldav": {
         "title": "CalDAV",
-        "howTo": "Możesz połączyć Vikunję z klientami CalDAV, aby przeglądać wszystkie swoje zadania i zarządzać nimi z różnych klientów. Wprowadź ten adres URL w kliencie:",
+        "howTo": "Możesz połączyć Cadence z klientami CalDAV, aby przeglądać wszystkie swoje zadania i zarządzać nimi z różnych klientów. Wprowadź ten adres URL w kliencie:",
         "urlLabel": "Adres URL CalDAV",
-        "more": "Więcej informacji o CalDAV w Vikunji",
+        "more": "Więcej informacji o CalDAV w Cadence",
         "tokens": "Tokeny CalDAV",
         "tokensHowTo": "Do uwierzytelniania CalDAV możesz użyć zwykłego hasła do konta lub dedykowanego tokena CalDAV.",
         "createToken": "Utwórz token CalDAV",
@@ -351,7 +350,7 @@
       },
       "mcp": {
         "intro": "Połącz asystenta AI ze swoimi zadaniami, projektami i etykietami za pomocą Model Context Protocol (MCP).",
-        "more": "Więcej informacji o MCP w Vikunji",
+        "more": "Więcej informacji o MCP w Cadence",
         "endpoint": "Punkt końcowy MCP",
         "tokens": "Tokeny MCP",
         "manageTokens": "Zarządzaj wszystkimi tokenami API",
@@ -369,14 +368,14 @@
             "environment": "Ustaw token w środowisku powłoki: {value}",
             "command": "Dodaj serwer MCP: {value}",
             "config": "Możesz też dodać to do ~/.codex/config.toml po ustawieniu zmiennej środowiskowej: {value}",
-            "note": "Uruchamiaj Codex z powłoki, w której ustawiono VIKUNJA_MCP_TOKEN. Ustawiaj go ponownie w każdej nowej powłoce lub przechowuj bezpiecznie w środowisku powłoki."
+            "note": "Uruchamiaj Codex z powłoki, w której ustawiono CADENCE_MCP_TOKEN. Ustawiaj go ponownie w każdej nowej powłoce lub przechowuj bezpiecznie w środowisku powłoki."
           },
           "claudeDesktop": {
             "open": "Otwórz Customize → Connectors → Add custom connector. W planie Team lub Enterprise właściciel dodaje go w Organization settings → Connectors.",
             "url": "Nazwij konektor Cadence i wprowadź ten adres URL: {value}",
             "auth": "Ustaw Authentication na No sign-in.",
             "header": "W sekcji Request headers wybierz authorization i wklej całą tę wartość, wraz z Bearer i ze spacją, a następnie dodaj konektor: {value}",
-            "beta": "Request headers są w wersji beta dla ograniczonego zestawu organizacji. Jeśli ta sekcja jest niedostępna, łączenie Vikunji nie jest jeszcze możliwe na Twoim koncie."
+            "beta": "Request headers są w wersji beta dla ograniczonego zestawu organizacji. Jeśli ta sekcja jest niedostępna, łączenie Cadence nie jest jeszcze możliwe na Twoim koncie."
           },
           "mistral": {
             "open": "Na lewym pasku bocznym otwórz Context → Connectors → Add Connector → Add Custom Connector.",
@@ -384,7 +383,7 @@
             "token": "Wybierz uwierzytelnianie HTTP Bearer i wklej ten token: {value}"
           },
           "chatgpt": {
-            "unavailable": "ChatGPT wymaga OAuth do połączenia z Vikunją. MCP OAuth nie jest jeszcze obsługiwany, więc tego tokena nie można użyć w ChatGPT."
+            "unavailable": "ChatGPT wymaga OAuth do połączenia z Cadence. MCP OAuth nie jest jeszcze obsługiwany, więc tego tokena nie można użyć w ChatGPT."
           },
           "other": {
             "title": "Inne",
@@ -830,7 +829,7 @@
     },
     "migrationInProgress": "Migracja jest w toku. Poczekaj, aż zostanie zakończona.",
     "credentials": {
-      "description": "Podaj adres swojej instancji {name} i sposób logowania dla Vikunji. Cadence importuje wszystkie projekty i tablice, do których masz dostęp; dane logowania są używane tylko na potrzeby tego importu i nie są przechowywane.",
+      "description": "Podaj adres swojej instancji {name} i sposób logowania dla Cadence. Cadence importuje wszystkie projekty i tablice, do których masz dostęp; dane logowania są używane tylko na potrzeby tego importu i nie są przechowywane.",
       "url": "Adres URL {name}",
       "authMethod": "Zaloguj się przez",
       "apiKey": "Klucz API",
@@ -1568,12 +1567,12 @@
     "views": "Widoki"
   },
   "apiConfig": {
-    "url": "URL Vikunji",
+    "url": "URL Cadence",
     "urlPlaceholder": "np. https://localhost:3456",
     "change": "zmień",
-    "use": "Użyj instalacji Vikunji z {0}",
+    "use": "Użyj instalacji Cadence z {0}",
     "error": "Nie można znaleźć ani użyć instalacji Cadence w \"{domain}\". Sprawdź, czy adres URL ma poprawny format i możesz go uzyskać bezpośrednio i spróbować ponownie.",
-    "success": "Używasz instalacji Vikunji z \"{domain}\".",
+    "success": "Używasz instalacji Cadence z \"{domain}\".",
     "urlRequired": "URL jest wymagany."
   },
   "loadingError": {

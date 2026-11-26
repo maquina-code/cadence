@@ -169,14 +169,14 @@ func AcquireHumanToken(ctx context.Context, c *client.Client, opts LoginOptions,
 // invocations in CI.
 func loginWithPassword(ctx context.Context, c *client.Client, opts LoginOptions, p Prompter) (string, error) {
 	if opts.Username == "" {
-		u, err := p.ReadLine("Vikunja username: ")
+		u, err := p.ReadLine("Cadence username: ")
 		if err != nil {
 			return "", output.Wrap(output.CodeAuth, err, "read username: %v", err)
 		}
 		opts.Username = strings.TrimSpace(u)
 	}
 	if opts.Password == "" {
-		pw, err := p.ReadPassword("Vikunja password: ")
+		pw, err := p.ReadPassword("Cadence password: ")
 		if err != nil {
 			return "", output.Wrap(output.CodeAuth, err, "read password: %v", err)
 		}

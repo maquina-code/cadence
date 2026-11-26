@@ -37,7 +37,7 @@
       "usernameEmail": "Tên người dùng hoặc Email",
       "usernamePlaceholder": "ví dụ: frederick",
       "email": "Địa chỉ Email",
-      "emailPlaceholder": "ví dụ: frederic{'@'}vikunja.io",
+      "emailPlaceholder": "ví dụ: frederic{'@'}example.com",
       "password": "Mật khẩu",
       "forgotPassword": "Bạn quên mật khẩu?",
       "resetPassword": "Reset mật khẩu của bạn",
@@ -262,7 +262,7 @@
       "links": {
         "title": "Liên kết chia sẻ",
         "what": "Một liên kết chia sẻ là gì?",
-        "explanation": "Liên kết chia sẻ cho phép bạn dễ dàng chia sẻ dự án với những người dùng không có tài khoản trên Vikunjia.",
+        "explanation": "Liên kết chia sẻ cho phép bạn dễ dàng chia sẻ dự án với những người dùng không có tài khoản trên Cadence.",
         "create": "Tạo một liên kết chia sẻ",
         "name": "Tên (tùy chọn)",
         "namePlaceholder": "ví dụ: Nguyễn Minh Hùng",

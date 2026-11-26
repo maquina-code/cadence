@@ -12,8 +12,8 @@
     "addToHomeScreen": "Dodajte ovu aplikaciju na početni zaslon za brži pristup i poboljšano iskustvo.",
     "goToOverview": "Idi na pregled",
     "project": {
-      "importText": "Uvezite svoje projekte i zadatke iz drugih servisa u Vikunju:",
-      "import": "Uvezite svoje podatke u Vikunju"
+      "importText": "Uvezite svoje projekte i zadatke iz drugih servisa u Cadence:",
+      "import": "Uvezite svoje podatke u Cadence"
     }
   },
   "demo": {
@@ -37,7 +37,7 @@
       "usernameEmail": "Korisničko ime ili Email adresa",
       "usernamePlaceholder": "primjer frane",
       "email": "E-mail adresa",
-      "emailPlaceholder": "primjer frane{'@'}vikunja.io",
+      "emailPlaceholder": "primjer frane{'@'}example.com",
       "password": "Lozinka",
       "forgotPassword": "Zaboravili ste lozinku?",
       "resetPassword": "Ponovno postavite lozinku",
@@ -96,7 +96,7 @@
       },
       "caldav": {
         "title": "CalDAV",
-        "more": "Više informacija o CalDAV-u u Vikunji",
+        "more": "Više informacija o CalDAV-u u Cadence",
         "tokens": "CalDAV tokeni"
       },
       "avatar": {
@@ -124,7 +124,7 @@
       },
       "apiTokens": {
         "title": "API tokeni",
-        "general": "API tokeni omogućuju vam korištenje Vikunjinog API-ja bez korisničkih vjerodajnica.",
+        "general": "API tokeni omogućuju vam korištenje Cadence API-ja bez korisničkih vjerodajnica.",
         "apiDocs": "Provjerite api dokumentaciju",
         "createAToken": "Kreiraj token",
         "createToken": "Kreiraj token",
@@ -167,7 +167,7 @@
     },
     "export": {
       "title": "Izvezite svoje Cadence podatke",
-      "description": "Možete zatražiti kopiju svih svojih Cadence podataka. To uključuje projekte, zadatke i sve što je s njima povezano. Ove podatke možete uvesti u bilo koju instancu Vikunje putem funkcije migracije.",
+      "description": "Možete zatražiti kopiju svih svojih Cadence podataka. To uključuje projekte, zadatke i sve što je s njima povezano. Ove podatke možete uvesti u bilo koju instancu Cadence putem funkcije migracije.",
       "descriptionPasswordRequired": "Molimo unesite svoju lozinku za nastavak:",
       "request": "Zatraži kopiju mojih Cadence podataka",
       "success": "Uspješno ste zatražili svoje Cadence podatke! Poslat ćemo vam e-poruku kada bude spreman za preuzimanje.",
@@ -238,7 +238,7 @@
       "links": {
         "title": "Podijelite linkove",
         "what": "Što su linkovi?",
-        "explanation": "Linkovi omogućuju jednostavno dijeljenje projekta s drugim korisnicima koji nemaju račun na Vikunji.",
+        "explanation": "Linkovi omogućuju jednostavno dijeljenje projekta s drugim korisnicima koji nemaju račun na Cadence.",
         "name": "Ime (nije obavezno)",
         "namePlaceholder": "primjer teksta",
         "nameExplanation": "Sve radnje izvršene ovim dijeljenjem veze prikazat će se s imenom.",
@@ -371,16 +371,16 @@
   },
   "migrate": {
     "title": "Uvoz iz drugih servisa",
-    "titleService": "Uvezite svoje podatke iz {name} u Vikunju",
+    "titleService": "Uvezite svoje podatke iz {name} u Cadence",
     "description": "Za početak kliknite na logotip jedne od usluga trećih strana u nastavku.",
     "descriptionDo": "Cadence će uvesti sve popise, zadatke, bilješke, podsjetnike i datoteke kojima imate pristup.",
-    "authorize": "Da biste ovlastili Vikunju za pristup vašem {name} računu, kliknite gumb ispod.",
+    "authorize": "Da biste ovlastili Cadence za pristup vašem {name} računu, kliknite gumb ispod.",
     "getStarted": "Započnite",
     "inProgress": "Uvoz u tijeku…",
     "alreadyMigrated1": "Čini se da ste već uvezli svoje stvari od {name} u {date}.",
     "alreadyMigrated2": "Ponovni uvoz je moguć, ali može stvoriti duplikate. Jesi li siguran?",
     "confirm": "Siguran sam, počnite s migracijom sada!",
-    "importUpload": "Za uvoz podataka iz {name} u Vikunju, kliknite gumb ispod za odabir datoteke.",
+    "importUpload": "Za uvoz podataka iz {name} u Cadence, kliknite gumb ispod za odabir datoteke.",
     "upload": "Učitaj datoteku",
     "migrationStartedWillReciveEmail": "Cadence će sada uvesti vaše popise/projekte, zadatke, bilješke, podsjetnike i datoteke iz {service}. Budući da će ovo potrajati neko vrijeme, poslat ćemo vam e-poruku kada završimo. Sada možete zatvoriti ovaj prozor.",
     "migrationInProgress": "Trenutno je u tijeku migracija. Pričekajte dok ne bude gotovo."

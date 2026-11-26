@@ -37,7 +37,7 @@
       "usernameEmail": "Vartotojo vardas arba el. pašto adresas",
       "usernamePlaceholder": "pvz.: frederick",
       "email": "El. pašto adresas",
-      "emailPlaceholder": "pvz.: frederic{'@'}vikunja.io",
+      "emailPlaceholder": "pvz.: frederic{'@'}example.com",
       "password": "Slaptažodis",
       "forgotPassword": "Pamiršote slaptažodį?",
       "resetPassword": "Pakeisti slaptažodį",
@@ -189,7 +189,7 @@
       "descriptionPasswordRequired": "Prašau įvesti slaptažodį norint tęsti:",
       "request": "Užklausti dėl Cadence duomenų kopijos",
       "success": "Sėkmingai užprašei Cadence duomenų! Atsiųsime el. žinutę, kaip jie bus paruošti parsisiuntimui.",
-      "downloadTitle": "Parsisiųsti Vikunjos duomenis"
+      "downloadTitle": "Parsisiųsti Cadence duomenis"
     }
   },
   "project": {
@@ -653,7 +653,7 @@
       "canuse": "Galite naudoti datų matematiką norint filtruoti aktualias datas.",
       "learnhow": "Peržiūrėkite, kaip tai veikia",
       "title": "Datų matematika",
-      "intro": "Nurodyti reliatyvias datas, kurios yra išpręstos eigoje Vikunjos kai pritaikomas filtras.",
+      "intro": "Nurodyti reliatyvias datas, kurios yra išpręstos eigoje Cadence kai pritaikomas filtras.",
       "expression": "Kiekviena Datos Matematikos išraiška prasideda su inkarine data, kuri gali būti {0}, ar datos pabaiga su {1}. Ši inkarinė data gali būti išreikšta vienos ar kitos matematinės išraiškos.",
       "similar": "Šie išsireiškimai yra panašūs į tuos, kuriuos pateikė {0} ir {1}.",
       "add1Day": "Pridėti vieną dieną",
@@ -988,11 +988,11 @@
     "views": "Peržiūros"
   },
   "apiConfig": {
-    "url": "Vikunjos nuoroda",
+    "url": "Cadence nuoroda",
     "urlPlaceholder": "pvz.: https://localhost:3456",
     "change": "keisti",
     "use": "Naudojama Cadence instaliacija {0}",
-    "error": "Vikunjos instaliacija \"{domain}\" nebuvo rasta ar panaudota. Prašome patikrinti ar nuoroda yra teisingo formato ir gali būti pasiekiama, ir bandykite dar kartą.",
+    "error": "Cadence instaliacija \"{domain}\" nebuvo rasta ar panaudota. Prašome patikrinti ar nuoroda yra teisingo formato ir gali būti pasiekiama, ir bandykite dar kartą.",
     "success": "Naudojama Cadence instaliacija {domain}\".",
     "urlRequired": "Reikalinga nuoroda."
   },
