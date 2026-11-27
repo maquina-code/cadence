@@ -15,8 +15,9 @@ RUN npm install -g corepack && corepack enable && \
     pnpm install --frozen-lockfile
 COPY frontend/ ./
 
-ARG VITE_APP_URL
-ARG VITE_SITE_URL
+# Defaults are the production addresses, so the image builds without any extra setting.
+ARG VITE_APP_URL=https://app.cadence.maquinacode.com.br
+ARG VITE_SITE_URL=https://cadence.maquinacode.com.br
 RUN VITE_APP_URL="$VITE_APP_URL" VITE_SITE_URL="$VITE_SITE_URL" pnpm run build:landing
 
 FROM nginx:1.29-alpine
