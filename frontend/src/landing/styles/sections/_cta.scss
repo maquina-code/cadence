@@ -1,0 +1,70 @@
+// The third stage: the closing call, with the week running along its bottom edge.
+.cta {
+	padding-block: clamp(5rem, 11vw, 8.5rem) 0;
+	text-align: center;
+}
+
+.cta__inner {
+	display: grid;
+	justify-items: center;
+}
+
+.cta__title {
+	max-inline-size: 18ch;
+	font-size: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+	line-height: 1.05;
+	letter-spacing: -.035em;
+}
+
+.cta__lead {
+	max-inline-size: 34rem;
+	margin-block-start: 1.25rem;
+	color: var(--stage-muted);
+	font-size: clamp(1.0625rem, 1rem + .4vw, 1.25rem);
+	line-height: 1.55;
+}
+
+.cta__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: .75rem 1.5rem;
+	margin-block-start: 2.25rem;
+}
+
+.cta__login {
+	color: #ffffff;
+	font-weight: 600;
+}
+
+.cta__ribbon {
+	position: relative;
+	margin-block-start: clamp(3.5rem, 8vw, 5.5rem);
+	padding-block-end: 1.5rem;
+	mask-image: linear-gradient(to right, transparent, #000000 12%, #000000 88%, transparent);
+
+	.week {
+		--week-bar: 1.5rem;
+		--week-ruler: 0rem;
+
+		max-inline-size: 76rem;
+		margin-inline: auto;
+	}
+
+	.week__days {
+		display: none;
+	}
+
+	.week__tracks {
+		border-block-start: 0;
+	}
+
+	.week__playhead::before {
+		inset-block-start: -.5rem;
+	}
+
+	.week__playhead::after {
+		display: none;
+	}
+}

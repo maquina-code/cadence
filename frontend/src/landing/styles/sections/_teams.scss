@@ -1,0 +1,259 @@
+// The share panel, with the notifications panel tucked under its bottom edge, offset to the right.
+.teams__visual {
+	display: grid;
+}
+
+.demo-share {
+	inline-size: min(100%, 30rem);
+}
+
+.demo-share__rows {
+	display: grid;
+	padding: .375rem 0;
+}
+
+.demo-share__row {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: .75rem;
+	align-items: center;
+	padding: .5rem 1.125rem;
+
+	> span:nth-child(2) {
+		display: grid;
+		min-inline-size: 0;
+		color: var(--lp-heading);
+		font-weight: 600;
+
+		small {
+			overflow: hidden;
+			color: var(--lp-muted);
+			font-weight: 400;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+}
+
+.demo-share__team {
+	display: grid;
+	place-items: center;
+	inline-size: 1.5rem;
+	block-size: 1.5rem;
+	border-radius: 50%;
+	background: var(--lp-blue-soft);
+	color: var(--lp-link);
+	font-size: .6875rem;
+}
+
+// A select of the app, with the chosen permission.
+.demo-select {
+	display: inline-grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: .375rem;
+	min-inline-size: 8.75rem;
+	padding: .3125rem .5rem .3125rem .625rem;
+	border: 1px solid var(--grey-300);
+	border-radius: var(--lp-radius-sm);
+	background: var(--lp-surface);
+	color: var(--lp-heading);
+	font-size: .75rem;
+	font-weight: 600;
+
+	.icon {
+		color: var(--lp-link);
+		font-size: .625rem;
+	}
+}
+
+// Rafael's permission walks through the three levels, two beats each.
+.demo-select__cycle {
+	display: grid;
+
+	span {
+		grid-area: 1 / 1;
+		white-space: nowrap;
+		opacity: 0;
+		animation: demo-permission calc(var(--lp-beat) * 6) ease infinite;
+	}
+
+	// Negative delays: every level is already mid-cycle, so a paused loop still shows one of them.
+	span:nth-child(2) {
+		animation-delay: calc(var(--lp-beat) * -4);
+	}
+
+	span:nth-child(3) {
+		animation-delay: calc(var(--lp-beat) * -2);
+	}
+}
+
+@keyframes demo-permission {
+	0%,
+	30% {
+		opacity: 1;
+		translate: none;
+	}
+
+	33.33% {
+		opacity: 0;
+		translate: 0 -.375rem;
+	}
+
+	33.34%,
+	96.5% {
+		opacity: 0;
+		translate: 0 .375rem;
+	}
+
+	100% {
+		opacity: 1;
+		translate: none;
+	}
+}
+
+.demo-share__link {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: .75rem;
+	align-items: center;
+	margin: .25rem 1.125rem 1.125rem;
+	padding: .625rem .75rem;
+	border-radius: var(--lp-radius);
+	background: var(--lp-tint);
+
+	> .icon {
+		color: var(--lp-link);
+	}
+
+	> span:nth-child(2) {
+		display: grid;
+		min-inline-size: 0;
+		color: var(--lp-heading);
+		font-weight: 600;
+
+		small {
+			display: flex;
+			align-items: center;
+			gap: .25rem;
+			overflow: hidden;
+			color: var(--lp-muted);
+			font-weight: 400;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+}
+
+.demo-copy {
+	display: grid;
+
+	span {
+		grid-area: 1 / 1;
+		justify-self: center;
+		animation: demo-copy calc(var(--lp-beat) * 4) ease infinite;
+	}
+
+	span:last-child {
+		animation-name: demo-copied;
+	}
+}
+
+@keyframes demo-copy {
+	0%,
+	45% {
+		opacity: 1;
+	}
+
+	50%,
+	95% {
+		opacity: 0;
+	}
+}
+
+@keyframes demo-copied {
+	0%,
+	45% {
+		opacity: 0;
+	}
+
+	50%,
+	95% {
+		opacity: 1;
+	}
+}
+
+.demo-notifs {
+	position: relative;
+	z-index: 1;
+	inline-size: min(100%, 22rem);
+	justify-self: end;
+	margin-block-start: -.75rem;
+	box-shadow: var(--shadow-lg);
+}
+
+.demo-notif {
+	display: grid;
+	grid-template-columns: .5rem auto minmax(0, 1fr);
+	gap: .625rem;
+	align-items: start;
+	padding: .75rem 1rem .75rem .625rem;
+	color: var(--lp-heading);
+	line-height: 1.4;
+
+	& + & {
+		border-block-start: 1px solid var(--grey-100);
+	}
+
+	small {
+		display: block;
+		margin-block-start: .125rem;
+		color: var(--lp-muted);
+		font-size: .6875rem;
+	}
+
+	&.is-unread {
+		background: hsla(219, 92%, 47%, .06);
+
+		&::before {
+			background: var(--lp-blue);
+		}
+	}
+
+	&::before {
+		content: '';
+		inline-size: .5rem;
+		block-size: .5rem;
+		margin-block-start: .5rem;
+		border-radius: 50%;
+	}
+
+	.avatar {
+		--size: 1.75rem;
+	}
+}
+
+.demo-notif--new {
+	transition: opacity .4s ease .6s, translate .5s var(--lp-ease) .6s;
+
+	.js .demo-notifs:not(.is-visible) & {
+		opacity: 0;
+		translate: 0 -.75rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.demo-select__cycle span,
+	.demo-copy span {
+		animation: none;
+	}
+
+	.demo-select__cycle span:last-child,
+	.demo-copy span:first-child {
+		opacity: 1;
+	}
+
+	.demo-notif--new {
+		transition: none;
+	}
+}

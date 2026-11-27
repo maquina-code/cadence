@@ -1,0 +1,386 @@
+// Prefix colours, shared by the legend, the highlighted text and the chips.
+.qa-section {
+	--qa-label: #7950f2;
+	--qa-project: var(--lp-link);
+	--qa-priority: var(--danger-text);
+	--qa-assignee: hsl(168, 80%, 26%);
+}
+
+.dark .qa-section {
+	--qa-label: hsl(253, 90%, 78%);
+	--qa-assignee: hsl(168, 60%, 60%);
+}
+
+.qa-legend {
+	display: grid;
+	gap: .625rem 1.5rem;
+	margin-block-start: 1.75rem;
+
+	@media screen and (width >= 30rem) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: .75rem;
+		color: var(--lp-heading);
+		font-weight: 600;
+	}
+}
+
+.qa-prefix {
+	display: grid;
+	flex: none;
+	place-items: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border-radius: .5rem;
+	background: color-mix(in srgb, var(--qa-color) 14%, transparent);
+	color: var(--qa-color);
+	font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.qa-prefix--label {
+	--qa-color: var(--qa-label);
+}
+
+.qa-prefix--project {
+	--qa-color: var(--qa-project);
+}
+
+.qa-prefix--priority {
+	--qa-color: var(--qa-priority);
+}
+
+.qa-prefix--assignee {
+	--qa-color: var(--qa-assignee);
+}
+
+.qa-notes {
+	display: grid;
+	gap: .875rem;
+	margin-block-start: 2rem;
+	padding-block-start: 1.5rem;
+	border-block-start: 1px solid var(--lp-border);
+
+	li {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		gap: .75rem;
+		color: var(--lp-muted);
+		font-size: .9375rem;
+		line-height: 1.5;
+	}
+
+	.icon {
+		margin-block-start: .25rem;
+		color: var(--lp-link);
+	}
+
+	strong {
+		color: var(--lp-heading);
+	}
+
+	code {
+		padding: .0625rem .3125rem;
+		border-radius: .25rem;
+		background: var(--lp-tint);
+		color: var(--lp-heading);
+		font-size: .8125rem;
+	}
+}
+
+.qa-demo {
+	display: grid;
+	gap: 1rem;
+	padding: clamp(1rem, 3vw, 1.5rem);
+}
+
+.qa-field {
+	display: flex;
+	align-items: stretch;
+	gap: .625rem;
+}
+
+.qa-field__control {
+	position: relative;
+	flex: 1;
+	min-inline-size: 0;
+
+	// Covers the start of a long text scrolled under the icon.
+	&::before {
+		content: '';
+		position: absolute;
+		inset-block: 1px;
+		inset-inline-start: 1px;
+		z-index: 1;
+		inline-size: 2.25rem;
+		border-start-start-radius: var(--lp-radius);
+		border-end-start-radius: var(--lp-radius);
+		background: var(--lp-surface);
+		pointer-events: none;
+	}
+}
+
+.qa-field__icon {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-start: .875rem;
+	z-index: 2;
+	color: var(--grey-400);
+	translate: 0 -50%;
+	pointer-events: none;
+}
+
+// The input is transparent and sits on top of a mirror that paints the same text with the
+// recognised prefixes highlighted. Both must share every metric that affects text layout.
+.qa-input,
+.qa-mirror {
+	inline-size: 100%;
+	block-size: 3rem;
+	padding: 0 .875rem 0 2.375rem;
+	font-family: 'Open Sans', sans-serif;
+	font-size: 1rem;
+	font-weight: 400;
+	letter-spacing: normal;
+	line-height: 2.875rem;
+	white-space: pre;
+}
+
+// Without the page script there is no mirror, so the field shows its own text.
+.qa-input {
+	position: relative;
+	z-index: 1;
+	display: block;
+	border: 1px solid var(--grey-300);
+	border-radius: var(--lp-radius);
+	background: transparent;
+	caret-color: var(--lp-heading);
+	color: var(--lp-heading);
+	transition: border-color $transition, box-shadow $transition;
+
+	.js & {
+		color: transparent;
+	}
+
+	&::placeholder {
+		color: var(--lp-muted);
+		opacity: 1;
+	}
+
+	&::selection {
+		background: hsla(219, 92%, 47%, .25);
+		color: transparent;
+	}
+
+	&:hover {
+		border-color: var(--grey-400);
+	}
+
+	&:focus {
+		border-color: var(--lp-blue);
+		outline: none;
+		box-shadow: 0 0 0 3px hsla(219, 92%, 47%, .18);
+	}
+}
+
+.qa-mirror {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	border: 1px solid transparent;
+	border-radius: var(--lp-radius);
+	background: var(--lp-surface);
+	color: var(--lp-heading);
+	pointer-events: none;
+}
+
+// Highlights never add width: the colour comes from a background and a shadow, not from padding.
+.qa-token {
+	border-radius: .25rem;
+	background: color-mix(in srgb, var(--qa-color) 16%, transparent);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--qa-color) 16%, transparent);
+	color: var(--qa-color);
+	font-weight: inherit;
+	animation: qa-token-in .3s var(--lp-ease);
+
+	// Only a prefix that was just recognised flashes; the rest keep still while the text grows.
+	&.is-known {
+		animation: none;
+	}
+}
+
+.qa-token--label {
+	--qa-color: var(--qa-label);
+}
+
+.qa-token--project {
+	--qa-color: var(--qa-project);
+}
+
+.qa-token--priority {
+	--qa-color: var(--qa-priority);
+}
+
+.qa-token--assignee {
+	--qa-color: var(--qa-assignee);
+}
+
+@keyframes qa-token-in {
+	from {
+		box-shadow: 0 0 0 5px color-mix(in srgb, var(--qa-color) 0%, transparent);
+	}
+}
+
+.qa-caret {
+	display: inline-block;
+	inline-size: 2px;
+	block-size: 1.25rem;
+	margin-inline-start: 1px;
+	background: var(--lp-heading);
+	vertical-align: -.2rem;
+	animation: lp-blink calc(var(--lp-beat) / 2) steps(1) infinite;
+}
+
+.qa-add {
+	flex: none;
+	min-block-size: 3rem;
+}
+
+.qa-add__text {
+	@media screen and (width <= 30rem) {
+		display: none;
+	}
+}
+
+.qa-help {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	color: var(--lp-muted);
+	font-size: .8125rem;
+
+	.icon {
+		color: var(--lp-link);
+	}
+}
+
+// Room for two lines of chips, so the card keeps its height while the examples are typed.
+.qa-chips {
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-start;
+	gap: .5rem;
+	min-block-size: 5.75rem;
+	padding: .875rem;
+	border-radius: var(--lp-radius);
+	background: var(--lp-tint);
+}
+
+.qa-chips__empty {
+	align-self: center;
+	color: var(--lp-muted);
+	font-size: .8125rem;
+}
+
+.qa-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: .375rem;
+	padding: .3125rem .625rem;
+	border: 1px solid var(--lp-border);
+	border-radius: 2rem;
+	background: var(--lp-surface);
+	font-size: .75rem;
+	animation: lp-pop .35s var(--lp-ease) backwards;
+
+	.icon {
+		color: var(--qa-color);
+	}
+
+	.avatar {
+		--size: 1.125rem;
+	}
+}
+
+.qa-chip__key {
+	color: var(--lp-muted);
+}
+
+.qa-chip__value {
+	color: var(--lp-heading);
+	font-weight: 700;
+}
+
+.qa-chip--label {
+	--qa-color: var(--qa-label);
+}
+
+.qa-chip--project {
+	--qa-color: var(--qa-project);
+}
+
+.qa-chip--priority {
+	--qa-color: var(--qa-priority);
+}
+
+.qa-chip--assignee {
+	--qa-color: var(--qa-assignee);
+}
+
+.qa-list {
+	overflow: hidden;
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius);
+
+	.mock-row {
+		min-block-size: 2.75rem;
+	}
+
+	.mock-row.is-new {
+		animation: lp-slide-down .45s var(--lp-ease);
+		background: var(--lp-blue-soft);
+		transition: background-color 1.2s ease .6s;
+	}
+
+	.mock-row.is-new.is-settled {
+		background: transparent;
+	}
+}
+
+// The project of a task, when it is not the one of the list.
+.qa-row-project {
+	display: inline-flex;
+	align-items: center;
+	gap: .3125rem;
+	color: var(--lp-muted);
+	font-size: .75rem;
+	white-space: nowrap;
+
+	@media screen and (width <= 30rem) {
+		display: none;
+	}
+}
+
+.qa-list__caption {
+	padding: .5rem .75rem;
+	border-block-end: 1px solid var(--lp-border);
+	background: var(--lp-tint);
+	color: var(--lp-muted);
+	font-size: .6875rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qa-token,
+	.qa-chip,
+	.qa-list .mock-row.is-new,
+	.qa-caret {
+		animation: none;
+	}
+}

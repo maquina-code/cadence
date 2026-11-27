@@ -1,0 +1,147 @@
+// Shared motion vocabulary. Loops last whole beats; entrances use one curve.
+
+@keyframes lp-rise {
+	from {
+		opacity: 0;
+		translate: 0 1rem;
+	}
+}
+
+@keyframes lp-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes lp-pop {
+	0% {
+		opacity: 0;
+		scale: .6;
+	}
+
+	70% {
+		opacity: 1;
+		scale: 1.08;
+	}
+
+	100% {
+		opacity: 1;
+		scale: 1;
+	}
+}
+
+@keyframes lp-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes lp-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(-.5rem);
+	}
+}
+
+@keyframes lp-pulse {
+	from {
+		opacity: .7;
+		scale: 1;
+	}
+
+	to {
+		opacity: 0;
+		scale: 3.2;
+	}
+}
+
+@keyframes lp-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+@keyframes lp-slide-down {
+	from {
+		opacity: 0;
+		translate: 0 -.75rem;
+	}
+}
+
+// Content that enters as it scrolls into view. The page script adds .is-visible; without the script
+// (no .js class on <html>) everything is simply shown.
+.js [data-reveal]:not([data-stagger]) {
+	opacity: 0;
+	translate: 0 1.25rem;
+	transition:
+		opacity .7s var(--lp-ease) calc(var(--i, 0) * 70ms),
+		translate .7s var(--lp-ease) calc(var(--i, 0) * 70ms);
+
+	&.is-visible {
+		opacity: 1;
+		translate: none;
+	}
+}
+
+.js [data-stagger] > * {
+	opacity: 0;
+	translate: 0 1.25rem;
+	transition:
+		opacity .7s var(--lp-ease) calc(var(--i, 0) * 70ms),
+		translate .7s var(--lp-ease) calc(var(--i, 0) * 70ms);
+}
+
+.js [data-stagger].is-visible > * {
+	opacity: 1;
+	translate: none;
+}
+
+// Loops pause through --loop-state (see _loops.scss). One-shot entrances are never frozen, so nothing
+// stays half drawn.
+.js [data-loop]:not(.is-playing),
+.motion-paused {
+	--loop-state: paused;
+}
+
+// A paused page shows each scene in its final frame instead of playing it.
+.motion-paused [data-reveal],
+.motion-paused [data-stagger] > *,
+.motion-paused [data-play],
+.motion-paused [data-play] *,
+.motion-paused [data-play] *::before,
+.motion-paused [data-play] *::after {
+	transition: none !important;
+}
+
+// The theme switch uncovers the new theme in a growing circle (scripts/theme.ts), with no cross-fade.
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+// Replaying a scene: for one frame it jumps back to its first state without transitions.
+.is-resetting,
+.is-resetting *,
+.is-resetting *::before,
+.is-resetting *::after {
+	transition: none !important;
+	animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.js [data-reveal]:not([data-stagger]),
+	.js [data-stagger] > * {
+		opacity: 1;
+		translate: none;
+		transition: none;
+	}
+}

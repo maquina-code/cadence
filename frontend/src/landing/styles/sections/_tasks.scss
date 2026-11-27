@@ -1,0 +1,975 @@
+// Feature cards of different sizes. Each card has a small scene that plays once when the card comes into
+// view and again when the pointer enters it. Scenes rest on their final frame, which is what visitors
+// without the script or with reduced motion see.
+.bento {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1rem;
+
+	@media screen and (min-width: $tablet) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	@media screen and (min-width: $desktop) {
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+}
+
+.feature-card {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius-xl);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-xs);
+	transition: box-shadow .25s var(--lp-ease), translate .25s var(--lp-ease);
+
+	&:hover {
+		box-shadow: var(--shadow-md);
+		translate: 0 -2px;
+	}
+
+	@media screen and (min-width: $tablet) and (max-width: $desktop) {
+		&:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
+	}
+}
+
+@media screen and (min-width: $desktop) {
+	.span-4 {
+		grid-column: span 4;
+	}
+
+	.span-5 {
+		grid-column: span 5;
+	}
+
+	.span-6 {
+		grid-column: span 6;
+	}
+
+	.span-7 {
+		grid-column: span 7;
+	}
+}
+
+// Every scene gets the same height, so the titles of a row line up.
+.feature-card__visual {
+	position: relative;
+	display: grid;
+	place-items: center;
+	block-size: 14rem;
+	padding: 1.25rem;
+	overflow: hidden;
+	border-block-end: 1px solid var(--lp-border);
+	background:
+		radial-gradient(20rem 10rem at 50% 0%, var(--lp-blue-soft), transparent 70%),
+		var(--lp-tint);
+	font-size: .8125rem;
+}
+
+.feature-card__body {
+	padding: 1.25rem 1.375rem 1.5rem;
+}
+
+.feature-card__title {
+	display: flex;
+	align-items: center;
+	gap: .625rem;
+	font-size: 1.125rem;
+
+	.icon {
+		color: var(--lp-link);
+	}
+}
+
+.feature-card__text {
+	margin-block-start: .5rem;
+	color: var(--lp-muted);
+	font-size: .9375rem;
+	line-height: 1.55;
+}
+
+// Panels inside the scenes.
+.demo-panel {
+	inline-size: min(100%, 20rem);
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius-lg);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-sm);
+}
+
+.demo-prop {
+	display: grid;
+	grid-template-columns: auto 5.5rem minmax(0, 1fr);
+	gap: .625rem;
+	align-items: center;
+	padding: .625rem .875rem;
+	color: var(--lp-heading);
+
+	& + & {
+		border-block-start: 1px solid var(--grey-100);
+	}
+
+	> .icon {
+		color: var(--lp-link);
+	}
+
+	> span:nth-child(2) {
+		color: var(--lp-muted);
+	}
+
+	> span:last-child {
+		font-weight: 600;
+	}
+}
+
+// Prazos e lembretes: the bell rings and the reminder arrives.
+.demo-due {
+	display: grid;
+	gap: .75rem;
+	justify-items: center;
+	inline-size: 100%;
+}
+
+.demo-due__bell {
+	transform-origin: 50% 0;
+
+	.is-visible & {
+		animation: demo-ring var(--lp-beat) ease-in-out .35s 2;
+	}
+}
+
+@keyframes demo-ring {
+	0%,
+	100% {
+		rotate: 0deg;
+	}
+
+	15% {
+		rotate: 16deg;
+	}
+
+	35% {
+		rotate: -14deg;
+	}
+
+	55% {
+		rotate: 9deg;
+	}
+
+	75% {
+		rotate: -5deg;
+	}
+}
+
+.demo-toast {
+	display: flex;
+	align-items: center;
+	gap: .625rem;
+	inline-size: min(100%, 20rem);
+	padding: .625rem .875rem;
+	border-radius: var(--lp-radius);
+	background: var(--grey-900);
+	box-shadow: var(--shadow-md);
+	color: var(--grey-50);
+	transition: translate .6s var(--lp-ease) .9s, opacity .4s ease .9s;
+
+	.icon {
+		color: var(--lp-amber);
+	}
+
+	.js .demo-due:not(.is-visible) & {
+		opacity: 0;
+		translate: 0 1.5rem;
+	}
+}
+
+// Repetição: the arrows turn on each step and the next date rolls in.
+.demo-repeat {
+	display: grid;
+	gap: .875rem;
+	justify-items: center;
+}
+
+.demo-repeat__icon {
+	display: grid;
+	place-items: center;
+	inline-size: 3rem;
+	block-size: 3rem;
+	border-radius: 50%;
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-sm);
+	color: var(--lp-link);
+	font-size: 1.25rem;
+
+	.icon {
+		animation: demo-spin calc(var(--lp-beat) * 2) var(--lp-ease) infinite;
+	}
+}
+
+@keyframes demo-spin {
+	0% {
+		rotate: 0deg;
+	}
+
+	21%,
+	100% {
+		rotate: 360deg;
+	}
+}
+
+.demo-repeat__next {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	padding: .375rem .375rem .375rem .75rem;
+	border: 1px solid var(--lp-border);
+	border-radius: 2rem;
+	background: var(--lp-surface);
+	color: var(--lp-muted);
+}
+
+.ticker {
+	display: inline-block;
+	block-size: 1.5rem;
+	overflow: hidden;
+	border-radius: 1rem;
+	background: var(--lp-blue-soft);
+	color: var(--lp-link);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.ticker__list {
+	display: block;
+	animation: demo-ticker calc(var(--lp-beat) * 8) var(--lp-ease) infinite;
+
+	> span {
+		display: block;
+		block-size: 1.5rem;
+		padding-inline: .75rem;
+		line-height: 1.5rem;
+		white-space: nowrap;
+	}
+}
+
+// Four steps of two beats each. The list ends with a copy of the first date, so the jump back is invisible.
+@keyframes demo-ticker {
+	0% {
+		translate: 0 0;
+	}
+
+	5.25%,
+	25% {
+		translate: 0 -20%;
+	}
+
+	30.25%,
+	50% {
+		translate: 0 -40%;
+	}
+
+	55.25%,
+	75% {
+		translate: 0 -60%;
+	}
+
+	80.25%,
+	100% {
+		translate: 0 -80%;
+	}
+}
+
+// Subtarefas e relações: three tasks get linked one after another.
+.demo-chain {
+	display: grid;
+	justify-items: center;
+	inline-size: min(100%, 17rem);
+}
+
+.demo-chain__task {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	inline-size: 100%;
+	padding: .5rem .75rem;
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-xs);
+	color: var(--lp-heading);
+	font-weight: 500;
+	transition: opacity .4s ease var(--d), translate .5s var(--lp-ease) var(--d);
+
+	.js .demo-chain:not(.is-visible) & {
+		opacity: 0;
+		translate: 0 .5rem;
+	}
+}
+
+.demo-chain__link {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	block-size: 1.75rem;
+
+	svg {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 50%;
+		inline-size: 2px;
+		block-size: 100%;
+		overflow: visible;
+		translate: -1px 0;
+	}
+
+	line {
+		stroke: var(--grey-400);
+		stroke-dasharray: 1;
+		stroke-width: 2;
+		transition: stroke-dashoffset .4s var(--lp-ease) var(--d);
+
+		.js .demo-chain:not(.is-visible) & {
+			stroke-dashoffset: 1;
+		}
+	}
+
+	span {
+		position: relative;
+		padding: .0625rem .5rem;
+		border-radius: 1rem;
+		background: var(--lp-tint);
+		color: var(--lp-muted);
+		font-size: .6875rem;
+		font-weight: 700;
+		transition: opacity .3s ease var(--d);
+
+		.js .demo-chain:not(.is-visible) & {
+			opacity: 0;
+		}
+	}
+}
+
+// Descrição rica: a slash opens the command menu, inside the editor.
+.demo-editor {
+	position: relative;
+	inline-size: min(100%, 24rem);
+	min-block-size: 11.25rem;
+	padding: 0 0 .875rem;
+}
+
+.demo-editor__toolbar {
+	display: flex;
+	gap: .875rem;
+	padding: .625rem .875rem;
+	border-block-end: 1px solid var(--lp-border);
+	color: var(--lp-body);
+	font-size: .8125rem;
+	font-weight: 700;
+}
+
+.demo-editor__body {
+	display: grid;
+	gap: .5rem;
+	padding: .875rem .875rem 0;
+
+	h4 {
+		font-size: .9375rem;
+	}
+}
+
+.demo-editor__line {
+	display: flex;
+	align-items: center;
+	color: var(--lp-heading);
+}
+
+.demo-editor__slash {
+	transition: opacity .1s linear .45s;
+
+	.js .demo-editor:not(.is-visible) & {
+		opacity: 0;
+	}
+}
+
+.demo-menu {
+	position: absolute;
+	inset-block-start: 5.5rem;
+	inset-inline-start: 1.5rem;
+	z-index: 1;
+	display: grid;
+	min-inline-size: 11rem;
+	padding: .3125rem;
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-md);
+	transition: opacity .25s ease .8s, translate .35s var(--lp-ease) .8s;
+
+	.js .demo-editor:not(.is-visible) & {
+		opacity: 0;
+		translate: 0 -.375rem;
+	}
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: .5rem;
+		padding: .3125rem .5rem;
+		border-radius: var(--lp-radius-sm);
+		color: var(--lp-heading);
+
+		.icon {
+			color: var(--lp-muted);
+		}
+	}
+
+	.is-current {
+		background: var(--lp-blue-soft);
+		color: var(--lp-link);
+		transition: background-color .2s ease 1.5s;
+
+		.js .demo-editor:not(.is-visible) & {
+			background: transparent;
+		}
+	}
+}
+
+// Comentários: a comment arrives, the mention lights up and a reaction is added.
+.demo-comment {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: .625rem;
+	inline-size: min(100%, 22rem);
+	transition: opacity .4s ease .3s, translate .5s var(--lp-ease) .3s;
+
+	.js .demo-comment-wrap:not(.is-visible) & {
+		opacity: 0;
+		translate: 0 .75rem;
+	}
+}
+
+.demo-comment__bubble {
+	padding: .625rem .875rem;
+	border: 1px solid var(--lp-border);
+	border-radius: .25rem var(--lp-radius-lg) var(--lp-radius-lg);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-xs);
+	color: var(--lp-heading);
+	line-height: 1.5;
+
+	header {
+		display: flex;
+		gap: .5rem;
+		margin-block-end: .25rem;
+		font-weight: 700;
+
+		small {
+			color: var(--lp-muted);
+			font-weight: 400;
+		}
+	}
+}
+
+.demo-mention {
+	padding-inline: .25rem;
+	border-radius: .25rem;
+	background: var(--lp-blue-soft);
+	color: var(--lp-link);
+	font-weight: 600;
+	transition: box-shadow .4s ease 1s;
+
+	.is-visible & {
+		animation: demo-glow var(--lp-beat) ease-out .9s;
+	}
+}
+
+@keyframes demo-glow {
+	0% {
+		box-shadow: 0 0 0 0 hsla(219, 92%, 47%, .45);
+	}
+
+	100% {
+		box-shadow: 0 0 0 .5rem hsla(219, 92%, 47%, 0);
+	}
+}
+
+.demo-reactions {
+	display: flex;
+	gap: .375rem;
+	margin-block-start: .5rem;
+}
+
+.demo-reaction {
+	display: inline-flex;
+	align-items: center;
+	gap: .25rem;
+	padding: .125rem .5rem;
+	border: 1px solid var(--lp-border);
+	border-radius: 1rem;
+	background: var(--lp-surface);
+	font-size: .75rem;
+}
+
+.demo-reaction.is-mine {
+	border-color: hsla(219, 92%, 47%, .45);
+	background: var(--lp-blue-soft);
+}
+
+// The count flips from 2 to 3: two numbers stacked, the second one slides in.
+.demo-count {
+	display: inline-grid;
+	block-size: 1.1em;
+	overflow: hidden;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+
+	span {
+		grid-area: 1 / 1;
+		transition: translate .4s var(--lp-ease) 1.6s;
+	}
+
+	span:first-child {
+		translate: 0 -110%;
+	}
+
+	.js .demo-comment-wrap:not(.is-visible) & span:first-child {
+		translate: none;
+	}
+
+	.js .demo-comment-wrap:not(.is-visible) & span:last-child {
+		translate: 0 110%;
+	}
+}
+
+// Checklists: the items get ticked and the ring fills.
+.demo-checklist {
+	display: grid;
+	gap: .875rem;
+	inline-size: min(100%, 18rem);
+}
+
+.demo-checklist__row {
+	display: flex;
+	align-items: center;
+	gap: .625rem;
+	padding: .5rem .75rem;
+	border-radius: var(--lp-radius);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-xs);
+	color: var(--lp-heading);
+	font-weight: 600;
+}
+
+.demo-ring {
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	rotate: -90deg;
+
+	circle {
+		fill: none;
+		stroke-width: 3;
+	}
+
+	circle:first-child {
+		stroke: var(--grey-300);
+	}
+
+	circle:last-child {
+		stroke: var(--lp-blue);
+		stroke-dasharray: 1;
+		stroke-dashoffset: .25;
+		stroke-linecap: round;
+		transition: stroke-dashoffset 1.2s var(--lp-ease) .5s;
+
+		.js .demo-checklist:not(.is-visible) & {
+			stroke-dashoffset: 1;
+		}
+	}
+}
+
+.demo-checklist__count {
+	display: inline-flex;
+	align-items: center;
+	gap: .375rem;
+	margin-inline-start: auto;
+	color: var(--lp-muted);
+	font-size: .75rem;
+	font-weight: 600;
+}
+
+.demo-checklist__items {
+	display: grid;
+	gap: .375rem;
+	padding-inline-start: .75rem;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: .5rem;
+		color: var(--lp-body);
+	}
+
+	.check.is-done {
+		transition: background-color .2s ease var(--d), border-color .2s ease var(--d);
+
+		&::after {
+			transition: scale .25s var(--lp-ease) var(--d);
+		}
+
+		.js .demo-checklist:not(.is-visible) & {
+			border-color: var(--grey-400);
+			background: transparent;
+
+			&::after {
+				scale: 0;
+			}
+		}
+	}
+}
+
+// Anexos: two files drop into the task and the image becomes the cover.
+.demo-files {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: .75rem;
+	align-items: center;
+	inline-size: min(100%, 22rem);
+	padding: .875rem;
+	border: 2px dashed var(--grey-300);
+	border-radius: var(--lp-radius-lg);
+}
+
+.demo-files__list {
+	display: grid;
+	gap: .5rem;
+}
+
+.demo-file {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	padding: .4375rem .625rem;
+	border-radius: var(--lp-radius);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-xs);
+	color: var(--lp-heading);
+	font-weight: 600;
+	transition: opacity .3s ease var(--d), translate .55s var(--lp-ease) var(--d), rotate .55s var(--lp-ease) var(--d);
+
+	small {
+		margin-inline-start: auto;
+		color: var(--lp-muted);
+		font-weight: 400;
+	}
+
+	.js .demo-files:not(.is-visible) & {
+		opacity: 0;
+		rotate: -6deg;
+		translate: 0 -2rem;
+	}
+}
+
+.demo-file--pdf .icon {
+	color: var(--danger-text);
+}
+
+.demo-file--image .icon {
+	color: hsl(168, 80%, 30%);
+}
+
+.demo-cover {
+	position: relative;
+	display: grid;
+	place-items: center;
+	inline-size: 5.5rem;
+	block-size: 4.5rem;
+	overflow: hidden;
+	border-radius: var(--lp-radius);
+	background:
+		radial-gradient(circle at 70% 30%, hsl(48, 100%, 70%) 0 .5rem, transparent .55rem),
+		linear-gradient(160deg, hsl(200, 80%, 70%), hsl(219, 80%, 55%));
+	box-shadow: var(--shadow-sm);
+	color: #ffffff;
+	transition: opacity .4s ease 1.15s, scale .5s var(--lp-ease) 1.15s;
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: auto 0 0;
+		block-size: 45%;
+		background: linear-gradient(170deg, transparent 30%, hsl(160, 45%, 40%) 31%);
+	}
+
+	span {
+		position: absolute;
+		inset-block-start: .3125rem;
+		inset-inline-start: .3125rem;
+		z-index: 1;
+		padding: .0625rem .375rem;
+		border-radius: .25rem;
+		background: hsla(0, 0%, 0%, .45);
+		font-size: .625rem;
+		font-weight: 700;
+	}
+
+	.js .demo-files:not(.is-visible) & {
+		opacity: 0;
+		scale: .85;
+	}
+}
+
+// Prioridade e etiquetas: the labels come in and the priority climbs, one level per beat.
+.demo-tags {
+	display: grid;
+	gap: 1rem;
+	justify-items: center;
+}
+
+.demo-tags__labels {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: .375rem;
+
+	.label {
+		font-size: .75rem;
+		transition: opacity .3s ease var(--d), scale .4s var(--lp-ease) var(--d);
+
+		.js .demo-tags:not(.is-visible) & {
+			opacity: 0;
+			scale: .6;
+		}
+	}
+}
+
+.demo-levels {
+	display: grid;
+	min-inline-size: 9rem;
+	padding: .5rem .875rem;
+	border: 1px solid var(--lp-border);
+	border-radius: 2rem;
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-xs);
+	text-align: center;
+
+	.priority {
+		grid-area: 1 / 1;
+		justify-content: center;
+		font-size: .8125rem;
+		opacity: 0;
+		animation: demo-level calc(var(--lp-beat) * 5) ease infinite;
+		// Negative delays start every level mid-cycle, so a paused loop still shows exactly one of them.
+		animation-delay: calc((var(--level) - 5) * var(--lp-beat));
+	}
+}
+
+// Each level holds for most of its beat, leaves upwards and comes back from below just before its turn.
+@keyframes demo-level {
+	0%,
+	16% {
+		opacity: 1;
+		translate: none;
+	}
+
+	20% {
+		opacity: 0;
+		translate: 0 -.375rem;
+	}
+
+	20.01%,
+	96% {
+		opacity: 0;
+		translate: 0 .375rem;
+	}
+
+	100% {
+		opacity: 1;
+		translate: none;
+	}
+}
+
+// Identificador: the task code is copied.
+.demo-id {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: .75rem;
+	padding: .75rem 1rem;
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius-lg);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-sm);
+	color: var(--lp-heading);
+	font-weight: 500;
+}
+
+.demo-id__code {
+	padding: .25rem .5rem;
+	border-radius: var(--lp-radius-sm);
+	background: var(--grey-200);
+	color: var(--lp-muted);
+	font-size: .8125rem;
+	font-weight: 700;
+}
+
+.demo-id__copy {
+	display: grid;
+	place-items: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border-radius: var(--lp-radius);
+	color: var(--grey-500);
+
+	.is-visible & {
+		animation: demo-press .3s ease .6s;
+	}
+}
+
+@keyframes demo-press {
+	50% {
+		background: var(--grey-200);
+		scale: .9;
+	}
+}
+
+.demo-id__tip {
+	position: absolute;
+	inset-block-end: calc(100% + .5rem);
+	inset-inline-end: .25rem;
+	padding: .25rem .625rem;
+	border-radius: var(--lp-radius-sm);
+	background: var(--grey-900);
+	color: var(--grey-50);
+	font-size: .75rem;
+	font-weight: 600;
+	opacity: 0;
+
+	.is-visible & {
+		animation: demo-tip calc(var(--lp-beat) * 2) ease .75s;
+	}
+}
+
+@keyframes demo-tip {
+	0% {
+		opacity: 0;
+		translate: 0 .25rem;
+	}
+
+	15%,
+	75% {
+		opacity: 1;
+		translate: none;
+	}
+
+	100% {
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.feature-card,
+	.feature-card * {
+		transition: none !important;
+	}
+
+	.demo-due__bell,
+	.demo-repeat__icon .icon,
+	.ticker__list,
+	.demo-mention,
+	.demo-id__copy,
+	.demo-id__tip {
+		animation: none !important;
+	}
+
+	// The priority stays on its highest level instead of cycling.
+	.demo-levels .priority {
+		animation: none;
+	}
+
+	.demo-levels .priority:last-child {
+		opacity: 1;
+	}
+}
+
+// Delays of the scene steps, kept here so the markup carries no inline styles.
+.demo-chain > :nth-child(1) {
+	--d: .1s;
+}
+
+.demo-chain > :nth-child(2) {
+	--d: .35s;
+}
+
+.demo-chain > :nth-child(3) {
+	--d: .55s;
+}
+
+.demo-chain > :nth-child(4) {
+	--d: .8s;
+}
+
+.demo-chain > :nth-child(5) {
+	--d: 1s;
+}
+
+.demo-files .demo-file:nth-child(1) {
+	--d: .3s;
+}
+
+.demo-files .demo-file:nth-child(2) {
+	--d: .65s;
+}
+
+.demo-tags__labels .label:nth-child(1) {
+	--d: .15s;
+}
+
+.demo-tags__labels .label:nth-child(2) {
+	--d: .3s;
+}
+
+.demo-tags__labels .label:nth-child(3) {
+	--d: .45s;
+}
+
+.demo-tags__labels .label:nth-child(4) {
+	--d: .6s;
+}
+
+.demo-checklist__items li:nth-child(1) .check {
+	--d: .45s;
+}
+
+.demo-checklist__items li:nth-child(2) .check {
+	--d: .8s;
+}
+
+.demo-checklist__items li:nth-child(3) .check {
+	--d: 1.15s;
+}
+
+.demo-levels .priority:nth-child(1) {
+	--level: 0;
+}
+
+.demo-levels .priority:nth-child(2) {
+	--level: 1;
+}
+
+.demo-levels .priority:nth-child(3) {
+	--level: 2;
+}
+
+.demo-levels .priority:nth-child(4) {
+	--level: 3;
+}
+
+.demo-levels .priority:nth-child(5) {
+	--level: 4;
+}

@@ -1,0 +1,25 @@
+// Every animation that repeats on its own. Imported last so it follows each loop's own declaration.
+// --loop-state is "paused" while the loop's section is off screen and when the visitor pauses the page
+// (see _motion.scss); a paused loop keeps its current frame.
+.week__layer.is-played,
+.week__playhead,
+.week__pulse::after,
+.float-card__body,
+.demo-repeat__icon .icon,
+.ticker__list,
+.demo-levels .priority,
+.demo-select__cycle span,
+.demo-copy span,
+.demo-keys__combo .kbd,
+.demo-palette__caret,
+.demo-filter__caret,
+.qa-caret,
+.int-pulse,
+.int-hub::after {
+	animation-play-state: var(--loop-state, running);
+}
+
+// The line under "ritmo" is drawn once and then keeps the beat: only the second animation loops.
+.hero__beat::after {
+	animation-play-state: running, var(--loop-state, running);
+}

@@ -1,0 +1,38 @@
+[
+	{
+		"question": "É grátis?",
+		"answer": "Sim. Criar a conta é grátis e não pede cartão."
+	},
+	{
+		"question": "Preciso instalar alguma coisa?",
+		"answer": "Não. O Cadence funciona no navegador. Se quiser, dá para instalá-lo como aplicativo a partir do próprio navegador."
+	},
+	{
+		"question": "Consigo trazer minhas tarefas de outra ferramenta?",
+		"answer": "Sim. Há importação de TickTick, WeKan e Planka, e de qualquer planilha exportada em CSV, com mapeamento de colunas."
+	},
+	{
+		"question": "Meus clientes precisam criar conta para acompanhar um projeto?",
+		"answer": "Não. Você gera um link de compartilhamento, com senha se quiser, e escolhe se ele permite só ver ou também editar."
+	},
+	{
+		"question": "Meus dados ficam presos no Cadence?",
+		"answer": "Não. Você exporta tudo em um arquivo quando quiser, e a API e o CalDAV seguem padrões abertos."
+	},
+	{
+		"question": "Funciona no celular?",
+		"answer": "Sim, pelo navegador, com a interface adaptada para telas pequenas. Você também pode sincronizar as tarefas com aplicativos do celular que aceitam CalDAV."
+	},
+	{
+		"question": "Dá para integrar com outros sistemas?",
+		"answer": "Sim. Há uma API REST documentada, webhooks assinados e um servidor MCP para assistentes de IA."
+	},
+	{
+		"question": "Posso instalar no meu próprio servidor?",
+		"answer": "Pode. O Cadence é software livre e roda em Docker como um único serviço, com SQLite, PostgreSQL ou MySQL."
+	},
+	{
+		"question": "O Cadence tem relação com o Vikunja?",
+		"answer": "Sim. O Cadence é baseado no Vikunja, um projeto de código aberto, e mantém a mesma licença AGPL-3.0."
+	}
+]

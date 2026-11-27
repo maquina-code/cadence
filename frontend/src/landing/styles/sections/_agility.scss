@@ -1,0 +1,225 @@
+.agility__visual {
+	display: grid;
+	gap: 1rem;
+}
+
+// The command palette of the app (Ctrl K). The page script types into it.
+.demo-palette {
+	overflow: hidden;
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius-lg);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-lg);
+	font-size: .8125rem;
+}
+
+.demo-palette__input {
+	display: flex;
+	align-items: center;
+	gap: .75rem;
+	min-block-size: 3.25rem;
+	padding-inline: 1.125rem;
+	border-block-end: 1px solid var(--lp-border);
+	color: var(--lp-heading);
+	font-size: 1.0625rem;
+
+	.icon {
+		color: var(--grey-400);
+	}
+}
+
+.demo-palette__placeholder {
+	color: var(--lp-muted);
+}
+
+.demo-palette__typed:empty + .demo-palette__caret + .demo-palette__placeholder {
+	display: inline;
+}
+
+.demo-palette__typed:not(:empty) ~ .demo-palette__placeholder {
+	display: none;
+}
+
+.demo-palette__caret {
+	inline-size: 2px;
+	block-size: 1.25rem;
+	margin-inline-start: -.625rem;
+	background: var(--lp-heading);
+	animation: lp-blink calc(var(--lp-beat) / 2) steps(1) infinite;
+}
+
+.demo-palette__group {
+	padding: .3125rem 1.125rem;
+	background: var(--lp-tint);
+	color: var(--lp-muted);
+	font-size: .625rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.demo-palette__item {
+	display: flex;
+	align-items: center;
+	gap: .625rem;
+	padding: .5rem 1.125rem;
+	color: var(--lp-heading);
+
+	.icon {
+		color: var(--grey-400);
+	}
+
+	&.is-hidden,
+	&.is-hidden + .demo-palette__item.is-hidden {
+		display: none;
+	}
+
+	&.is-current {
+		background: var(--lp-blue-soft);
+		color: var(--lp-link);
+
+		.icon {
+			color: var(--lp-link);
+		}
+	}
+
+	mark {
+		border-radius: .1875rem;
+		background: hsla(40, 100%, 60%, .35);
+		color: inherit;
+	}
+}
+
+.demo-palette__group.is-hidden {
+	display: none;
+}
+
+.agility__row {
+	display: grid;
+	gap: 1rem;
+
+	@media screen and (width >= 36rem) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+.demo-keys {
+	display: grid;
+	align-content: center;
+	gap: .75rem;
+	padding: 1.125rem 1.25rem;
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius-lg);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-xs);
+}
+
+.demo-keys__combo {
+	display: flex;
+	align-items: center;
+	gap: .375rem;
+	color: var(--lp-muted);
+	font-size: .8125rem;
+
+	.kbd {
+		min-inline-size: 1.875rem;
+		padding-block: .25rem;
+		font-size: .8125rem;
+		animation: demo-key calc(var(--lp-beat) * 2) ease infinite;
+	}
+
+	.kbd + .kbd {
+		animation-delay: calc(var(--lp-beat) / 2);
+	}
+
+	strong {
+		margin-inline-start: .375rem;
+		color: var(--lp-heading);
+	}
+}
+
+.demo-keys__combo:nth-child(2) .kbd {
+	animation-delay: var(--lp-beat);
+}
+
+// A key goes down on its beat and comes back up.
+@keyframes demo-key {
+	0%,
+	12% {
+		border-block-end-width: 2px;
+		translate: 0 0;
+	}
+
+	4% {
+		border-block-end-width: 1px;
+		background: var(--lp-blue-soft);
+		color: var(--lp-link);
+		translate: 0 1px;
+	}
+}
+
+.theme-card {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 1.125rem 1.25rem;
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius-lg);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-xs);
+
+	p {
+		color: var(--lp-heading);
+		font-weight: 700;
+	}
+
+	small {
+		display: block;
+		color: var(--lp-muted);
+		font-size: .8125rem;
+		font-weight: 400;
+	}
+}
+
+// A real switch: it changes the theme of the whole page.
+.switch {
+	position: relative;
+	flex: none;
+	inline-size: 3.25rem;
+	block-size: 1.875rem;
+	padding: 0;
+	border: 0;
+	border-radius: 1rem;
+	background: var(--grey-300);
+	cursor: pointer;
+	transition: background-color .25s var(--lp-ease);
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset-block-start: .1875rem;
+		inset-inline-start: .1875rem;
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
+		border-radius: 50%;
+		background: #ffffff;
+		box-shadow: var(--shadow-sm);
+		transition: translate .25s var(--lp-ease);
+	}
+
+	&[aria-checked='true'] {
+		background: var(--lp-blue);
+
+		&::after {
+			translate: 1.375rem 0;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.demo-keys__combo .kbd,
+	.demo-palette__caret {
+		animation: none;
+	}
+}

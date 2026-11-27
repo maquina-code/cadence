@@ -1,0 +1,51 @@
+<footer class="site-footer">
+	<div class="container">
+		<div class="site-footer__top">
+			<div class="site-footer__brand">
+				<a class="brand" href="#inicio" aria-label="Cadence, voltar ao início">
+					<span class="brand__mark"><img src="../assets/logo-cgear.png" alt="" width="43" height="32"></span>
+					<span class="brand__name">Cadence</span>
+				</a>
+				<p>Tarefas, projetos e prazos, tudo no mesmo compasso.</p>
+			</div>
+
+			<nav class="site-footer__nav" aria-label="Rodapé">
+				<div>
+					<h2>Produto</h2>
+					<ul>
+						<li><a href="#recursos">Recursos</a></li>
+						<li><a href="#visoes">Visões</a></li>
+						<li><a href="#integracoes">Integrações</a></li>
+						<li><a href="#seguranca">Segurança</a></li>
+					</ul>
+				</div>
+				<div>
+					<h2>Conta</h2>
+					<ul>
+						<li><a href="%APP_URL%/login">Entrar</a></li>
+						<li><a href="%APP_URL%/register">Criar conta</a></li>
+					</ul>
+				</div>
+			</nav>
+		</div>
+
+		<div class="site-footer__bottom">
+			<div class="site-footer__credits">
+				<p>Desenvolvido por <a href="https://maquinacode.com.br/?utm_source=powered_by&amp;utm_medium=landing" target="_blank" rel="noopener">MaquinaCode</a></p>
+				<p>Software livre (AGPL-3.0), baseado no Vikunja.</p>
+			</div>
+			<ul class="site-footer__legal">
+				<!-- @if PRIVACY_URL --><li><a href="%PRIVACY_URL%">Privacidade</a></li><!-- @endif -->
+				<!-- @if TERMS_URL --><li><a href="%TERMS_URL%">Termos</a></li><!-- @endif -->
+				<!-- @if SOURCE_URL --><li><a href="%SOURCE_URL%">Código-fonte</a></li><!-- @endif -->
+				<li>
+					<button class="link-btn" type="button" data-motion-toggle>
+						<i data-icon="pause" class="icon--pause"></i>
+						<i data-icon="play" class="icon--play"></i>
+						<span data-motion-label>Pausar animações</span>
+					</button>
+				</li>
+			</ul>
+		</div>
+	</div>
+</footer>

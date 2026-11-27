@@ -1,0 +1,131 @@
+// "Tudo o que vem no Cadence": the categories flow in columns like text. On phones each one is a block that
+// opens and closes (the script starts them closed there).
+.feature-index {
+	column-gap: 1.25rem;
+
+	@media screen and (min-width: $tablet) {
+		columns: 2;
+	}
+
+	@media screen and (min-width: $desktop) {
+		columns: 3;
+	}
+}
+
+.feature-index__group {
+	margin-block-end: 1.25rem;
+	padding: 1.125rem 1.25rem;
+	border: 1px solid var(--lp-border);
+	border-radius: var(--lp-radius-lg);
+	background: var(--lp-surface);
+	box-shadow: var(--shadow-xs);
+	break-inside: avoid;
+}
+
+.feature-index__summary {
+	display: flex;
+	align-items: center;
+	gap: .75rem;
+	border-radius: var(--lp-radius);
+	list-style: none;
+	cursor: pointer;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+}
+
+.feature-index__icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	inline-size: 2.25rem;
+	block-size: 2.25rem;
+	border-radius: var(--lp-radius);
+	background: var(--lp-blue-soft);
+	color: var(--lp-link);
+}
+
+.feature-index__title {
+	font-size: 1.0625rem;
+}
+
+.feature-index__count {
+	margin-inline-start: auto;
+	padding: .125rem .5rem;
+	border-radius: 1rem;
+	background: var(--lp-tint);
+	color: var(--lp-muted);
+	font-size: .75rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+// A chevron that turns when the category opens.
+.feature-index__toggle {
+	inline-size: .5rem;
+	block-size: .5rem;
+	margin-inline: .25rem .375rem;
+	border: solid var(--grey-500);
+	border-width: 0 2px 2px 0;
+	rotate: 45deg;
+	translate: 0 -.125rem;
+	transition: rotate .25s var(--lp-ease), translate .25s var(--lp-ease);
+
+	[open] > summary & {
+		rotate: 225deg;
+		translate: 0 .125rem;
+	}
+}
+
+.feature-index__list {
+	display: grid;
+	gap: .5rem;
+	margin-block-start: 1rem;
+	padding-block-start: 1rem;
+	border-block-start: 1px solid var(--lp-border);
+
+	li {
+		position: relative;
+		padding-inline-start: 1.625rem;
+		color: var(--lp-body);
+		font-size: .9375rem;
+		line-height: 1.45;
+	}
+}
+
+// Ticks are drawn one after the other when the category comes into view.
+.tick {
+	position: absolute;
+	inset-block-start: .125rem;
+	inset-inline-start: 0;
+	inline-size: 1.125rem;
+	block-size: 1.125rem;
+	fill: none;
+	stroke: var(--success-text);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.75;
+
+	path {
+		stroke-dasharray: 1;
+		transition: stroke-dashoffset .35s var(--lp-ease) calc(.15s + var(--d, 0) * 45ms);
+	}
+
+	.js .feature-index__group:not(.is-visible) & path {
+		stroke-dashoffset: 1;
+	}
+}
+
+@each $index in 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20 {
+	.feature-index__list li:nth-child(#{$index}) {
+		--d: #{$index - 1};
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tick path,
+	.feature-index__toggle {
+		transition: none !important;
+	}
+}

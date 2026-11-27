@@ -1,0 +1,164 @@
+// Three steps joined by a line that is drawn as the page scrolls. Each number lights up when the line
+// reaches it. Browsers without scroll-driven animations show the finished line.
+.steps {
+	--steps-dot: 3.5rem;
+
+	position: relative;
+	display: grid;
+	gap: 2.5rem;
+	max-inline-size: 64rem;
+	margin-inline: auto;
+	view-timeline-name: --steps;
+
+	@media screen and (min-width: $tablet) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 2rem;
+	}
+
+	// The track and the line run behind the numbers: down the left edge on phones, across on larger screens.
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		inset-block: calc(var(--steps-dot) / 2);
+		inset-inline-start: calc(var(--steps-dot) / 2 - 1px);
+		inline-size: 2px;
+		border-radius: 2px;
+		background: var(--lp-border);
+	}
+
+	&::after {
+		background: linear-gradient(to bottom, var(--lp-blue), var(--lp-amber));
+		transform-origin: 50% 0;
+	}
+
+	@media screen and (min-width: $tablet) {
+		&::before,
+		&::after {
+			inset-block: calc(var(--steps-dot) / 2 - 1px) auto;
+			inset-inline: calc(100% / 6);
+			inline-size: auto;
+			block-size: 2px;
+		}
+
+		&::after {
+			background: linear-gradient(to right, var(--lp-blue), var(--lp-amber));
+			transform-origin: 0 50%;
+		}
+	}
+}
+
+.step {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: var(--steps-dot) minmax(0, 1fr);
+	align-content: start;
+	gap: .25rem 1.25rem;
+	align-items: start;
+
+	h3 {
+		align-self: center;
+		font-size: 1.25rem;
+	}
+
+	p {
+		grid-column: 2;
+		color: var(--lp-muted);
+		line-height: 1.55;
+	}
+
+	@media screen and (min-width: $tablet) {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		gap: .5rem;
+		text-align: center;
+
+		h3 {
+			margin-block-start: 1rem;
+		}
+
+		p {
+			grid-column: auto;
+			max-inline-size: 18rem;
+		}
+	}
+}
+
+.step__number {
+	grid-row: span 2;
+	display: grid;
+	place-items: center;
+	inline-size: var(--steps-dot);
+	block-size: var(--steps-dot);
+	border: 2px solid var(--lp-blue);
+	border-radius: 50%;
+	background: var(--lp-blue);
+	box-shadow: 0 0 0 .375rem var(--lp-surface);
+	color: #ffffff;
+	font-family: $vikunja-font;
+	font-size: 1.375rem;
+	font-weight: 700;
+
+	@media screen and (min-width: $tablet) {
+		grid-row: auto;
+	}
+}
+
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		.steps::after {
+			animation: steps-line-y linear both;
+			animation-range: cover 20% cover 55%;
+			animation-timeline: --steps;
+
+			@media screen and (min-width: $tablet) {
+				animation-name: steps-line-x;
+			}
+		}
+
+		.step__number {
+			animation: steps-light linear both;
+			animation-timeline: --steps;
+		}
+
+		.step:nth-child(1) .step__number {
+			animation-range: cover 18% cover 24%;
+		}
+
+		.step:nth-child(2) .step__number {
+			animation-range: cover 35% cover 41%;
+		}
+
+		.step:nth-child(3) .step__number {
+			animation-range: cover 51% cover 57%;
+		}
+	}
+}
+
+@keyframes steps-line-x {
+	from {
+		scale: 0 1;
+	}
+}
+
+@keyframes steps-line-y {
+	from {
+		scale: 1 0;
+	}
+}
+
+@keyframes steps-light {
+	from {
+		border-color: var(--grey-300);
+		background: var(--lp-surface);
+		color: var(--lp-muted);
+		scale: .9;
+	}
+}
+
+.start__action {
+	display: flex;
+	justify-content: center;
+	margin-block-start: clamp(2.5rem, 5vw, 3.5rem);
+}

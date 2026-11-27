@@ -1,0 +1,154 @@
+.security__split {
+	align-items: center;
+}
+
+// The shield draws itself next to the title.
+.shield {
+	inline-size: 3rem;
+	block-size: 3rem;
+	margin-block-end: 1.25rem;
+	overflow: visible;
+	fill: none;
+	stroke: var(--lp-link);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-width: 1.75;
+
+	path {
+		stroke-dasharray: 1;
+		transition: stroke-dashoffset 1s var(--lp-ease) .2s;
+	}
+
+	path + path {
+		stroke: var(--lp-amber);
+		stroke-width: 2.25;
+		transition-delay: 1s;
+		transition-duration: .45s;
+	}
+
+	.js :not(.is-visible) > & path {
+		stroke-dashoffset: 1;
+	}
+}
+
+// The sessions list of the app: one session is ended and leaves the list.
+.demo-sessions {
+	inline-size: min(100%, 30rem);
+	justify-self: center;
+}
+
+.demo-sessions__list {
+	display: grid;
+}
+
+.demo-session {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: .875rem;
+	align-items: center;
+	padding: .875rem 1.125rem;
+
+	& + & {
+		border-block-start: 1px solid var(--grey-100);
+	}
+
+	> .icon {
+		color: var(--grey-500);
+		font-size: 1.125rem;
+	}
+
+	> span:nth-child(2) {
+		display: grid;
+		min-inline-size: 0;
+		color: var(--lp-heading);
+		font-weight: 600;
+
+		small {
+			overflow: hidden;
+			color: var(--lp-muted);
+			font-weight: 400;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+}
+
+.demo-session__badge {
+	padding: .125rem .5rem;
+	border-radius: 1rem;
+	background: color-mix(in srgb, var(--success) 16%, transparent);
+	color: var(--success-text);
+	font-size: .6875rem;
+	font-weight: 700;
+}
+
+.mock-btn--danger {
+	border: 1px solid var(--danger);
+	background: transparent;
+	color: var(--danger-text);
+}
+
+// The ended session: the button is pressed, then the row says so. The row keeps its height, so nothing
+// below it moves.
+.demo-session--ended {
+	position: relative;
+
+	> * {
+		transition: opacity .3s ease 1.4s;
+	}
+
+	.mock-btn {
+		transition: background-color .2s ease 1s, color .2s ease 1s, opacity .3s ease 1.4s;
+	}
+
+	&::after {
+		content: 'Sessão encerrada';
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		padding-inline: 3.125rem 1.125rem;
+		color: var(--success-text);
+		font-weight: 600;
+		opacity: 0;
+		transition: opacity .3s ease 1.7s;
+	}
+
+	.is-visible & {
+		> * {
+			opacity: 0;
+		}
+
+		.mock-btn {
+			background: var(--danger);
+			color: #ffffff;
+		}
+
+		&::after {
+			opacity: 1;
+		}
+	}
+}
+
+.demo-sessions__note {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	padding: .75rem 1.125rem;
+	border-block-start: 1px solid var(--lp-border);
+	background: var(--lp-tint);
+	color: var(--lp-muted);
+	font-size: .75rem;
+
+	.icon {
+		color: var(--success-text);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.shield path,
+	.demo-session--ended *,
+	.demo-session--ended::after {
+		transition: none !important;
+	}
+}

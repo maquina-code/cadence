@@ -1,0 +1,136 @@
+.btn {
+	--btn-bg: var(--lp-blue);
+	--btn-fg: #ffffff;
+	--btn-border: transparent;
+	--btn-shadow: 0 .75rem 1.5rem -.75rem hsla(219, 92%, 47%, .7);
+
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .5rem;
+	min-block-size: 3rem;
+	padding: .75rem 1.375rem;
+	border: 1px solid var(--btn-border);
+	border-radius: .75rem;
+	background: var(--btn-bg);
+	box-shadow: var(--btn-shadow);
+	color: var(--btn-fg);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	transition:
+		background-color $transition,
+		border-color $transition,
+		color $transition,
+		box-shadow .2s var(--lp-ease),
+		translate .2s var(--lp-ease);
+
+	.icon {
+		transition: translate .2s var(--lp-ease);
+	}
+
+	&:hover {
+		translate: 0 -1px;
+
+		.icon {
+			translate: .1875rem 0;
+		}
+	}
+
+	&:active {
+		translate: none;
+	}
+}
+
+.btn--primary:hover {
+	--btn-bg: var(--lp-blue-hover);
+}
+
+.btn--secondary {
+	--btn-bg: var(--lp-surface);
+	--btn-fg: var(--lp-heading);
+	--btn-border: var(--grey-300);
+	--btn-shadow: var(--shadow-xs);
+
+	&:hover {
+		--btn-border: var(--grey-400);
+		--btn-bg: var(--lp-tint);
+	}
+}
+
+// On the blue stage a white button is the primary one; a blue button would vanish into the background.
+.btn--light {
+	--btn-bg: #ffffff;
+	--btn-fg: hsl(226, 84%, 30%);
+	--btn-shadow: 0 1rem 2rem -1rem hsla(236, 80%, 10%, .8);
+
+	&:hover {
+		--btn-bg: hsl(220, 100%, 96%);
+	}
+}
+
+.btn--ghost {
+	--btn-bg: hsla(0, 0%, 100%, .08);
+	--btn-fg: #ffffff;
+	--btn-border: hsla(0, 0%, 100%, .32);
+	--btn-shadow: none;
+
+	&:hover {
+		--btn-bg: hsla(0, 0%, 100%, .16);
+		--btn-border: hsla(0, 0%, 100%, .55);
+	}
+}
+
+.btn--sm {
+	min-block-size: 2.5rem;
+	padding: .5rem 1rem;
+	border-radius: .5rem;
+	font-size: .875rem;
+}
+
+.btn--lg {
+	min-block-size: 3.25rem;
+	padding: .875rem 1.5rem;
+	font-size: 1.0625rem;
+}
+
+.btn--block {
+	inline-size: 100%;
+}
+
+.icon-btn {
+	display: grid;
+	place-items: center;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	padding: 0;
+	border: 0;
+	border-radius: .5rem;
+	background: transparent;
+	color: inherit;
+	font-size: 1.0625rem;
+	cursor: pointer;
+	transition: background-color $transition, color $transition;
+
+	&:hover {
+		background: var(--grey-200);
+	}
+}
+
+// Text buttons inside the page (footer links, small actions).
+.link-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+	text-decoration: underline;
+	text-underline-offset: .18em;
+	cursor: pointer;
+}
