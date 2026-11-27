@@ -1,5 +1,6 @@
 <template>
 	<div
+		class="task-row"
 		:data-task-id="task.id"
 	>
 		<div
@@ -433,15 +434,24 @@ defineExpose({
 </script>
 
 <style lang="scss" scoped>
+// A hairline between rows, so a long list reads as rows and not as a paragraph.
+// It follows the row's text inset; a nested subtask keeps its own indent.
+// The second form covers lists that wrap each row in its own <li>, like the overview.
+.task-row + .task-row,
+li + li > .task-row {
+	box-shadow: inset 0 1px 0 var(--grey-100);
+}
+
 .task {
 	display: flex;
 	flex-wrap: wrap;
-	padding: .4rem;
+	padding: .5rem;
 	transition: background-color $transition;
 	align-items: center;
 	cursor: pointer;
 	border-radius: $radius;
 	border: 2px solid transparent;
+	line-height: 1.4;
 
 	&:hover {
 		background-color: var(--grey-100);
@@ -480,9 +490,22 @@ defineExpose({
 
 	}
 
+	.task-link {
+		font-weight: 500;
+		color: var(--text-strong);
+	}
+
 	.dueDate {
 		display: inline-block;
-		margin-inline-start: 5px;
+		margin-inline-start: .5rem;
+		font-size: .8125rem;
+		color: var(--text-muted);
+
+		// Upright: a column of italics is tiring to scan, and the smaller size already sets it apart.
+		// !important because the template's .is-italic helper carries one too.
+		time {
+			font-style: normal !important;
+		}
 
 		&:focus-visible {
 			box-shadow: none;
@@ -500,8 +523,8 @@ defineExpose({
 
 	.task-project {
 		inline-size: auto;
-		color: var(--grey-400);
-		font-size: .9rem;
+		color: var(--text-muted);
+		font-size: .8125rem;
 		white-space: nowrap;
 	}
 
@@ -522,6 +545,8 @@ defineExpose({
 
 	.project-task-icon {
 		margin-inline-start: 6px;
+		font-size: .8125rem;
+		color: var(--grey-400);
 
 		&:not(:first-of-type) {
 			margin-inline-start: 8px;
@@ -599,6 +624,11 @@ defineExpose({
 	.tasktext.done {
 		text-decoration: line-through;
 		color: var(--grey-500);
+
+		.task-link {
+			font-weight: 400;
+			color: inherit;
+		}
 	}
 
 	span.parent-tasks {

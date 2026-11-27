@@ -197,6 +197,12 @@
         },
         "externalUserNameChange": "Your name is managed by your login provider ({provider}). To change it, please update it there instead."
       },
+      "groups": {
+        "account": "Account",
+        "security": "Security",
+        "integrations": "Integrations",
+        "data": "Data"
+      },
       "sections": {
         "personalInformation": "Personal Information",
         "taskAndNotifications": "Projects & Tasks",
@@ -909,6 +915,7 @@
     "home": "Cadence home",
     "toggleChildProjects": "Toggle sub-projects",
     "main": "Main navigation",
+    "search": "Search",
     "savedFilters": "Saved filters"
   },
   "misc": {

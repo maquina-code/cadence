@@ -246,10 +246,10 @@
   --danger-text-l: 40%;
   --danger-text: hsla(var(--danger-h), var(--danger-s), var(--danger-text-l), var(--danger-a));
 
-  // var(--primary) / $blue is #1973ff
-  --primary-h: 217deg;
-  --primary-s: 98%;
-  --primary-l: 53%;
+  // Darker than the original #1973ff so white text on it clears 4.5:1
+  --primary-h: 219deg;
+  --primary-s: 92%;
+  --primary-l: 47%;
   --primary-a: 1;
   --primary-hsl: var(--primary-h), var(--primary-s), var(--primary-l);
   --primary: hsla(var(--primary-h), var(--primary-s), var(--primary-l), var(--primary-a));
@@ -269,6 +269,9 @@
 
   // Define custom color variable to allow change in dark mode
   --card-border-color: var(--grey-200);
+  --sidebar-background: var(--white);
+  --nav-active-background: hsla(var(--primary-hsl), .1);
+  --nav-active-color: hsl(219, 92%, 40%);
   --logo-text-color: hsl(180, 1%, 15%);
 
   // Code colors
@@ -322,7 +325,9 @@
       --button-focus-color: var(--grey-600);
 
       // Custom color variables we need to override
-      --card-border-color: hsla(var(--grey-100-hsl), 0.3);
+      --card-border-color: var(--grey-200);
+      --nav-active-background: hsla(var(--primary-hsl), .2);
+      --nav-active-color: hsl(217, 98%, 76%);
       --logo-text-color: var(--grey-700);
 
       // Slightly different primary color to make sure it has a sufficient contrast ratio

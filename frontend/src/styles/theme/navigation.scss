@@ -1,6 +1,8 @@
-// these are general menu styles
-// should be in own components
+// Sidebar menu rows. Shared by the top links (Navigation.vue) and the project tree
+// (ProjectsNavigationItem.vue), which is why it still lives here.
 .menu {
+  --menu-row-height: 2.5rem;
+
   .menu-list .list-menu-link,
   .menu-list a {
     display: flex;
@@ -8,7 +10,7 @@
     cursor: pointer;
 
     .color-bubble {
-      height: 12px;
+      block-size: 12px;
       flex: 0 0 12px;
       opacity: 1;
       margin: 0 .5rem 0 .25rem;
@@ -19,16 +21,32 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    
+
+    li + li {
+      margin-block-start: 2px;
+    }
+
     &.other-menu-items li,
     li > div {
-      height: 44px;
+      block-size: var(--menu-row-height);
       display: flex;
       align-items: center;
+      border-radius: $radius;
+      transition: background-color $transition;
 
       &:hover {
-        background: var(--white);
+        background: var(--grey-100);
       }
+
+      // Fingers need the full 44px.
+      @media (pointer: coarse) {
+        --menu-row-height: 2.75rem;
+      }
+    }
+
+    &.other-menu-items li:has(> .router-link-exact-active),
+    li > div:has(> .router-link-exact-active) {
+      background: var(--nav-active-background);
     }
 
     li > div {
@@ -48,8 +66,12 @@
       }
     }
 
+    // The guide line sits under the parent's chevron.
     li > menu {
-      margin: 0 0 0 var(--menu-nested-list-margin);
+      margin: 2px 0 0;
+      margin-inline-start: .75rem;
+      padding-inline-start: .25rem;
+      border-inline-start: 1px solid var(--grey-200);
     }
 
     .menu-item-icon {
@@ -58,7 +80,8 @@
 
     .menu-list-dropdown-trigger {
       display: flex;
-      padding: 0.5rem;
+      padding: .5rem;
+      color: var(--grey-500);
     }
 
     .flip-list-move {
@@ -67,6 +90,7 @@
 
     .ghost {
       background: var(--grey-200);
+      border-radius: $radius;
 
       * {
         opacity: 0;
@@ -80,43 +104,50 @@
     .list-menu-link,
     li, li > div {
       .collapse-project-button {
-        padding: .5rem .25rem .5rem .5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        inline-size: 1.5rem;
+        block-size: 100%;
 
         svg {
           transition: all $transition;
           color: var(--grey-400);
-          width: 1.25rem;
+          inline-size: .75rem;
         }
       }
 
       .collapse-project-button-placeholder {
-        width: 2rem;
+        inline-size: 1.25rem;
         flex-shrink: 0;
       }
 
       > a {
+        block-size: 100%;
         color: $vikunja-nav-color;
-        padding: .75rem .5rem .75rem .25rem;
-        transition: all 0.2s ease;
+        padding-inline: .25rem .5rem;
+        transition: color $transition;
 
-        border-radius: 0;
+        border-radius: $radius;
         white-space: nowrap;
         text-overflow: ellipsis;
         overflow: hidden;
-        width: 100%;
+        inline-size: 100%;
 
         &.router-link-exact-active {
-          color: var(--primary);
+          color: var(--nav-active-color);
+          font-weight: 600;
         }
 
         .icon {
-          height: 1rem;
+          block-size: 1rem;
           vertical-align: middle;
-          padding-inline-end: 0.5rem;
+          padding-inline-end: .5rem;
         }
 
         &.router-link-exact-active .icon:not(.handle) {
-          color: var(--primary);
+          color: var(--nav-active-color);
         }
 
         .handle {
@@ -132,10 +163,6 @@
 
     &:not(.dragging-disabled) .handle {
       cursor: grab;
-    }
-    
-    menu {
-      border-inline-start: 0;
     }
   }
 }

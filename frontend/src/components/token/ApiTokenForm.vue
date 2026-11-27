@@ -410,38 +410,40 @@ async function createToken() {
 				</div>
 			</div>
 
-			<div
-				v-for="(groupRoutes, group) in availableRoutes"
-				:key="group"
-				class="mbe-2"
-			>
-				<template
-					v-if="Object.keys(groupRoutes).length >= 1"
+			<div class="permission-groups">
+				<div
+					v-for="(groupRoutes, group) in availableRoutes"
+					:key="group"
+					class="permission-group"
 				>
-					<FancyCheckbox
-						v-model="newTokenPermissionsGroup[group]"
-						:disabled="isGroupLocked(group)"
-						class="mie-2 is-capitalized has-text-weight-bold"
-						@update:modelValue="checked => selectPermissionGroup(group, checked)"
+					<template
+						v-if="Object.keys(groupRoutes).length >= 1"
 					>
-						{{ formatPermissionTitle(group) }}
-					</FancyCheckbox>
-					<br>
-				</template>
-				<template
-					v-for="(paths, permission) in groupRoutes"
-					:key="group+'-'+permission"
-				>
-					<FancyCheckbox
-						v-model="newTokenPermissions[group][permission]"
-						:disabled="isLocked(group, permission)"
-						class="mis-4 mie-2 is-capitalized"
-						@update:modelValue="checked => toggleGroupPermissionsFromChild(group, checked)"
+						<FancyCheckbox
+							v-model="newTokenPermissionsGroup[group]"
+							:disabled="isGroupLocked(group)"
+							class="mie-2 is-capitalized has-text-weight-bold"
+							@update:modelValue="checked => selectPermissionGroup(group, checked)"
+						>
+							{{ formatPermissionTitle(group) }}
+						</FancyCheckbox>
+						<br>
+					</template>
+					<template
+						v-for="(paths, permission) in groupRoutes"
+						:key="group+'-'+permission"
 					>
-						{{ formatPermissionTitle(permission) }}
-					</FancyCheckbox>
-					<br>
-				</template>
+						<FancyCheckbox
+							v-model="newTokenPermissions[group][permission]"
+							:disabled="isLocked(group, permission)"
+							class="mis-4 mie-2 is-capitalized"
+							@update:modelValue="checked => toggleGroupPermissionsFromChild(group, checked)"
+						>
+							{{ formatPermissionTitle(permission) }}
+						</FancyCheckbox>
+						<br>
+					</template>
+				</div>
 			</div>
 		</div>
 
@@ -466,3 +468,24 @@ async function createToken() {
 		</XButton>
 	</form>
 </template>
+
+<style lang="scss" scoped>
+// Columns instead of one list several screens long. Groups differ a lot in size,
+// so they flow like text columns rather than sit in grid rows.
+.permission-groups {
+	columns: 14rem;
+	column-gap: .75rem;
+}
+
+.permission-group {
+	break-inside: avoid;
+	margin-block-end: .75rem;
+	padding: .625rem .75rem;
+	border: 1px solid var(--card-border-color);
+	border-radius: $radius;
+}
+
+form > .button {
+	margin-block-start: .5rem;
+}
+</style>

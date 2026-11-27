@@ -1258,14 +1258,31 @@ function setRelatedTasksActive() {
 	}
 }
 
+// Long lines of description are hard to read on a wide monitor.
+.task-view-container:not(.is-modal) .task-view {
+	max-inline-size: 78rem;
+	margin-inline: auto;
+}
+
 .is-modal .task-view {
-	border-radius: $radius;
+	border-radius: $radius-large;
 	padding: 1rem;
 	color: var(--text);
 	background-color: var(--site-background) !important;
+	box-shadow: var(--shadow-lg);
+
+	@media screen and (min-width: $tablet) {
+		padding: 1.5rem;
+	}
 
 	@media screen and (width <= calc(#{$desktop} + 1px)) {
 		border-radius: 0;
+		box-shadow: none;
+	}
+
+	// The card spans the window here, so the modal's fixed close button gets a band of its own.
+	@media screen and (min-width: $tablet) and (max-width: $desktop) {
+		padding-block-start: 4rem;
 	}
 }
 
@@ -1278,11 +1295,21 @@ function setRelatedTasksActive() {
 }
 
 .subtitle {
-	color: var(--grey-500);
-	margin-block-end: 1rem;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .125rem .375rem;
+	margin-block: .25rem 1rem;
+	font-size: .9375rem;
+	color: var(--text-muted);
 
 	a {
-		color: var(--grey-800);
+		font-weight: 600;
+		color: var(--grey-700);
+
+		&:hover {
+			color: var(--primary);
+		}
 	}
 }
 
@@ -1347,33 +1374,59 @@ h2 .button {
 	--sidebar-top: 1rem;
 }
 
-// keep the toolbar clear of the modal's fixed close button
-.is-modal .sidebar-toolbar {
-	@media screen and (min-width: $tablet) and (max-width: $desktop) {
-		padding-inline-end: 3.5rem;
-	}
-}
-
 .checklist-summary {
 	padding-inline-start: .25rem;
 }
 
 .task-columns {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	grid-template-areas: "back" "header" "sidebar" "content";
 
 	@media screen and (min-width: $tablet) {
-		// Same widths as Bulma's is-two-thirds / is-one-third columns.
-		grid-template-columns: calc(200% / 3 - .5rem) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 1fr) clamp(19.5rem, 34%, 23rem);
 		grid-template-rows: auto auto 1fr;
-		grid-template-areas: "back ." "header sidebar" "content sidebar";
-		column-gap: 1.5rem;
+		grid-template-areas: "back sidebar" "header sidebar" "content sidebar";
+		column-gap: 2rem;
+	}
+}
+
+// The open app sidebar takes a third of a small laptop screen: stack the columns
+// there instead of squeezing the description into what is left.
+@media screen and (min-width: $tablet) and (max-width: $widescreen) {
+	.is-menu-enabled .task-view-container:not(.is-modal) {
+		.task-columns {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: none;
+			grid-template-areas: "back" "header" "sidebar" "content";
+		}
+
+		.task-sidebar {
+			position: static;
+			margin-block: .75rem;
+		}
 	}
 }
 
 .back-button {
 	grid-area: back;
 	justify-self: start;
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	margin-block-end: .5rem;
+	margin-inline-start: -.375rem;
+	padding: .375rem .625rem;
+	border-radius: $radius;
+	font-size: .875rem;
+	font-weight: 600;
+	color: var(--text-muted);
+	transition: background-color $transition, color $transition;
+
+	&:hover {
+		background: var(--grey-200);
+		color: var(--text-strong);
+	}
 }
 
 .task-header {
@@ -1391,6 +1444,11 @@ h2 .button {
 .task-sidebar {
 	grid-area: sidebar;
 	container: task-sidebar / inline-size;
+	padding: 1rem;
+	border: 1px solid var(--card-border-color);
+	border-radius: $radius-large;
+	background: var(--white);
+	box-shadow: var(--shadow-xs);
 
 	--sidebar-top: #{$navbar-height + 1.5rem};
 
@@ -1402,10 +1460,14 @@ h2 .button {
 	}
 
 	@media screen and (max-width: $tablet), print {
-		padding-block: .75rem;
+		margin-block: .75rem;
 	}
 
 	@media print {
+		padding: 0;
+		border: none;
+		box-shadow: none;
+
 		.property:not(.is-set),
 		.chevron,
 		:deep(.multiselect input),
@@ -1423,18 +1485,13 @@ h2 .button {
 	flex-wrap: wrap;
 	align-items: stretch;
 	gap: .375rem;
-	margin-block-end: .75rem;
-
-	// centers the buttons on the title's first line
-	@media screen and (min-width: $tablet) {
-		min-block-size: $task-title-height;
-		align-content: center;
-	}
+	margin-block-end: 1rem;
 
 	.button--mark-done {
 		flex: 1 1 10rem;
+		gap: .25rem;
 		line-height: 1.25;
-		padding-block: .25rem;
+		padding: .25rem .5rem;
 		text-transform: none;
 		justify-content: flex-start;
 		text-align: start;
@@ -1513,7 +1570,7 @@ h2 .button {
 	}
 
 	&:not(:disabled):hover {
-		background: var(--scheme-main);
+		background: var(--grey-100);
 	}
 
 	.is-expanded & .chevron {
@@ -1567,6 +1624,18 @@ h2 .button {
 			&:not(:hover) {
 				background: transparent;
 			}
+
+			// The panel is white already, so hovering needs a tint to show.
+			&:hover {
+				background: var(--grey-100);
+			}
+		}
+	}
+
+	:deep(.select.is-flat select:not(:disabled)) {
+		&:hover,
+		&:focus {
+			background: var(--grey-100);
 		}
 	}
 
@@ -1596,7 +1665,7 @@ h2 .button {
 			}
 
 			&:hover:not(:disabled) {
-				background: var(--scheme-main);
+				background: var(--grey-100);
 			}
 		}
 	}
@@ -1610,7 +1679,7 @@ h2 .button {
 
 		&:not(:disabled):focus-visible {
 			border-color: var(--primary);
-			background: var(--scheme-main);
+			background: var(--grey-100);
 		}
 	}
 
@@ -1730,9 +1799,9 @@ h2 .button {
 }
 
 :deep(.created) {
-	margin-block-start: 1rem;
+	margin-block: .75rem 0;
 	font-size: .8125rem;
-	color: var(--grey-500);
+	color: var(--text-muted);
 	text-align: start;
 }
 
@@ -1777,7 +1846,12 @@ h2 .button {
 // the task card spans the full width here, so the modal's white close button sits on it instead of the scrim
 @media screen and (min-width: $tablet) and (max-width: $desktop) {
 	.modal-dialog:has(.task-view-container.is-modal) .modal-container > .close {
+		background: var(--grey-200);
 		color: var(--text);
+
+		&:hover {
+			background: var(--grey-300);
+		}
 	}
 }
 </style>

@@ -18,7 +18,7 @@
 				role="columnheader"
 				:aria-label="$t('project.gantt.monthLabel', {month: monthGroup.label})"
 			>
-				{{ monthGroup.label }}
+				<span class="timeunit-month-label">{{ monthGroup.label }}</span>
 			</div>
 		</div>
         
@@ -46,9 +46,9 @@
 			>
 				<div
 					class="timeunit-wrapper"
-					:class="{'today': dateIsToday(date)}"
+					:class="{'today': dateIsToday(date), 'weekend': isWeekend(date)}"
 				>
-					<span>{{ date.getDate() }}</span>
+					<span class="day">{{ date.getDate() }}</span>
 					<span class="weekday">
 						{{ weekDayFromDate(date) }}
 					</span>
@@ -76,6 +76,11 @@ const dateIsToday = computed(() => {
 	const todayStr = today.value.toDateString()
 	return (date: Date) => date.toDateString() === todayStr
 })
+
+function isWeekend(date: Date) {
+	const day = date.getDay()
+	return day === 0 || day === 6
+}
 
 const monthGroups = computed(() => {
 	const groups = props.timelineData.reduce(
@@ -107,7 +112,7 @@ const monthGroups = computed(() => {
 <style scoped lang="scss">
 .gantt-timeline {
 	background: var(--white);
-	border-block-end: 1px solid var(--grey-200);
+	border-block-end: 1px solid var(--card-border-color);
 	position: sticky;
 	inset-block-start: 0;
 	z-index: 10;
@@ -117,14 +122,33 @@ const monthGroups = computed(() => {
 	display: flex;
 
 	.timeunit-month {
-		background: var(--white);
+		flex: none;
+		// Not `hidden`, which would turn the month into the label's sticky scroll container.
+		overflow: clip;
+		padding-block: .625rem .125rem;
+		border-inline-start: 1px solid var(--grey-300);
 		font-family: $vikunja-font;
-		font-weight: bold;
-		border-inline-end: 1px solid var(--grey-200);
-		padding: 0.5rem 0;
-		text-align: center;
-		font-size: 1rem;
-		color: var(--grey-800);
+		font-size: .8125rem;
+		font-weight: 700;
+		text-align: start;
+		color: var(--text-strong);
+
+		&:first-child {
+			border-inline-start-color: transparent;
+		}
+	}
+}
+
+// Stays in view while its month scrolls past.
+.timeunit-month-label {
+	position: sticky;
+	inset-inline-start: 0;
+	display: inline-block;
+	padding-inline: .75rem;
+	white-space: nowrap;
+
+	&::first-letter {
+		text-transform: uppercase;
 	}
 }
 
@@ -132,24 +156,52 @@ const monthGroups = computed(() => {
 	display: flex;
 
 	.timeunit {
-		.timeunit-wrapper {
-			padding: 0.5rem 0;
-			font-size: 1rem;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			inline-size: 100%;
-			font-family: $vikunja-font;
+		flex: none;
+	}
 
-			&.today {
+	.timeunit-wrapper {
+		display: flex;
+		// The weekday reads as a caption above its number.
+		flex-direction: column-reverse;
+		align-items: center;
+		gap: .125rem;
+		inline-size: 100%;
+		padding-block: .25rem .5rem;
+		font-family: $vikunja-font;
+
+		.day {
+			display: grid;
+			place-items: center;
+			inline-size: 1.625rem;
+			block-size: 1.625rem;
+			border-radius: 50%;
+			font-size: .8125rem;
+			font-weight: 600;
+			color: var(--text);
+		}
+
+		.weekday {
+			font-size: .625rem;
+			font-weight: 600;
+			letter-spacing: .02em;
+			text-transform: uppercase;
+			color: var(--text-muted);
+		}
+
+		&.weekend .day {
+			color: var(--text-muted);
+		}
+
+		&.today {
+			.day {
 				background: var(--primary);
+				// --white flips to a dark tone in dark mode, where the lighter primary needs it.
 				color: var(--white);
-				border-radius: 5px 5px 0 0;
-				font-weight: bold;
+				font-weight: 700;
 			}
 
 			.weekday {
-				font-size: 0.8rem;
+				color: var(--nav-active-color);
 			}
 		}
 	}

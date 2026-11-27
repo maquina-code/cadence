@@ -1,8 +1,14 @@
 <template>
 	<div class="content has-text-centered">
-		<h1 v-if="salutation">
-			{{ salutation }}
-		</h1>
+		<header
+			v-if="salutation"
+			class="home-hero is-max-width-desktop has-text-start"
+		>
+			<p class="home-date">
+				{{ today }}
+			</p>
+			<h1>{{ salutation }}</h1>
+		</header>
 
 		<Message
 			v-if="deletionScheduledAt !== null"
@@ -49,6 +55,7 @@
 <script lang="ts" setup>
 import {ref, computed, watch} from 'vue'
 import {useRoute, useRouter} from 'vue-router'
+import {useI18n} from 'vue-i18n'
 
 import Message from '@/components/misc/Message.vue'
 import ShowTasks from '@/views/tasks/ShowTasks.vue'
@@ -67,6 +74,13 @@ import {useAuthStore} from '@/stores/auth'
 import {useBaseStore} from '@/stores/base'
 
 const salutation = useDaytimeSalutation()
+
+const {locale} = useI18n({useScope: 'global'})
+const today = computed(() => new Intl.DateTimeFormat(locale.value, {
+	weekday: 'long',
+	day: 'numeric',
+	month: 'long',
+}).format(new Date()))
 
 const authStore = useAuthStore()
 const projectList = useProjects()
@@ -129,6 +143,28 @@ function handleClearLabelFilter() {
 </script>
 
 <style scoped lang="scss">
+.home-hero {
+	margin-block: .5rem 1.5rem;
+
+	h1 {
+		margin: 0;
+		font-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.375rem);
+		font-weight: 700 !important;
+		line-height: 1.15;
+		letter-spacing: -.02em;
+		color: var(--text-strong);
+	}
+}
+
+.home-date {
+	margin-block-end: .25rem !important;
+	font-size: .8125rem;
+	font-weight: 600;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
 .show-tasks {
 	margin-block-start: 2rem;
 }

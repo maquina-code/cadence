@@ -72,7 +72,7 @@ const showLoading = useDelayedLoading(() => props.loading)
 <style lang="scss" scoped>
 .card {
 	background-color: var(--white);
-	border-radius: $radius;
+	border-radius: $radius-large;
 	margin-block-end: 1rem;
 	border: 1px solid var(--card-border-color);
 	box-shadow: var(--shadow-sm);
@@ -92,7 +92,7 @@ const showLoading = useDelayedLoading(() => props.loading)
 	display: flex;
 	box-shadow: none;
 	border-block-end: 1px solid var(--card-border-color);
-	border-radius: $radius $radius 0 0;
+	border-radius: $radius-large $radius-large 0 0;
 }
 
 .card-header-title {
@@ -100,8 +100,11 @@ const showLoading = useDelayedLoading(() => props.loading)
 	color: var(--text-strong);
 	display: flex;
 	flex-grow: 1;
+	font-family: $vikunja-font;
+	font-size: 1.0625rem;
 	font-weight: 700;
-	padding: 0.75rem 1rem;
+	letter-spacing: -.01em;
+	padding: .875rem 1.5rem;
 
 	&.is-centered {
 		justify-content: center;
@@ -121,13 +124,13 @@ const showLoading = useDelayedLoading(() => props.loading)
 	padding: 1.5rem;
 
 	&:first-child {
-		border-start-start-radius: $radius;
-		border-start-end-radius: $radius;
+		border-start-start-radius: $radius-large;
+		border-start-end-radius: $radius-large;
 	}
 
 	&:last-child {
-		border-end-start-radius: $radius;
-		border-end-end-radius: $radius;
+		border-end-start-radius: $radius-large;
+		border-end-end-radius: $radius-large;
 	}
 
 	// Utility classes like .p-0 are defined globally with lower specificity
@@ -140,8 +143,9 @@ const showLoading = useDelayedLoading(() => props.loading)
 .card-footer {
 	align-items: stretch;
 	background-color: var(--grey-50);
-	border-block-start: 0;
-	padding: 20px;
+	border-block-start: 1px solid var(--card-border-color);
+	border-radius: 0 0 $radius-large $radius-large;
+	padding: 1rem 1.5rem;
 	display: flex;
 	justify-content: flex-end;
 }

@@ -48,22 +48,22 @@ const textAlignClass = computed(() => TEXT_ALIGN_MAP[props.textAlign])
 }
 
 .info {
-	border: 1px solid var(--primary);
-	background: hsla(var(--primary-hsl), .05);
+	border: 1px solid hsla(var(--primary-hsl), .45);
+	background: hsla(var(--primary-hsl), .06);
 }
 
 .danger {
-	border: 1px solid var(--danger);
-	background: hsla(var(--danger-h), var(--danger-s), var(--danger-l), .05);
+	border: 1px solid hsla(var(--danger-h), var(--danger-s), var(--danger-l), .55);
+	background: hsla(var(--danger-h), var(--danger-s), var(--danger-l), .07);
 }
 
 .warning {
-	border: 1px solid var(--warning);
-	background: hsla(var(--warning-h), var(--warning-s), var(--warning-l), .05);
+	border: 1px solid hsla(var(--warning-h), var(--warning-s), var(--warning-l), .6);
+	background: hsla(var(--warning-h), var(--warning-s), var(--warning-l), .08);
 }
 
 .success {
-	border: 1px solid var(--success);
-	background: hsla(var(--success-h), var(--success-s), var(--success-l), .05);
+	border: 1px solid hsla(var(--success-h), var(--success-s), var(--success-l), .55);
+	background: hsla(var(--success-h), var(--success-s), var(--success-l), .07);
 }
 </style>

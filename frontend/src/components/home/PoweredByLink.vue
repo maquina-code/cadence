@@ -22,11 +22,11 @@ const computedUrl = computed(() => `${poweredByUrl}&utm_medium=${props.utmMedium
 
 <style lang="scss">
 .menu-bottom-link {
-	color: var(--grey-300);
+	color: var(--grey-400);
 	text-align: center;
 	display: block;
 	padding-block-start: 1rem;
 	padding-block-end: 1rem;
-	font-size: .8rem;
+	font-size: .75rem;
 }
 </style>

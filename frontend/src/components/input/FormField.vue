@@ -160,13 +160,29 @@ label.two-col {
 	gap: .5rem;
 }
 
-label.two-col > span,
-label.two-col :deep(input),
-label.two-col :deep(.input),
-label.two-col :deep(.select),
-label.two-col :deep(.timezone-select),
-label.two-col :deep(.multiselect) {
-	flex: 0 0 50%;
-	box-sizing: border-box;
+@media screen and (min-width: $tablet) {
+	label.two-col > span,
+	label.two-col :deep(input),
+	label.two-col :deep(.input),
+	label.two-col :deep(.select),
+	label.two-col :deep(.timezone-select),
+	label.two-col :deep(.multiselect) {
+		flex: 0 0 50%;
+		box-sizing: border-box;
+	}
+}
+
+// Side by side, a phone leaves the control too narrow to show its value.
+@media screen and (max-width: $tablet) {
+	label.two-col {
+		flex-direction: column;
+		align-items: stretch;
+		gap: .25rem;
+
+		> span {
+			font-size: .875rem;
+			font-weight: 600;
+		}
+	}
 }
 </style>

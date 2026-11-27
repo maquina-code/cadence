@@ -12,6 +12,11 @@
 
 $family-sans-serif: 'Open Sans', Helvetica, Arial, sans-serif;
 
+// Softer corners than Bulma's 2/4/6px defaults.
+$radius-small: .375rem;
+$radius: .5rem;
+$radius-large: .75rem;
+
 // the default values get overwritten by the definitions above
 @import "bulma-css-variables/sass/utilities/_all";
 
@@ -28,7 +33,7 @@ $site-background: var(--grey-100);
 $transition-duration: 150ms;
 $transition: $transition-duration ease;
 
-$button-height: 34px;
+$button-height: 2.25rem;
 // 1.8rem font-size × 1.125 line-height, .3rem padding, 1px border
 $task-title-height: calc(1.8rem * 1.125 + .6rem + 2px);
 $switch-view-height: 2.69rem;

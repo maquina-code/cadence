@@ -197,6 +197,12 @@
         },
         "externalUserNameChange": "Seu nome é gerenciado pelo seu provedor de login ({provider}). Para alterá-lo, atualize-o lá."
       },
+      "groups": {
+        "account": "Conta",
+        "security": "Segurança",
+        "integrations": "Integrações",
+        "data": "Dados"
+      },
       "sections": {
         "personalInformation": "Informações pessoais",
         "taskAndNotifications": "Projetos e tarefas",
@@ -909,6 +915,7 @@
     "home": "Início do Cadence",
     "toggleChildProjects": "Alternar subprojetos",
     "main": "Navegação principal",
+    "search": "Buscar",
     "savedFilters": "Filtros salvos"
   },
   "misc": {

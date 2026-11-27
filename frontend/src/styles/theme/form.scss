@@ -12,11 +12,16 @@
   transition: all $transition;
   box-shadow: none;
 
+  &:hover {
+    border-color: var(--grey-300);
+  }
+
   &.is-active,
   &.is-focused,
   &:active,
   &:focus {
-    box-shadow: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px hsla(var(--primary-hsl), .16);
   }
 
   @each $name, $pair in $colors {
@@ -59,7 +64,8 @@
   &:active,
   &:focus,
   &:focus:not(:active) {
-    box-shadow: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px hsla(var(--primary-hsl), .16);
   }
 }
 
@@ -79,7 +85,7 @@
 .input.title {
   font-size: 1.8rem;
   font-family: $vikunja-font;
-  font-weight: 400 !important;
+  font-weight: 600 !important;
   background: transparent;
   border-color: transparent;
   margin: 0 .3rem;

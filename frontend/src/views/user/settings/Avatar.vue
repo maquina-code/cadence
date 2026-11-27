@@ -9,7 +9,7 @@
 		</Message>
 
 		<template v-else>
-			<div class="control mbe-4">
+			<div class="control mbe-4 avatar-providers">
 				<label
 					v-for="(label, providerId) in AVATAR_PROVIDERS"
 					:key="providerId"
@@ -65,7 +65,6 @@
 			>
 				<XButton
 					:loading="saving || loading"
-					class="is-fullwidth"
 					@click="updateAvatarStatus()"
 				>
 					{{ $t('misc.save') }}
@@ -178,31 +177,49 @@ function cropAvatar() {
 </style>
 
 <style lang="scss" scoped>
-// Ported from bulma-css-variables/sass/form/checkbox-radio.sass
-// (the %checkbox-radio placeholder), scoped to this component so we can
-// drop the global Bulma import.
+.avatar-providers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .5rem;
+}
+
 label.radio {
-	cursor: pointer;
-	display: inline-block;
+	display: inline-flex;
+	align-items: center;
+	gap: .5rem;
+	padding: .5rem .875rem;
+	border: 1px solid var(--grey-300);
+	border-radius: $radius;
 	line-height: 1.25;
-	position: relative;
+	cursor: pointer;
+	transition: background-color $transition, border-color $transition, color $transition;
 
 	input {
+		margin: 0;
+		accent-color: var(--primary);
 		cursor: pointer;
 	}
 
 	&:hover {
-		color: var(--input-hover-color);
+		border-color: var(--grey-400);
+		background: var(--grey-100);
+	}
+
+	&:has(input:checked) {
+		border-color: var(--primary);
+		background: var(--nav-active-background);
+		font-weight: 600;
+		color: var(--nav-active-color);
+	}
+
+	&:has(input:focus-visible) {
+		@include focus-ring;
 	}
 
 	&[disabled],
-	input[disabled] {
+	&:has(input[disabled]) {
 		color: var(--input-disabled-color);
 		cursor: not-allowed;
-	}
-
-	& + .radio {
-		margin-inline-start: .5em;
 	}
 }
 </style>

@@ -53,13 +53,18 @@ const emit = defineEmits<{
 	border-block-end: 1px solid var(--grey-200);
 	transition: background-color $transition;
 
+	&:last-child {
+		border-block-end: none;
+	}
+
 	dt {
 		display: flex;
 		align-items: center;
 		gap: .5rem;
 		// Line up the label with the value's first line, whose control has its own vertical padding.
 		min-block-size: 2rem;
-		color: var(--grey-600);
+		color: var(--text-muted);
+		font-size: .875rem;
 		font-weight: 500;
 		transition: color $transition;
 
@@ -84,7 +89,7 @@ const emit = defineEmits<{
 		}
 	}
 
-	@container task-sidebar (inline-size < 19rem) {
+	@container task-sidebar (inline-size < 17rem) {
 		grid-template-columns: 1fr;
 
 		dt {

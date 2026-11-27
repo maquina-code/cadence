@@ -36,7 +36,9 @@ defineProps<DropDownItemProps>()
 	color: var(--text);
 	font-size: 0.875rem;
 	line-height: 1.5;
-	padding: $item-padding;
+	padding: .4375rem .625rem;
+	border-radius: $radius-small;
+	transition: background-color $transition;
 	position: relative;
 	text-align: inherit;
 	white-space: nowrap;
@@ -61,7 +63,7 @@ defineProps<DropDownItemProps>()
 
 .icon {
 	padding-inline-end: .5rem;
-	color: var(--grey-300);
+	color: var(--grey-400);
 }
 
 .has-text-danger .icon {

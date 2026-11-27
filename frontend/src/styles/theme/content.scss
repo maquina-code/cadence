@@ -7,7 +7,8 @@
 
 // Task detail sections are h2 for a correct heading outline but keep the smaller h3 sizing
 .content h2.task-section-title {
-	font-size: 1.5em;
+	font-size: 1.125rem;
+	font-weight: 700 !important;
 
 	.icon,
 	.is-small {
@@ -23,9 +24,36 @@
 	margin-block: 0 1rem;
 }
 
+// Data tables: a quiet caption row and roomier cells.
+.table {
+	// Spelled out per section to match the weight of Bulma's `.content table th`,
+	// whose em padding would otherwise shrink with the caption's smaller font.
+	thead th,
+	tbody th,
+	tbody td {
+		padding: .625rem 1rem;
+		border-color: var(--grey-200);
+	}
+
+	thead th {
+		border-block-end-width: 1px;
+		// Translucent so it tints the surface in both themes.
+		background: hsla(var(--grey-100-hsl), .6);
+		font-size: .75rem;
+		font-weight: 700;
+		letter-spacing: .04em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+
+	&.is-hoverable tbody tr:not(.is-selected):hover {
+		background-color: hsla(var(--grey-100-hsl), .7);
+	}
+}
+
 .table.has-actions {
 	border-block-start: 1px solid var(--grey-100);
-	border-radius: 4px;
+	border-radius: $radius;
 	overflow: hidden;
 
 	td {

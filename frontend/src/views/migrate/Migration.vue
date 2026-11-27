@@ -1,6 +1,5 @@
 <template>
-	<div class="content">
-		<h1>{{ $t('migrate.title') }}</h1>
+	<Card :title="$t('migrate.title')">
 		<p>{{ $t('migrate.description') }}</p>
 		<div
 			ref="servicesContainer"
@@ -26,7 +25,7 @@
 				</RouterLink>
 			</div>
 		</div>
-	</div>
+	</Card>
 </template>
 
 <script setup lang="ts">
@@ -50,7 +49,7 @@ const availableMigrators = computed(() => configStore.available_migrators
 )
 
 // Keep in sync with the link size and row gap in the styles below.
-const LINK_WIDTH_PX = 100
+const LINK_WIDTH_PX = 120
 const GAP_PX = 16
 
 const servicesContainer = useTemplateRef('servicesContainer')
@@ -73,6 +72,7 @@ const migratorRows = computed(() => {
 	display: flex;
 	flex-direction: column;
 	gap: 1rem;
+	margin-block-start: 1.5rem;
 	text-align: center;
 }
 
@@ -83,18 +83,35 @@ const migratorRows = computed(() => {
 }
 
 .migration-service-link {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    inline-size: 100px;
-    text-transform: capitalize;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-end;
+	gap: .625rem;
+	inline-size: 120px;
+	padding: 1rem .5rem .75rem;
+	border: 1px solid var(--card-border-color);
+	border-radius: $radius-large;
+	font-size: .875rem;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--text);
+	text-transform: capitalize;
+	transition: border-color $transition, box-shadow $transition, color $transition;
+
+	&:hover {
+		border-color: var(--primary);
+		box-shadow: var(--shadow-sm);
+		color: var(--nav-active-color);
+	}
 }
 
 .migration-service-image {
 	display: block;
-	max-block-size: 80px;
+	block-size: 56px;
+	max-inline-size: 100%;
 	inline-size: auto;
-	margin-block-end: 0.5rem;
+	border-radius: $radius-small;
+	object-fit: contain;
 }
 </style>

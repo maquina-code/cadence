@@ -1,5 +1,9 @@
 <template>
-	<BaseButton :aria-label="label ? $t('project.table.sortBy', {column: label}) : $t('project.list.sort')">
+	<BaseButton
+		class="sort"
+		:class="{'is-sorted': order !== 'none'}"
+		:aria-label="label ? $t('project.table.sortBy', {column: label}) : $t('project.list.sort')"
+	>
 		<Icon
 			v-if="order === 'asc'"
 			icon="sort-up"
@@ -34,5 +38,14 @@ withDefaults(defineProps<{
 <style lang="scss" scoped>
 .sort__icon {
 	color: var(--grey-400);
+	transition: color $transition;
+}
+
+.sort:hover .sort__icon {
+	color: var(--grey-600);
+}
+
+.sort.is-sorted .sort__icon {
+	color: var(--primary);
 }
 </style>

@@ -207,7 +207,7 @@
 			<template #text>
 				<p>
 					{{ $t('task.comment.deleteText1') }}<br>
-					<strong class="has-text-white">{{ $t('misc.cannotBeUndone') }}</strong>
+					<strong>{{ $t('misc.cannotBeUndone') }}</strong>
 				</p>
 			</template>
 		</Modal>

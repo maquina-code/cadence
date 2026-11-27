@@ -60,8 +60,7 @@
 							</div>
 							<div class="actions">
 								<XButton
-									variant="tertiary"
-									class="has-text-danger"
+									variant="secondary"
 									@click="$emit('close')"
 								>
 									{{ $t('misc.cancel') }}
@@ -286,7 +285,8 @@ $modal-width: 1024px;
 	// though getComputedStyle still reports the color. The dialog fills the
 	// viewport anyway, and its opacity transition fades the scrim with it —
 	// same as the old div-based .modal-mask.
-	background: rgba(0, 0, 0, .8);
+	background: hsla(222, 47%, 7%, .7);
+	backdrop-filter: blur(2px);
 	color: #ffffff;
 	// Fill viewport
 	position: fixed;
@@ -318,6 +318,13 @@ $modal-width: 1024px;
 	// in quick-add mode the Electron window itself is the overlay — no scrim
 	&:has(.is-quick-add-mode) {
 		background: transparent;
+		backdrop-filter: none;
+	}
+
+	// Images need a darker, still backdrop than cards do.
+	&.fullscreen {
+		background: rgba(0, 0, 0, .88);
+		backdrop-filter: none;
 	}
 }
 
@@ -359,15 +366,6 @@ $modal-width: 1024px;
 		// the fullscreen mobile layout flows and scrolls in .modal-container
 		max-block-size: none;
 		overflow: visible;
-	}
-
-	.modal-header {
-		font-size: 2rem;
-		font-weight: 700;
-	}
-
-	.button {
-		margin: 0 0.5rem;
 	}
 }
 
@@ -509,10 +507,8 @@ $modal-width: 1024px;
 	:deep(.bottom-sheet__header-action) {
 		color: var(--primary);
 		font-family: $family-sans-serif;
-		font-weight: 700;
-		font-size: .85rem;
-		text-transform: uppercase;
-		letter-spacing: .04em;
+		font-weight: 600;
+		font-size: .9375rem;
 	}
 }
 
@@ -539,8 +535,20 @@ $modal-width: 1024px;
 	position: fixed;
 	inset-block-start: .5rem;
 	inset-inline-end: $close-button-padding;
-	color: var(--white);
-	font-size: 2rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	border-radius: 50%;
+	background: hsla(0, 0%, 100%, .14);
+	color: #ffffff;
+	font-size: 1.125rem;
+	transition: background-color $transition;
+
+	&:hover {
+		background: hsla(0, 0%, 100%, .26);
+	}
 
 	@media screen and (min-width: $desktop) and (width <= calc(#{$desktop	} + #{$close-button-min-space})) {
 		inset-block-start: calc(5px + $modal-margin);
@@ -589,7 +597,7 @@ $modal-width: 1024px;
 
 	// no card-header close icon to fall back on
 	.fullscreen .close {
-		display: block;
+		display: flex;
 	}
 
 	:deep(.card) {
@@ -600,6 +608,10 @@ $modal-width: 1024px;
 		flex-direction: column;
 		justify-content: space-between;
 		margin-block-end: 0 !important;
+	}
+
+	:deep(.card > .card-content) {
+		flex: 1 0 auto;
 	}
 }
 
@@ -629,12 +641,82 @@ $modal-width: 1024px;
 	}
 }
 
-.modal-content:has(.modal-header) {
+// The fallback layout (header, text, actions) is a compact confirmation card.
+// The doubled class outranks the per-variant width rules above.
+.modal-dialog .modal-content.modal-content:has(> .modal-header) {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	padding: 0 1rem;
-	min-block-size: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+	gap: .5rem;
+	max-inline-size: 28rem;
+	padding: 1.5rem;
+	border: 1px solid var(--card-border-color);
+	border-radius: $radius-large;
+	background: var(--white);
+	box-shadow: var(--shadow-lg);
+	color: var(--text);
+	text-align: start;
+
+	// Small screens hide the app behind the dialog, so the card floats centered instead of filling it.
+	@media screen and (max-width: $tablet) {
+		position: fixed;
+		inset-block-start: 50%;
+		inset-inline: 1rem;
+		inline-size: auto;
+		margin-inline: auto;
+		max-block-size: calc(100dvh - 2rem);
+		overflow: auto;
+		transform: translateY(-50%);
+	}
+
+	.modal-header {
+		font-family: $vikunja-font;
+		font-size: 1.25rem;
+		font-weight: 700;
+		letter-spacing: -.01em;
+		line-height: 1.3;
+		color: var(--text-strong);
+		text-wrap: balance;
+	}
+
+	.content {
+		margin-block-end: 0;
+
+		&:empty {
+			display: none;
+		}
+
+		:deep(> :last-child) {
+			margin-block-end: 0;
+		}
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: .5rem;
+		margin-block-start: 1.25rem;
+	}
+}
+
+.modal-content > :deep(.card) {
+	margin-block-end: 0;
+	// Card's own `shadow` prop is switched off by most callers with an !important utility.
+	box-shadow: var(--shadow-lg) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.modal-dialog[open]:not([data-closing]) .modal-content {
+		animation: modal-rise 220ms cubic-bezier(.2, .7, .2, 1);
+	}
+}
+
+// `translate` leaves the centering transform alone and, unlike a lasting transform,
+// stops being a containing block for fixed descendants once the animation ends.
+@keyframes modal-rise {
+	from {
+		translate: 0 .75rem;
+	}
 }
 
 .modal-content :deep(.card .card-header-icon.close) {
@@ -647,11 +729,6 @@ $modal-width: 1024px;
 </style>
 
 <style lang="scss">
-// Close icon SVG uses currentColor, change the color to keep it visible
-.dark .modal-dialog .close {
-	color: var(--grey-900);
-}
-
 @media print, screen and (max-width: $tablet) {
   body:has(dialog[open].modal-dialog:not(.bottom-sheet)) #app {
 	display: none;

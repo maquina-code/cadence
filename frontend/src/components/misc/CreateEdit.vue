@@ -14,7 +14,7 @@
 			:show-close="true"
 			@close="goBack()"
 		>
-			<div class="p-4">
+			<div class="create-edit-body">
 				<slot />
 			</div>
 
@@ -108,3 +108,14 @@ function primary(event: MouseEvent) {
 	setLoading(true)
 }
 </script>
+
+<style lang="scss" scoped>
+// Lines the fields up with the card's title and footer buttons.
+.create-edit-body {
+	padding: 1.5rem;
+
+	:deep(.color-picker-container) {
+		justify-content: flex-start;
+	}
+}
+</style>

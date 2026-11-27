@@ -371,7 +371,7 @@ onBeforeUnmount(() => {
 }
 
 .tasks {
-	padding: .5rem;
+	padding: .25rem .5rem .5rem;
 }
 
 .task-ghost {
@@ -385,7 +385,8 @@ onBeforeUnmount(() => {
 }
 
 .list-view__add-task {
-	padding: 1rem 1rem 0;
+	padding: 1rem;
+	border-block-end: 1px solid var(--card-border-color);
 }
 
 .link-share-view .card {

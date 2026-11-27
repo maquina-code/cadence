@@ -55,7 +55,7 @@
 		<XButton
 			:loading="pendingAction === 'save'"
 			:disabled="pendingAction !== null"
-			class="is-fullwidth mbs-4"
+			class="mbs-4"
 			@click="updateEmail"
 		>
 			{{ $t('misc.save') }}

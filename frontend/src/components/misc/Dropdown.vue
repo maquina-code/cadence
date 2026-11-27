@@ -191,9 +191,9 @@ onClickOutside(dropdown, (e) => {
 	max-block-size: var(--dropdown-max-height, none);
 	overflow-y: auto;
 	background-color: var(--scheme-main);
-	border-radius: $radius;
-	padding-block-end: .5rem;
-	padding-block-start: .5rem;
+	border: 1px solid var(--card-border-color);
+	border-radius: $radius-large;
+	padding: .375rem;
 	box-shadow: var(--shadow-md);
 }
 
@@ -202,6 +202,6 @@ onClickOutside(dropdown, (e) => {
 	border: none;
 	display: block;
 	block-size: 1px;
-	margin: 0.5rem 0;
+	margin: .375rem -.375rem;
 }
 </style>

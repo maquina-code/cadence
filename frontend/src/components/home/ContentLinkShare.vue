@@ -7,11 +7,29 @@
 		:style="{'background-image': `url(${background})`}"
 		class="link-share-container"
 	>
-		<div class="has-text-centered link-share-view">
-			<Logo
-				v-if="logoVisible"
-				class="logo"
-			/>
+		<div class="link-share-view">
+			<header class="link-share-header">
+				<Logo
+					v-if="logoVisible"
+					class="logo"
+				/>
+				<BaseButton
+					v-if="!projectLoadError && currentProject"
+					:to="getProjectRoute()"
+					variant="text"
+					class="project-title-button"
+				>
+					<h1 class="title clickable-title">
+						{{ currentProject?.title === '' ? $t('misc.loading') : currentProject?.title }}
+					</h1>
+				</BaseButton>
+				<h1
+					v-else-if="!projectLoadError"
+					class="title"
+				>
+					{{ $t('misc.loading') }}
+				</h1>
+			</header>
 			<Message
 				v-if="projectLoadError"
 				variant="danger"
@@ -26,31 +44,13 @@
 					{{ $t('sharing.retry') }}
 				</BaseButton>
 			</Message>
-			<BaseButton
-				v-if="!projectLoadError && currentProject"
-				:to="getProjectRoute()"
-				variant="text"
-				class="project-title-button"
-				:class="{'m-0': !logoVisible}"
-			>
-				<h1 class="title clickable-title">
-					{{ currentProject?.title === '' ? $t('misc.loading') : currentProject?.title }}
-				</h1>
-			</BaseButton>
-			<h1
-				v-else-if="!projectLoadError"
-				:class="{'m-0': !logoVisible}"
-				class="title"
-			>
-				{{ $t('misc.loading') }}
-			</h1>
 			<Card
 				class="has-text-start view"
 				:has-content="false"
 			>
 				<RouterView />
-				<PoweredByLink utm-medium="link_share" />
 			</Card>
+			<PoweredByLink utm-medium="link_share" />
 		</div>
 	</div>
 </template>
@@ -150,39 +150,63 @@ const isFullWidth = computed(() => {
 </script>
 
 <style lang="scss" scoped>
+.link-share-container {
+	min-block-size: 100vh;
+	padding: 0 1rem 1rem;
+
+	@media screen and (max-width: $tablet) {
+		padding-inline: .5rem;
+	}
+}
+
 .link-share-container.has-background .view {
 	background-color: transparent;
 	border: none;
 }
 
+// A slim bar like the app's own header, instead of a logo and title stacked over the content.
+.link-share-header {
+	display: flex;
+	align-items: center;
+	gap: .875rem;
+	min-block-size: $navbar-height;
+	padding-block: .75rem;
+}
+
 .logo {
-	max-inline-size: 300px;
-	inline-size: 90%;
-	margin: 1rem auto 2rem;
-	block-size: 100px;
+	flex: none;
+
+	:deep(.logo) {
+		display: block;
+		block-size: 2rem;
+	}
+}
+
+// Sets the project apart from the brand mark next to it.
+.logo + * {
+	padding-inline-start: .875rem;
+	border-inline-start: 1px solid var(--grey-300);
 }
 
 .title {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 700 !important;
+	letter-spacing: -.01em;
+	line-height: 1.3;
+	color: var(--text-strong);
+}
+
+.has-background .title {
 	text-shadow: 0 0 1rem var(--white);
 }
 
 .project-title-button {
-	background: none !important;
-	border: none !important;
-	padding: 0 !important;
-	text-decoration: none !important;
-	
-	&:hover .clickable-title {
-		opacity: 0.8;
-		cursor: pointer;
-	}
-}
+	min-inline-size: 0;
+	background: none;
+	text-decoration: none;
 
-.clickable-title {
-	text-shadow: 0 0 1rem var(--white);
-	margin: 0;
-	
-	&:hover {
+	&:hover .clickable-title {
 		text-decoration: underline;
 	}
 }
@@ -195,7 +219,7 @@ const isFullWidth = computed(() => {
 
 .link-share-container.link-share-is-fullwidth {
 	.link-share-view {
-		max-inline-size: 100vw;
+		max-inline-size: none;
 	}
 }
 

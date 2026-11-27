@@ -211,15 +211,33 @@ async function cancel(element: HTMLInputElement) {
 .title.input {
 	min-block-size: $task-title-height;
 	margin-inline-end: 0;
+	font-weight: 700 !important;
+	letter-spacing: -.02em;
+	color: var(--text-strong);
 
 	@media screen and (max-width: $tablet) {
 		margin: 0 -.3rem .5rem; // the title has 0.3rem padding - this make the text inside of it align with the rest
 	}
 }
 
+// A chip, so the number reads as a reference and not as part of the title.
 .title.task-id {
-	color: var(--grey-400);
+	display: block;
+	padding: .375rem .5rem;
+	border-radius: $radius-small;
+	background: var(--grey-200);
+	font-family: $family-sans-serif;
+	font-size: .875rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1;
+	color: var(--text-muted);
 	white-space: nowrap;
+	transition: color $transition;
+
+	&:hover {
+		color: var(--text-strong);
+	}
 }
 
 .color-bubble {
@@ -230,14 +248,21 @@ async function cancel(element: HTMLInputElement) {
 // Modal renders its own fixed close button from $tablet up
 .close {
 	display: none;
-	font-size: 2rem;
+	align-items: center;
+	justify-content: center;
+	inline-size: 2.5rem;
+	block-size: 2.5rem;
+	border-radius: 50%;
+	background: var(--grey-200);
+	font-size: 1.125rem;
 	line-height: 1;
+	color: var(--text);
 	position: absolute;
-	inset-inline-end: 1.25rem;
-	inset-block-start: 1.1rem;
+	inset-inline-end: 0;
+	inset-block-start: 0;
 
 	@media screen and (max-width: $tablet) {
-		display: block;
+		display: flex;
 	}
 }
 

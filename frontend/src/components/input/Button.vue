@@ -88,16 +88,16 @@ const showLoading = useDelayedLoading(() => props.loading)
 
 	// Custom styles
 	transition: all $transition;
-	border: 0;
-	text-transform: uppercase;
-	font-size: 0.85rem;
-	font-weight: bold;
+	border: 1px solid transparent;
+	font-size: .875rem;
+	font-weight: 600;
 	block-size: auto;
 	min-block-size: $button-height;
-	box-shadow: var(--shadow-sm);
-	line-height: 1;
-	padding-inline: .5rem;
-	gap: .25rem;
+	box-shadow: var(--shadow-xs);
+	// Wrapped labels need room between their lines.
+	line-height: 1.25;
+	padding: .25rem .875rem;
+	gap: .375rem;
 
 	// Default/Primary variant colors
 	background-color: var(--primary);
@@ -109,8 +109,8 @@ const showLoading = useDelayedLoading(() => props.loading)
 	}
 
 	&:hover {
-		box-shadow: var(--shadow-md);
-		background-color: var(--primary-dark, color-mix(in srgb, var(--primary) 85%, black));
+		box-shadow: var(--shadow-sm);
+		background-color: color-mix(in srgb, var(--primary) 86%, black);
 	}
 
 	&:focus,
@@ -144,23 +144,27 @@ const showLoading = useDelayedLoading(() => props.loading)
 		color: var(--button-text-color);
 
 		&:hover {
-			background-color: var(--primary-dark, color-mix(in srgb, var(--primary) 85%, black));
+			background-color: color-mix(in srgb, var(--primary) 86%, black);
 		}
 	}
 
 	// Secondary/Outlined variant
 	&.is-outlined {
 		background-color: var(--scheme-main);
-		color: var(--grey-900);
+		border-color: var(--grey-300);
+		color: var(--grey-800);
 
 		&:hover {
-			color: var(--grey-600);
+			background-color: var(--grey-100);
+			border-color: var(--grey-400);
+			color: var(--grey-900);
 		}
 	}
 
 	// Tertiary/Text variant
 	&.is-text {
 		background-color: transparent;
+		border-color: transparent;
 		color: var(--text);
 		box-shadow: none;
 

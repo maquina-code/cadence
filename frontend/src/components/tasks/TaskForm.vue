@@ -68,17 +68,13 @@ async function createTask() {
 
 <style scoped lang="scss">
 .add-new-task {
-	padding: 1rem .7rem .4rem;
+	padding: .75rem 1rem;
 	display: flex;
 	max-inline-size: 450px;
 
 	.input {
-		margin-inline-end: .7rem;
-		font-size: .8rem;
-	}
-
-	.button {
-		font-size: .68rem;
+		margin-inline-end: .5rem;
+		font-size: .875rem;
 	}
 }
 </style>

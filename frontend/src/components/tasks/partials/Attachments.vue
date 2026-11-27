@@ -208,7 +208,7 @@
 			<template #text>
 				<p v-if="attachmentToDelete">
 					{{ $t('task.attachment.deleteText1', {filename: attachmentToDelete.file?.name}) }}<br>
-					<strong class="has-text-white">{{ $t('misc.cannotBeUndone') }}</strong>
+					<strong>{{ $t('misc.cannotBeUndone') }}</strong>
 				</p>
 			</template>
 		</Modal>

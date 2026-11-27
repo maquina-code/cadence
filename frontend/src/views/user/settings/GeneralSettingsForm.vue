@@ -300,7 +300,6 @@
 				v-if="isDirty"
 				v-cy="'saveGeneralSettings'"
 				:loading="saving"
-				class="is-fullwidth"
 				@click="updateSettings()"
 			>
 				{{ $t('misc.save') }}
@@ -558,11 +557,32 @@ defineExpose({
 .field-group {
 	display: grid;
 	grid-template-columns: 1fr;
+
+	// Explains the field right above it, so it sits closer to that field than to the next.
+	> .help {
+		margin-block: -.375rem .875rem;
+		color: var(--text-muted);
+	}
 }
 
+// Floats over the form's end while there is something to save.
 .sticky-save {
 	position: sticky;
 	inset-block-end: 0;
-	padding: .25rem 1rem 1rem;
+	display: flex;
+	// Lines up with the fields' labels, and stays clear of the shortcuts button in the window corner.
+	padding: .5rem 1.5rem 1rem;
+	// The empty part of the strip must not swallow clicks meant for the form.
+	pointer-events: none;
+
+	:deep(.button) {
+		min-inline-size: 9rem;
+		box-shadow: var(--shadow-md);
+		pointer-events: auto;
+
+		@media screen and (max-width: $tablet) {
+			inline-size: 100%;
+		}
+	}
 }
 </style>

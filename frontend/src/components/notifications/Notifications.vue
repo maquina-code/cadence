@@ -52,8 +52,11 @@
 					v-for="n in notifications"
 					:key="n.id"
 					class="single-notification"
-					:class="{'is-clickable': n.route}"
+					:class="{'is-clickable': n.route, 'is-unread': !n.read}"
+					:role="n.route ? 'link' : undefined"
+					:tabindex="n.route ? 0 : undefined"
 					@click="to(n)"
+					@keydown.enter.self="to(n)"
 				>
 					<div
 						class="read-indicator"
@@ -65,8 +68,15 @@
 						v-if="n.doer"
 						:user="n.doer"
 						:show-username="false"
-						:avatar-size="16"
+						:avatar-size="32"
 					/>
+					<span
+						v-else
+						class="notification-icon"
+						aria-hidden="true"
+					>
+						<Icon icon="bell" />
+					</span>
 					<div class="detail">
 						<div>
 							<span
@@ -88,7 +98,7 @@
 				<XButton
 					v-if="inbox.hasNextPage.value"
 					variant="tertiary"
-					class="mbs-2 is-fullwidth"
+					class="notifications-action"
 					:loading="inbox.isFetchingNextPage.value"
 					@click="inbox.fetchNextPage()"
 				>
@@ -97,7 +107,7 @@
 				<XButton
 					v-if="notifications.length > 0 && unreadNotifications > 0"
 					variant="tertiary"
-					class="mbs-2 is-fullwidth"
+					class="notifications-action"
 					@click="markAllRead"
 				>
 					{{ $t('notification.markAllRead') }}
@@ -106,6 +116,12 @@
 					v-if="notifications.length === 0"
 					class="nothing"
 				>
+					<span
+						class="notification-icon"
+						aria-hidden="true"
+					>
+						<Icon icon="bell" />
+					</span>
 					{{ $t('notification.none') }}<br>
 					<span class="explainer">
 						{{ $t('notification.explainer') }}
@@ -213,121 +229,171 @@ function clearAll() { clearMutation.mutate() }
 		border-radius: 100%;
 		border: 2px solid var(--white);
 	}
+}
 
-	.notifications-list {
-		position: absolute;
-		inset-inline-end: 1rem;
-		inset-block-start: calc(100% + 1rem);
-		max-block-size: 400px;
-		overflow-y: auto;
+.notifications-list {
+	position: absolute;
+	inset-inline-end: 1rem;
+	inset-block-start: calc(100% + .5rem);
+	inline-size: 24rem;
+	max-inline-size: calc(100vw - 2rem);
+	max-block-size: min(32rem, calc(100dvh - #{$navbar-height} - 1.5rem));
+	overflow-y: auto;
 
-		background: var(--white);
-		inline-size: 350px;
-		max-inline-size: calc(100vw - 2rem);
-		padding: .75rem .25rem;
+	background: var(--white);
+	border: 1px solid var(--card-border-color);
+	border-radius: $radius-large;
+	box-shadow: var(--shadow-lg);
+	font-size: .875rem;
+	color: var(--text);
+}
+
+// Stays in view while the list scrolls under it.
+.head {
+	position: sticky;
+	inset-block-start: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: .625rem .625rem .625rem 1rem;
+	border-block-end: 1px solid var(--card-border-color);
+	background: var(--white);
+	font-family: $vikunja-font;
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--text-strong);
+
+	.actions {
+		display: flex;
+		align-items: center;
+		gap: .125rem;
+	}
+
+	.action-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		inline-size: 2rem;
+		block-size: 2rem;
 		border-radius: $radius;
-		box-shadow: var(--shadow-sm);
-		font-size: .85rem;
+		font-size: .875rem;
+		color: var(--grey-500);
+		transition: background-color $transition, color $transition;
 
-		@media screen and (max-width: $tablet) {
-			max-block-size: calc(100vh - 1rem - #{$navbar-height});
+		&:hover,
+		&:focus-visible {
+			background: var(--grey-100);
+			color: var(--text-strong);
 		}
+	}
+}
 
-		.head {
-			font-family: $vikunja-font;
-			font-size: 1rem;
-			padding: .5rem;
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
+.single-notification {
+	display: flex;
+	align-items: flex-start;
+	gap: .625rem;
+	padding: .75rem 1rem .75rem .5rem;
+	transition: background-color $transition;
 
-			.actions {
-				display: flex;
-				align-items: center;
-				gap: .5rem;
-			}
+	& + & {
+		border-block-start: 1px solid var(--grey-100);
+	}
 
-			.action-link {
-				color: var(--grey-500);
-				transition: color $transition;
+	&.is-clickable {
+		cursor: pointer;
+	}
 
-				&:hover,
-				&:focus {
-					color: var(--primary);
-				}
-			}
+	&:hover {
+		background: var(--grey-100);
+	}
+
+	// A tint as well as the dot: the dot alone is easy to miss in a long list.
+	&.is-unread {
+		background: hsla(var(--primary-hsl), .06);
+
+		&:hover {
+			background: hsla(var(--primary-hsl), .11);
 		}
+	}
 
-		.single-notification {
-			display: flex;
-			align-items: center;
-			padding: 0.25rem 0;
+	.read-indicator {
+		flex: none;
+		inline-size: .5rem;
+		block-size: .5rem;
+		// Centers the dot on the 2rem avatar next to it.
+		margin-block-start: .75rem;
+		border-radius: 100%;
+		background: var(--primary);
 
-			transition: background-color $transition;
-
-			&.is-clickable {
-				cursor: pointer;
-			}
-
-			&:hover {
-				background: var(--grey-100);
-				border-radius: $radius;
-			}
-
-			.read-indicator {
-				inline-size: .35rem;
-				block-size: .35rem;
-				background: var(--primary);
-				border-radius: 100%;
-				margin: 0 .5rem;
-				flex-shrink: 0;
-
-				&.read {
-					background: transparent;
-				}
-			}
-
-			.user {
-				display: inline-flex;
-				align-items: center;
-				inline-size: auto;
-				margin: 0 .5rem;
-
-				span {
-					font-family: $family-sans-serif;
-				}
-
-				.avatar {
-					block-size: 16px;
-				}
-
-				img {
-					margin-inline-end: 0;
-				}
-			}
-
-			.created {
-				color: var(--grey-400);
-			}
-
-			&:last-child {
-				margin-block-end: .25rem;
-			}
-
-			a {
-				color: var(--grey-800);
-			}
+		&.read {
+			background: transparent;
 		}
+	}
 
-		.nothing {
-			text-align: center;
-			padding: 1rem 0;
-			color: var(--grey-500);
+	.user {
+		flex: none;
+		inline-size: auto;
+		margin: 0;
 
-			.explainer {
-				font-size: .75rem;
-			}
+		:deep(.avatar-wrapper) {
+			margin-inline-end: 0;
 		}
+	}
+
+	.detail {
+		min-inline-size: 0;
+		line-height: 1.4;
+	}
+
+	.created {
+		display: block;
+		margin-block-start: .125rem;
+		font-size: .75rem;
+		color: var(--text-muted);
+	}
+
+	a {
+		color: var(--grey-800);
+	}
+}
+
+// Stands in for the avatar on notifications nobody triggered, like reminders.
+.notification-icon {
+	flex: none;
+	display: grid;
+	place-items: center;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border-radius: 100%;
+	background: var(--grey-200);
+	font-size: .875rem;
+	color: var(--grey-500);
+}
+
+.notifications-action {
+	display: flex;
+	inline-size: calc(100% - 1rem);
+	margin: .5rem .5rem 0;
+
+	&:last-child {
+		margin-block-end: .5rem;
+	}
+}
+
+.nothing {
+	padding: 2rem 1.5rem;
+	text-align: center;
+	color: var(--text-muted);
+
+	.notification-icon {
+		margin: 0 auto .75rem;
+	}
+
+	.explainer {
+		display: block;
+		margin-block-start: .375rem;
+		font-size: .8125rem;
 	}
 }
 </style>

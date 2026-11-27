@@ -797,9 +797,9 @@ onBeforeUnmount(() => {
 	// global Bulma .card styles are gone (ported into Card.vue, scoped),
 	// so this bare .card div needs its own card visuals
 	background-color: var(--white);
-	border-radius: $radius;
+	border-radius: $radius-large;
 	border: 1px solid var(--card-border-color);
-	box-shadow: var(--shadow-sm);
+	box-shadow: var(--shadow-lg);
 	color: var(--text);
 	overflow: hidden;
 	justify-content: flex-start !important;
@@ -818,7 +818,14 @@ onBeforeUnmount(() => {
 
 	.input {
 		border: 0;
-		font-size: 1.5rem;
+		block-size: 3.5rem;
+		padding-inline: 1.25rem;
+		font-size: 1.125rem;
+
+		// The dialog already frames the field.
+		&:focus {
+			box-shadow: none;
+		}
 
 		@media screen and (max-width: $tablet) {
 			padding-inline-end: .25rem;
@@ -875,9 +882,13 @@ onBeforeUnmount(() => {
 
 .result-title {
 	background: var(--grey-100);
-	padding: .5rem;
+	padding: .375rem 1.25rem;
 	display: block;
-	font-size: .75rem;
+	font-size: .6875rem;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--text-muted);
 }
 
 .result-item-button {
@@ -891,7 +902,7 @@ onBeforeUnmount(() => {
 	text-transform: none;
 	font-family: $family-sans-serif;
 	font-weight: normal;
-	padding: .5rem .75rem;
+	padding: .5rem 1.25rem;
 	border: none;
 	cursor: pointer;
 

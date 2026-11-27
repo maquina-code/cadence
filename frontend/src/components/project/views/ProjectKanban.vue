@@ -906,6 +906,9 @@ $crazy-height-calculation-tasks: '#{$crazy-height-calculation} - 1rem - 2.5rem -
 $filter-container-height: '1rem - #{$switch-view-height}';
 
 .kanban {
+	// A shade off the page so each column reads as a lane.
+	--bucket-background: color-mix(in srgb, var(--grey-200) 60%, var(--grey-100));
+
 	overflow-x: auto;
 	overflow-y: hidden;
 	block-size: calc(#{$crazy-height-calculation});
@@ -953,7 +956,7 @@ $filter-container-height: '1rem - #{$switch-view-height}';
 	}
 
 	.bucket {
-		border-radius: $radius;
+		border-radius: $radius-large;
 		position: relative;
 
 		margin: 0 $bucket-right-margin 0 0;
@@ -975,7 +978,7 @@ $filter-container-height: '1rem - #{$switch-view-height}';
 		}
 
 		.task-item {
-			background-color: var(--grey-100);
+			background-color: var(--bucket-background);
 			padding: .25rem .5rem;
 			position: relative;
 
@@ -1017,8 +1020,14 @@ $filter-container-height: '1rem - #{$switch-view-height}';
 			background: transparent;
 
 			.button {
-				background: var(--grey-100);
+				background: transparent;
+				border: 1px dashed var(--grey-400);
+				box-shadow: none;
 				inline-size: 100%;
+
+				&:hover {
+					background: var(--bucket-background);
+				}
 			}
 		}
 
@@ -1037,7 +1046,7 @@ $filter-container-height: '1rem - #{$switch-view-height}';
 	}
 
 	.bucket-header {
-		background-color: var(--grey-100);
+		background-color: var(--bucket-background);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
@@ -1076,15 +1085,17 @@ $filter-container-height: '1rem - #{$switch-view-height}';
 		z-index: 2;
 		block-size: min-content;
 		padding: .5rem;
-		background-color: var(--grey-100);
-		border-end-start-radius: $radius;
-		border-end-end-radius: $radius;
+		background-color: var(--bucket-background);
+		border-end-start-radius: $radius-large;
+		border-end-end-radius: $radius-large;
 		transform: none;
 		// At fractional device pixel ratios the scroll clip ends below the sticky footer, showing a sliver of tasks
-		box-shadow: 0 1px 0 var(--grey-100);
+		box-shadow: 0 1px 0 var(--bucket-background);
 
 		.button {
 			background-color: transparent;
+			border-color: transparent;
+			box-shadow: none;
 
 			&:hover {
 				background-color: var(--white);

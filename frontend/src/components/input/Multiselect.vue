@@ -725,6 +725,10 @@ function focus() {
 		background: transparent;
 		block-size: auto;
 
+		&:focus {
+			box-shadow: none;
+		}
+
 		&::placeholder {
 			font-style: normal !important;
 		}
@@ -741,6 +745,7 @@ function focus() {
 	&:focus-within {
 		border-color: var(--primary) !important;
 		background: var(--white) !important;
+		box-shadow: 0 0 0 3px hsla(var(--primary-hsl), .16);
 	}
 
 	// doesn't seem to be used. maybe inside the slot?

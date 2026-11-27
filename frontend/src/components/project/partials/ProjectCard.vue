@@ -95,9 +95,10 @@ const textOnlyDescription = computed(() => htmlToPreviewText(props.project.descr
 	--project-card-padding: 1rem;
 	background: var(--white);
 	padding: var(--project-card-padding);
-	border-radius: $radius;
-	box-shadow: var(--shadow-sm);
-	transition: box-shadow $transition;
+	border: 1px solid var(--card-border-color);
+	border-radius: $radius-large;
+	box-shadow: var(--shadow-xs);
+	transition: box-shadow $transition, transform $transition;
 	position: relative;
 
 	display: flex;
@@ -106,6 +107,13 @@ const textOnlyDescription = computed(() => htmlToPreviewText(props.project.descr
 
 	&:hover {
 		box-shadow: var(--shadow-md);
+		transform: translateY(-2px);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		&:hover {
+			transform: none;
+		}
 	}
 
 	&:active,
@@ -148,10 +156,11 @@ const textOnlyDescription = computed(() => htmlToPreviewText(props.project.descr
 .project-title {
 	align-self: flex-end;
 	font-family: $vikunja-font;
-	font-weight: 400;
-	font-size: 1.5rem;
-	line-height: var(--title-line-height);
-	color: var(--text);
+	font-weight: 600;
+	font-size: 1.1875rem;
+	letter-spacing: -.01em;
+	line-height: 1.25;
+	color: var(--text-strong);
 	inline-size: 100%;
 	margin-block-end: 0;
 	max-block-size: calc(100% - (var(--project-card-padding) + 1rem)); // padding & height of the "is archived" badge

@@ -75,9 +75,24 @@ function close() {
 	padding: .75rem;
 }
 
+.keyboard-shortcuts h3 {
+	margin-block: 1.75rem .75rem;
+	font-size: .75rem;
+	font-weight: 700 !important;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.keyboard-shortcuts h3:first-child {
+	margin-block-start: 0;
+}
+
 .shortcut-list {
 	display: grid;
 	grid-template-columns: 2fr 1fr;
+	align-items: center;
+	font-size: .9375rem;
 }
 
 .shortcut-title {

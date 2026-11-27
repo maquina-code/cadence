@@ -6,7 +6,10 @@
 		:view-id
 	>
 		<template #default>
-			<Card :has-content="false">
+			<Card
+				:has-content="false"
+				class="gantt-options-card"
+			>
 				<div class="gantt-options">
 					<FormField
 						id="range"
@@ -163,15 +166,30 @@ const dateRange = computed({
 	z-index: 0;
 }
 
+.gantt-options-card :deep(.card-content) {
+	padding: 1rem 1.25rem;
+}
+
+// One toolbar row: the range on the left, its switches right beside it.
 .gantt-options {
 	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin-block-end: 1rem;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: .5rem 1.5rem;
 
 	@media screen and (max-width: $tablet) {
 		flex-direction: column;
+		align-items: stretch;
 	}
+
+	// Centers the checkboxes on the input, not on the label above it.
+	:deep(.fancy-checkbox.is-block) {
+		margin: 0 0 .5rem;
+	}
+}
+
+.gantt-chart-container :deep(.add-new-task) {
+	border-block-start: 1px solid var(--card-border-color);
 }
 
 :global(.link-share-view:not(.has-background)) .gantt-options {
@@ -184,33 +202,19 @@ const dateRange = computed({
 }
 
 .field {
+	flex: 0 1 20rem;
 	margin-block-end: 0;
-	inline-size: 33%;
-
-	&:not(:last-child) {
-		padding-inline-end: .5rem;
-	}
 
 	@media screen and (max-width: $tablet) {
-		inline-size: 100%;
-		max-inline-size: 100%;
-		margin-block-start: .5rem;
-		padding-inline-end: 0 !important;
+		flex-basis: auto;
 	}
 
-	&, .input {
-		font-size: .8rem;
-	}
+	:deep(.label) {
+		font-size: .8125rem;
 
-	.select,
-	.select select {
-		block-size: auto;
-		inline-size: 100%;
-		font-size: .8rem;
-	}
-
-	.label {
-		font-size: .9rem;
+		&:not(:last-child) {
+			margin-block-end: .25rem;
+		}
 	}
 }
 </style>

@@ -149,11 +149,10 @@ async function deleteToken(token: ApiToken) {
 </script>
 
 <template>
-	<div
-		class="content loader-container"
-		:class="{'is-loading': isPlaceholderData}"
+	<Card
+		:title="$t('user.settings.bots.title')"
+		:loading="isPlaceholderData"
 	>
-		<h2>{{ $t('user.settings.bots.title') }}</h2>
 		<p>{{ $t('user.settings.bots.description') }}</p>
 
 		<div
@@ -354,15 +353,15 @@ async function deleteToken(token: ApiToken) {
 				</p>
 			</template>
 		</Modal>
-	</div>
+	</Card>
 </template>
 
 <style lang="scss" scoped>
 .bot-card {
 	padding: 1rem;
 	margin-block-start: 1rem;
-	border: 1px solid var(--grey-200);
-	border-radius: 4px;
+	border: 1px solid var(--card-border-color);
+	border-radius: $radius;
 }
 
 .bot-header {
@@ -402,7 +401,12 @@ async function deleteToken(token: ApiToken) {
 .create-form {
 	display: flex;
 	flex-direction: column;
+	align-items: flex-start;
 	gap: .5rem;
 	margin-block-end: 1rem;
+
+	> .field {
+		align-self: stretch;
+	}
 }
 </style>

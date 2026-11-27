@@ -3,8 +3,12 @@
 		<Message v-if="loading">
 			{{ $t('sharing.authenticating') }}
 		</Message>
-		<Card v-if="authenticateWithPassword">
-			<p class="pbe-2">
+		<Card
+			v-if="authenticateWithPassword"
+			:shadow="false"
+			class="share-auth"
+		>
+			<p class="share-auth-lead">
 				{{ $t('sharing.passwordRequired') }}
 			</p>
 			<FormField
@@ -20,6 +24,7 @@
 
 			<XButton
 				:loading="loading"
+				class="is-fullwidth"
 				@click="authenticate()"
 			>
 				{{ $t('user.auth.login') }}
@@ -183,3 +188,22 @@ const {
 	authenticate,
 } = useAuth()
 </script>
+
+<style lang="scss" scoped>
+// The sign-in panel already frames the form.
+.share-auth {
+	margin: 0;
+	border: none;
+	background: transparent;
+
+	:deep(.card-content) {
+		padding: 0;
+	}
+}
+
+.share-auth-lead {
+	margin-block-end: 1.5rem;
+	font-size: 1.0625rem;
+	color: var(--text-muted);
+}
+</style>

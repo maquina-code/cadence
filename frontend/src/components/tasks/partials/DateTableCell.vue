@@ -1,5 +1,8 @@
 <template>
-	<td v-tooltip="!dateIsValid(date) ? '' : formatDateLong(date)">
+	<td
+		v-tooltip="!dateIsValid(date) ? '' : formatDateLong(date)"
+		:class="{'is-empty': !dateIsValid(date)}"
+	>
 		<time :datetime="date ? formatISO(date) : undefined">
 			{{ !dateIsValid(date) ? '-' : formatDisplayDate(date) }}
 		</time>
@@ -15,3 +18,9 @@ withDefaults(defineProps<{
 	date: '',
 })
 </script>
+
+<style scoped>
+.is-empty {
+	color: var(--grey-400);
+}
+</style>

@@ -6,11 +6,10 @@
 		<Card
 			class="has-no-shadow"
 			:title="$t('about.title')"
-			:padding="false"
 			:show-close="true"
 			@close="goBack()"
 		>
-			<div class="p-4">
+			<div>
 				<p v-if="versionsEqual">
 					{{ $t('about.version', {version: apiVersion}) }}
 				</p>

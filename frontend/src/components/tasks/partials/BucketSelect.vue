@@ -131,18 +131,28 @@ async function changeBucket(bucket: IBucket) {
 </script>
 
 <style lang="scss" scoped>
+// The bucket is the task's status, so it gets a badge instead of one more breadcrumb link.
 .bucket-name {
+	display: inline-flex;
+	align-items: center;
+	padding: .1875rem .625rem;
+	border-radius: 9999px;
+	background: var(--grey-200);
+	font-size: .8125rem;
+	font-weight: 600;
 	color: var(--grey-800);
+	transition: background-color $transition, color $transition;
+}
 
-	&:hover {
-		color: var(--primary);
-	}
+button.bucket-name:hover {
+	background: var(--nav-active-background);
+	color: var(--nav-active-color);
 }
 
 .change-indicator {
 	font-size: .75em;
-	margin-inline-start: .25rem;
-	color: var(--grey-400);
+	margin-inline-start: .375rem;
+	color: var(--grey-500);
 }
 
 :deep(.dropdown) {

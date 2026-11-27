@@ -35,16 +35,19 @@
 
 			<XButton
 				:loading="loading"
-				class="is-fullwidth mbs-4"
+				class="mbs-4"
 				@click="cancelDeletion()"
 			>
 				{{ $t('user.deletion.scheduledCancelConfirm') }}
 			</XButton>
 		</template>
 		<template v-else>
-			<p>
+			<Message
+				variant="warning"
+				class="mbe-4"
+			>
 				{{ $t('user.deletion.text1') }}
-			</p>
+			</Message>
 			<form
 				v-if="isLocalUser"
 				@submit.prevent="deleteAccount()"
@@ -70,7 +73,7 @@
 
 			<XButton
 				:loading="loading"
-				class="is-fullwidth mbs-4 is-danger"
+				class="mbs-4 is-danger"
 				@click="deleteAccount()"
 			>
 				{{ $t('user.deletion.confirm') }}
@@ -91,6 +94,7 @@ import {useAuthStore} from '@/stores/auth'
 import {useConfigStore} from '@/stores/config'
 import {AUTH_TYPES} from '@/constants/auth'
 import FormField from '@/components/input/FormField.vue'
+import Message from '@/components/misc/Message.vue'
 
 defineOptions({name: 'UserSettingsDeletion'})
 

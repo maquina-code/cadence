@@ -96,7 +96,7 @@
 					:padding="false"
 					:has-content="false"
 				>
-					<div class="has-horizontal-overflow">
+					<div class="has-horizontal-overflow table-scroller">
 						<table class="table has-actions is-hoverable is-fullwidth mbe-0">
 							<thead>
 								<tr>
@@ -243,7 +243,10 @@
 									v-for="t in tasks"
 									:key="t.id"
 								>
-									<td v-if="activeColumns.index">
+									<td
+										v-if="activeColumns.index"
+										class="table-cell-id"
+									>
 										<RouterLink :to="taskDetailRoutes[t.id]">
 											{{ getTaskIdentifier(t) }}
 										</RouterLink>
@@ -262,7 +265,10 @@
 											{{ projectList.projects[t.project_id].title }}
 										</RouterLink>
 									</td>
-									<td v-if="activeColumns.title">
+									<td
+										v-if="activeColumns.title"
+										class="table-cell-title"
+									>
 										<TaskGlanceTooltip :task="t">
 											<RouterLink :to="taskDetailRoutes[t.id]">
 												{{ t.title }}
@@ -472,13 +478,58 @@ const taskDetailRoutes = computed(() => Object.fromEntries(
 </script>
 
 <style lang="scss" scoped>
+// Keeps the header row's square corners inside the card's rounded ones.
+.table-scroller {
+	border-start-start-radius: $radius-large;
+	border-start-end-radius: $radius-large;
+}
+
 .table {
 	background: transparent;
 	overflow-x: auto;
 	overflow-y: hidden;
+	// The card already frames the table.
+	border-block-start: 0;
+	border-radius: 0;
+	font-size: .9375rem;
 
 	th {
 		white-space: nowrap;
+
+		button {
+			margin-inline-start: .25rem;
+		}
+
+		&[aria-sort='ascending'],
+		&[aria-sort='descending'] {
+			color: var(--text-strong);
+		}
+	}
+
+	// A column of blue links is hard to scan; the title carries the weight instead.
+	td a {
+		color: var(--text-strong);
+		transition: color $transition;
+
+		&:hover {
+			color: var(--primary);
+		}
+	}
+
+	.table-cell-id a {
+		font-size: .8125rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--text-muted);
+	}
+
+	// On a phone the table scrolls sideways; without a floor the title wraps to a word per line.
+	.table-cell-title {
+		min-inline-size: 14rem;
+
+		a {
+			font-weight: 500;
+		}
 	}
 
 	.user {
@@ -488,16 +539,22 @@ const taskDetailRoutes = computed(() => Object.fromEntries(
 
 .table-view__add-task {
 	padding: 1rem;
+	border-block-start: 1px solid var(--card-border-color);
 }
 
-.columns-filter {
+// The doubled class outranks Card's own shadow.
+.card.columns-filter {
 	margin: 0;
+	box-shadow: var(--shadow-md);
+
+	:deep(.card-content) {
+		padding: .75rem 1rem;
+	}
 
 	:deep(.card-content .content) {
 		display: flex;
 		flex-direction: column;
 	}
-
 }
 
 .link-share-view .card {

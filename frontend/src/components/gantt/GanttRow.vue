@@ -30,11 +30,16 @@ const onSelect = () => emit('select', props.id)
 </script>
 
 <style scoped>
-.bg-row {
-	background: hsla(var(--white-h), var(--white-s), var(--white-l), .15); 
+/* A hairline instead of zebra stripes: the weekend columns already shade the grid.
+   An inset shadow, because a border would add a pixel to the fixed row height. */
+.bg-row,
+.bg-row-alt {
+	box-shadow: inset 0 -1px 0 var(--grey-100);
+	transition: background-color 150ms ease;
 }
 
-.bg-row-alt {
-	background: hsla(var(--grey-100-hsl), .5); 
+.bg-row:hover,
+.bg-row-alt:hover {
+	background: hsla(var(--primary-hsl), .05);
 }
 </style>

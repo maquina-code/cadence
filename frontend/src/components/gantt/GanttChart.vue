@@ -832,6 +832,9 @@ onUnmounted(() => {
 .gantt-container {
 	overflow-x: auto;
 	min-inline-size: 100%;
+	// Keeps the header's square corners inside the card's rounded ones.
+	border-start-start-radius: $radius-large;
+	border-start-end-radius: $radius-large;
 }
 
 .gantt-chart-wrapper {

@@ -57,10 +57,10 @@
 				v-if="!bar.meta?.isParent"
 				v-tooltip="getBarTooltip(bar)"
 				:x="getBarX(bar)"
-				:y="4"
+				:y="6"
 				:width="getBarWidth(bar)"
-				:height="32"
-				:rx="4"
+				:height="28"
+				:rx="6"
 				:fill="getBarFillAttr(bar)"
 				:opacity="bar.meta?.isDone ? 0.5 : 1"
 				:stroke="getBarStroke(bar)"
@@ -85,10 +85,10 @@
 			>
 				<rect
 					:x="getBarX(bar)"
-					:y="4"
+					:y="6"
 					:width="getBarWidth(bar)"
-					:height="32"
-					:rx="4"
+					:height="28"
+					:rx="6"
 					:fill="getBarFillAttr(bar)"
 					:opacity="bar.meta?.isDone ? 0.5 : 1"
 					:stroke="getBarStroke(bar)"
@@ -117,9 +117,9 @@
 			<rect
 				v-if="bar.meta?.dateType !== 'endOnly'"
 				:x="getBarX(bar) - RESIZE_HANDLE_OFFSET"
-				:y="4"
+				:y="6"
 				:width="6"
-				:height="32"
+				:height="28"
 				:rx="3"
 				fill="var(--white)"
 				stroke="var(--primary)"
@@ -134,9 +134,9 @@
 			<rect
 				v-if="bar.meta?.dateType !== 'startOnly'"
 				:x="getBarX(bar) + getBarWidth(bar) - RESIZE_HANDLE_OFFSET"
-				:y="4"
+				:y="6"
 				:width="6"
-				:height="32"
+				:height="28"
 				:rx="3"
 				fill="var(--white)"
 				stroke="var(--primary)"
@@ -152,10 +152,10 @@
 				<clipPath :id="`clip-${bar.id}`">
 					<rect
 						:x="getBarX(bar) + 2"
-						:y="4"
-						:width="getBarWidth(bar) - 4"
-						:height="32"
-						:rx="4"
+						:y="6"
+						:width="Math.max(0, getBarWidth(bar) - 4)"
+						:height="28"
+						:rx="6"
 					/>
 				</clipPath>
 			</defs>
@@ -466,9 +466,10 @@ function startResize(bar: GanttBarModel, edge: 'start' | 'end', event: PointerEv
 	.gantt-bar {
 		cursor: grab;
 		pointer-events: all;
+		transition: opacity $transition;
 
 		&:hover {
-			opacity: 0.8;
+			opacity: 0.88;
 		}
 
 		&:active {
@@ -500,7 +501,8 @@ function startResize(bar: GanttBarModel, edge: 'start' | 'end', event: PointerEv
 }
 
 .gantt-bar-text {
-	font-size: .85rem;
+	font-size: .8125rem;
+	font-weight: 600;
 	pointer-events: none;
 	user-select: none;
 }
@@ -536,9 +538,10 @@ function startResize(bar: GanttBarModel, edge: 'start' | 'end', event: PointerEv
 :deep(g[role="slider"]:focus) {
 	outline: none; // Remove default browser outline
 	
+	// Not --primary: most bars are that color, which would hide the ring.
 	.gantt-bar {
-		stroke: var(--primary) !important;
-		stroke-width: 3 !important;
+		stroke: var(--grey-900) !important;
+		stroke-width: 2 !important;
 	}
 }
 </style>

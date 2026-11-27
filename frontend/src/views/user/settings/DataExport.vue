@@ -47,7 +47,7 @@
 
 		<XButton
 			:loading="requestMutation.isPending.value"
-			class="is-fullwidth mbs-4"
+			class="mbs-4"
 			@click="requestDataExport()"
 		>
 			{{ $t('user.export.request') }}

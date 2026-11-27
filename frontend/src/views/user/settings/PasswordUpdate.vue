@@ -30,7 +30,7 @@
 		<XButton
 			:loading="passwordUpdateMutation.isPending.value"
 			:disabled="!isValid"
-			class="is-fullwidth mbs-4"
+			class="mbs-4"
 			@click="updatePassword"
 		>
 			{{ $t('misc.save') }}
