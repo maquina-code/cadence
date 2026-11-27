@@ -1,0 +1,411 @@
+// The blue "stage" of the login screen, reused for the hero, the integrations and the closing call.
+// It keeps its own palette in both themes, like the login does.
+.stage-bg {
+	--stage-from: hsl(219, 92%, 47%);
+	--stage-via: hsl(226, 84%, 36%);
+	--stage-to: hsl(236, 70%, 20%);
+	--stage-ink: #ffffff;
+	--stage-muted: hsla(0, 0%, 100%, .82);
+	--stage-accent: hsl(40, 100%, 60%);
+	--stage-accent-ink: hsl(232, 70%, 18%);
+	--lp-link: #ffffff;
+
+	position: relative;
+	isolation: isolate;
+	overflow: clip;
+	color: var(--stage-ink);
+	background:
+		radial-gradient(44rem 30rem at 100% 0%, hsla(200, 100%, 60%, .38), transparent 70%),
+		linear-gradient(160deg, var(--stage-from), var(--stage-via) 48%, var(--stage-to));
+
+	// A faint dot grid gives the gradient some texture without competing with the content.
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-image: radial-gradient(hsla(0, 0%, 100%, .13) 1px, transparent 1.5px);
+		background-size: 1.5rem 1.5rem;
+		mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000000 15%, transparent 75%);
+		pointer-events: none;
+	}
+
+	h1,
+	h2,
+	h3 {
+		color: var(--stage-ink);
+	}
+
+	.section-lead {
+		color: var(--stage-muted);
+	}
+
+	.eyebrow {
+		color: var(--stage-ink);
+	}
+
+	:focus-visible {
+		outline-color: #ffffff;
+	}
+}
+
+.dark .stage-bg {
+	--stage-from: hsl(221, 88%, 40%);
+	--stage-via: hsl(228, 78%, 28%);
+	--stage-to: hsl(238, 68%, 14%);
+}
+
+.glass {
+	border: 1px solid hsla(0, 0%, 100%, .16);
+	border-radius: var(--lp-radius-xl);
+	background: hsla(232, 80%, 14%, .34);
+	box-shadow: 0 2rem 4rem -1.5rem hsla(236, 80%, 10%, .6);
+	backdrop-filter: blur(6px);
+}
+
+// The week roll from the login stage, with titled tasks. Two copies of the roll are stacked: the
+// "played" copy is uncovered by the playhead, so each bar turns white and gets its check as it passes.
+.week {
+	--week-days: 7;
+	--week-bar: 1.75rem;
+	--week-ruler: 1.75rem;
+	--week-loop: calc(var(--lp-beat) * 8);
+
+	container-type: inline-size;
+	direction: ltr;
+	padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.week__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .5rem 1rem;
+	margin-block-end: 1rem;
+}
+
+.week__today {
+	display: flex;
+	align-items: center;
+	gap: .625rem;
+	color: hsla(0, 0%, 100%, .88);
+	font-size: .75rem;
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+}
+
+.week__pulse {
+	position: relative;
+	flex: none;
+	inline-size: .5rem;
+	block-size: .5rem;
+	border-radius: 50%;
+	background: var(--stage-accent);
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: var(--stage-accent);
+		animation: lp-pulse var(--lp-beat) ease-out infinite;
+	}
+}
+
+.week__project {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	color: hsla(0, 0%, 100%, .8);
+	font-size: .75rem;
+	font-weight: 600;
+
+	.avatar-stack {
+		margin-inline-start: .25rem;
+	}
+}
+
+.week__timeline {
+	position: relative;
+}
+
+.week__layer.is-played {
+	position: absolute;
+	inset: 0;
+	animation: week-reveal var(--week-loop) linear infinite;
+}
+
+.week__days {
+	display: grid;
+	grid-template-columns: repeat(var(--week-days), 1fr);
+	block-size: var(--week-ruler);
+}
+
+.week__day {
+	overflow: hidden;
+	padding-inline-start: .5rem;
+	color: hsla(0, 0%, 100%, .55);
+	font-size: .6875rem;
+	font-weight: 700;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	white-space: nowrap;
+
+	.is-played & {
+		color: var(--stage-ink);
+	}
+}
+
+.week__tracks {
+	display: grid;
+	gap: .5rem;
+	padding-block: .625rem 0;
+	border-block-start: 1px solid hsla(0, 0%, 100%, .12);
+	background: repeating-linear-gradient(
+		to right,
+		hsla(0, 0%, 100%, .12) 0 1px,
+		transparent 1px calc(100% / var(--week-days))
+	);
+
+	.is-played & {
+		border-block-start-color: transparent;
+		background: none;
+	}
+}
+
+.week__track {
+	position: relative;
+	block-size: var(--week-bar);
+}
+
+.week__bar {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: calc(var(--start) / var(--week-days) * 100%);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .375rem;
+	inline-size: calc(var(--length) / var(--week-days) * 100%);
+	padding-inline: .625rem .3rem;
+	border-radius: calc(var(--week-bar) * .32);
+	background: hsla(0, 0%, 100%, .12);
+	box-shadow: inset 0 0 0 1px hsla(0, 0%, 100%, .2);
+	color: hsla(0, 0%, 100%, .78);
+	font-size: .75rem;
+	font-weight: 600;
+	white-space: nowrap;
+
+	.is-played & {
+		background: var(--stage-ink);
+		box-shadow: 0 .5rem 1.25rem -.5rem hsla(236, 80%, 10%, .55);
+		color: hsl(226, 70%, 26%);
+	}
+
+	.is-played &.is-accent {
+		background: var(--stage-accent);
+		color: var(--stage-accent-ink);
+	}
+}
+
+.week__title {
+	overflow: hidden;
+	min-inline-size: 0;
+	text-overflow: ellipsis;
+}
+
+// Narrow rolls show the skeleton line of the login instead of text that would not fit.
+.week__line {
+	display: none;
+	flex: 0 1 55%;
+	min-inline-size: 0;
+	block-size: .375rem;
+	border-radius: 1rem;
+	background: hsla(0, 0%, 100%, .34);
+
+	.is-played & {
+		background: hsla(222, 80%, 30%, .26);
+	}
+}
+
+.week__check {
+	display: grid;
+	flex: none;
+	place-items: center;
+	inline-size: calc(var(--week-bar) * .62);
+	block-size: calc(var(--week-bar) * .62);
+	border: 1.5px solid hsla(0, 0%, 100%, .5);
+	border-radius: 50%;
+
+	svg {
+		inline-size: 100%;
+		block-size: 100%;
+		fill: none;
+		stroke: transparent;
+		stroke-width: 2;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.is-played & {
+		border-color: transparent;
+		background: var(--stage-from);
+
+		svg {
+			stroke: var(--stage-ink);
+		}
+	}
+
+	.is-played .is-accent & {
+		background: var(--stage-accent-ink);
+	}
+}
+
+// Narrow rolls keep three tracks, like the login screen on a phone.
+@container (max-width: 30rem) {
+	.week__title {
+		display: none;
+	}
+
+	.week__line {
+		display: block;
+	}
+
+	.week__track:nth-child(n + 4) {
+		display: none;
+	}
+}
+
+// The ribbon under the closing call: no header, no titles, just the rhythm.
+.week--ribbon {
+	padding: 0;
+
+	.week__title {
+		display: none;
+	}
+
+	.week__line {
+		display: block;
+	}
+
+	.week__track:nth-child(n + 4) {
+		display: none;
+	}
+}
+
+.week__playhead {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	animation: week-playhead var(--week-loop) linear infinite;
+
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		background: var(--stage-accent);
+	}
+
+	// The needle starts below the day ruler so it never crosses the labels.
+	&::before {
+		inset-block: var(--week-ruler) 0;
+		inset-inline-start: -1px;
+		inline-size: 2px;
+		box-shadow: 0 0 .75rem hsla(40, 100%, 60%, .8);
+	}
+
+	&::after {
+		inset-block-start: max(0rem, calc(var(--week-ruler) - .3125rem));
+		inset-inline-start: -.3125rem;
+		inline-size: .625rem;
+		block-size: .625rem;
+		border-radius: 50%;
+	}
+}
+
+// Bar positions, in days from today. Kept here instead of in style attributes so the page works under a
+// strict Content Security Policy.
+$week-bars: (
+	'a1': (.1, 1.8),
+	'a2': (2.2, 1.6),
+	'a3': (4.2, 2.6),
+	'b1': (.6, 2.6),
+	'b2': (3.6, 1.8),
+	'b3': (5.8, 1.05),
+	'c1': (.1, 1.2),
+	'c2': (1.6, 2.7),
+	'c3': (4.7, 1.8),
+	'd1': (1, 1.8),
+	'd2': (3.1, 2.3),
+	'd3': (5.8, 1.05),
+	'e1': (.1, 2.5),
+	'e2': (2.9, 1.4),
+	'e3': (4.6, 2.2),
+);
+
+@each $name, $position in $week-bars {
+	.week__bar--#{$name} {
+		--start: #{nth($position, 1)};
+		--length: #{nth($position, 2)};
+	}
+}
+
+@keyframes week-reveal {
+	0% {
+		clip-path: inset(0 100% 0 0);
+		opacity: 1;
+	}
+
+	87.5%,
+	95% {
+		clip-path: inset(0 0 0 0);
+		opacity: 1;
+	}
+
+	100% {
+		clip-path: inset(0 0 0 0);
+		opacity: 0;
+	}
+}
+
+@keyframes week-playhead {
+	0% {
+		transform: translateX(0);
+		opacity: 0;
+	}
+
+	3% {
+		opacity: 1;
+	}
+
+	87.5% {
+		transform: translateX(100%);
+		opacity: 1;
+	}
+
+	92%,
+	100% {
+		transform: translateX(100%);
+		opacity: 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	// A still frame mid-week instead of the sweep, as on the login screen.
+	.week__layer.is-played {
+		clip-path: inset(0 45% 0 0);
+		animation: none;
+	}
+
+	.week__playhead {
+		transform: translateX(55%);
+		animation: none;
+	}
+
+	.week__pulse::after {
+		opacity: 0;
+		animation: none;
+	}
+}

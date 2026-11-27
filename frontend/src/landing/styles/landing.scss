@@ -1,0 +1,32 @@
+// Landing page entry. The design tokens and fonts come straight from the app, so the page follows any
+// change to the product's palette or typography.
+@import '@/styles/fonts';
+@import '@/styles/custom-properties';
+
+@import 'base';
+@import 'motion';
+@import 'buttons';
+@import 'stage';
+@import 'mock';
+@import 'header';
+
+@import 'sections/hero';
+@import 'sections/facts';
+@import 'sections/problem';
+@import 'sections/views';
+@import 'sections/quick-add';
+@import 'sections/tasks';
+@import 'sections/organization';
+@import 'sections/teams';
+@import 'sections/audience';
+@import 'sections/agility';
+@import 'sections/integrations';
+@import 'sections/security';
+@import 'sections/devices';
+@import 'sections/start';
+@import 'sections/index';
+@import 'sections/faq';
+@import 'sections/cta';
+@import 'sections/footer';
+
+@import 'loops';

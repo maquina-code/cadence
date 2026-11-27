@@ -1,0 +1,123 @@
+<section class="section section--tint" id="visoes" aria-labelledby="visoes-title">
+	<div class="container">
+		<header class="section-head section-head--center" data-reveal>
+			<p class="eyebrow">Quatro visões</p>
+			<h2 class="section-title" id="visoes-title">Um projeto, quatro jeitos de enxergar.</h2>
+			<p class="section-lead">Quem executa prefere a lista. Quem coordena quer o quadro. Quem planeja precisa do cronograma. Quem presta contas abre a tabela. No Cadence é tudo o mesmo projeto: muda a visão, os dados continuam os mesmos.</p>
+		</header>
+
+		<div class="views-demo" data-views>
+			<div class="app-window views-window" data-reveal>
+				<div class="app-window__layout">
+					<aside class="app-window__sidebar" aria-hidden="true">
+						<p class="app-window__brand"><img src="../assets/logo-cgear.png" alt="" width="43" height="32"> Cadence</p>
+						<ul class="app-window__nav">
+							<li><i data-icon="calendar"></i> Visão geral</li>
+							<li><i data-icon="r:calendar-days"></i> Em breve</li>
+							<li><i data-icon="layer-group"></i> Projetos</li>
+							<li><i data-icon="tags"></i> Etiquetas</li>
+							<li><i data-icon="users"></i> Equipes</li>
+						</ul>
+						<p class="app-window__caption">Projetos</p>
+						<ul class="app-window__nav">
+							<li class="is-active"><span class="dot dot--orange"></span> Site novo</li>
+							<li><span class="dot dot--green"></span> Cardápio digital</li>
+							<li><span class="dot dot--purple"></span> Comercial</li>
+						</ul>
+					</aside>
+
+					<div class="app-window__main">
+						<div class="app-window__topbar" aria-hidden="true">
+							<span class="app-window__menu"><span></span><span></span></span>
+							<p class="app-window__title"><span class="dot dot--orange"></span><span>Site novo · Café Aurora</span></p>
+							<div class="app-window__tools">
+								<span class="app-window__search"><i data-icon="magnifying-glass"></i> Buscar <span class="kbd">Ctrl K</span></span>
+								<i data-icon="r:bell"></i>
+								<span class="avatar avatar--m">M</span>
+							</div>
+						</div>
+
+						<div class="app-window__content">
+							<div class="views-toolbar">
+								<div class="switch-view" role="tablist" aria-label="Visões do projeto" data-views-tabs>
+									<button class="switch-view__item views-tab" type="button" role="tab" id="visao-tab-lista" aria-selected="true" aria-controls="visao-lista" data-view-tab="list">Lista</button>
+									<button class="switch-view__item views-tab" type="button" role="tab" id="visao-tab-kanban" aria-selected="false" aria-controls="visao-kanban" tabindex="-1" data-view-tab="kanban">Kanban</button>
+									<button class="switch-view__item views-tab" type="button" role="tab" id="visao-tab-gantt" aria-selected="false" aria-controls="visao-gantt" tabindex="-1" data-view-tab="gantt">Gantt</button>
+									<button class="switch-view__item views-tab" type="button" role="tab" id="visao-tab-tabela" aria-selected="false" aria-controls="visao-tabela" tabindex="-1" data-view-tab="table">Tabela</button>
+								</div>
+								<span class="views-toolbar__filters" aria-hidden="true"><i data-icon="filter"></i> Filtros</span>
+							</div>
+
+							<div class="views-stage" data-view="list" aria-hidden="true" data-views-stage>
+								<div class="views-chrome views-chrome--list">
+									<div class="mock-input"><i data-icon="plus"></i><span>Adicionar uma tarefa…</span></div>
+								</div>
+
+								<div class="views-chrome views-chrome--kanban">
+									<div class="views-lane"><p class="views-lane__head">A fazer <span>2</span></p></div>
+									<div class="views-lane"><p class="views-lane__head">Em andamento <span>2</span></p></div>
+									<div class="views-lane"><p class="views-lane__head"><i data-icon="check"></i> Concluído <span>2</span></p></div>
+								</div>
+
+								<div class="views-chrome views-chrome--gantt">
+									<div class="views-ruler">
+										<span class="views-ruler__day" data-gantt-day="0">seg<b>23</b></span>
+										<span class="views-ruler__day" data-gantt-day="1">ter<b>24</b></span>
+										<span class="views-ruler__day is-today" data-gantt-day="2">qua<b>25</b></span>
+										<span class="views-ruler__day" data-gantt-day="3">qui<b>26</b></span>
+										<span class="views-ruler__day" data-gantt-day="4">sex<b>27</b></span>
+										<span class="views-ruler__day" data-gantt-day="5">sáb<b>28</b></span>
+										<span class="views-ruler__day" data-gantt-day="6">dom<b>29</b></span>
+										<span class="views-ruler__day" data-gantt-day="7">seg<b>30</b></span>
+										<span class="views-ruler__day" data-gantt-day="8">ter<b>1</b></span>
+										<span class="views-ruler__day" data-gantt-day="9">qua<b>2</b></span>
+									</div>
+									<span class="views-weekend"></span>
+									<span class="views-today" data-views-today></span>
+									<svg class="views-arrows" focusable="false">
+										<path pathLength="1" data-arrow="t3:t5"/>
+										<path pathLength="1" data-arrow="t5:t6"/>
+										<path class="views-arrows__head" data-arrow-head="t3:t5"/>
+										<path class="views-arrows__head" data-arrow-head="t5:t6"/>
+									</svg>
+								</div>
+
+								<div class="views-chrome views-chrome--table">
+									<div class="views-table-head views-table-grid">
+										<span>#</span>
+										<span>Título</span>
+										<span class="views-col--label">Etiquetas</span>
+										<span class="views-col--person">Responsável</span>
+										<span>Prazo</span>
+										<span class="views-col--progress">Progresso</span>
+									</div>
+								</div>
+
+								<!-- @include partials/views-tasks.html -->
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="views-caption" role="tabpanel" id="visao-lista" aria-labelledby="visao-tab-lista" tabindex="0" data-view-panel="list">
+				<h3>Lista</h3>
+				<p>Arraste para priorizar, ordene por prazo ou prioridade e veja as subtarefas aninhadas.</p>
+			</div>
+			<div class="views-caption" role="tabpanel" id="visao-kanban" aria-labelledby="visao-tab-kanban" tabindex="0" data-view-panel="kanban" hidden>
+				<h3>Kanban</h3>
+				<p>Colunas com limite de tarefas. Arrastou para Concluído, a tarefa é marcada como feita.</p>
+			</div>
+			<div class="views-caption" role="tabpanel" id="visao-gantt" aria-labelledby="visao-tab-gantt" tabindex="0" data-view-panel="gantt" hidden>
+				<h3>Gantt</h3>
+				<p>Arraste para mover, estique para mudar a duração e veja as dependências como setas.</p>
+			</div>
+			<div class="views-caption" role="tabpanel" id="visao-tabela" aria-labelledby="visao-tab-tabela" tabindex="0" data-view-panel="table" hidden>
+				<h3>Tabela</h3>
+				<p>16 colunas para ligar e desligar. Ordene por prazo, prioridade, progresso e mais.</p>
+			</div>
+		</div>
+
+		<p class="section-note"><i data-icon="layer-group"></i> Quer mais? Crie quantas visões quiser em cada projeto, cada uma com o seu próprio filtro.</p>
+	</div>
+</section>

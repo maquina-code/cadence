@@ -1,0 +1,106 @@
+.faq__list {
+	max-inline-size: 48rem;
+	margin-inline: auto;
+	border-block-start: 1px solid var(--lp-border);
+}
+
+.faq__item {
+	border-block-end: 1px solid var(--lp-border);
+}
+
+.faq__question {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: 1.25rem .25rem;
+	border-radius: var(--lp-radius);
+	color: var(--lp-heading);
+	font-family: $vikunja-font;
+	font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+	font-weight: 700;
+	line-height: 1.35;
+	list-style: none;
+	cursor: pointer;
+
+	&::-webkit-details-marker {
+		display: none;
+	}
+
+	&:hover {
+		color: var(--lp-link);
+	}
+}
+
+// A plus that turns into a cross when the answer opens.
+.faq__icon {
+	position: relative;
+	flex: none;
+	inline-size: 2rem;
+	block-size: 2rem;
+	border-radius: 50%;
+	background: var(--lp-blue-soft);
+	transition: rotate .3s var(--lp-ease), background-color .3s var(--lp-ease);
+
+	&::before,
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		inline-size: .75rem;
+		block-size: 2px;
+		margin: auto;
+		border-radius: 2px;
+		background: var(--lp-link);
+	}
+
+	&::after {
+		rotate: 90deg;
+	}
+
+	[open] > summary & {
+		background: var(--lp-blue);
+		rotate: 135deg;
+
+		&::before,
+		&::after {
+			background: #ffffff;
+		}
+	}
+}
+
+.faq__answer {
+	padding: 0 3.5rem 1.5rem .25rem;
+	color: var(--lp-muted);
+	font-size: 1rem;
+	line-height: 1.65;
+}
+
+// Where the browser can animate the details content, the answer slides open.
+@supports selector(::details-content) {
+	@media (prefers-reduced-motion: no-preference) {
+		.faq__item::details-content {
+			block-size: 0;
+			overflow: clip;
+			transition:
+				block-size .35s var(--lp-ease),
+				content-visibility .35s allow-discrete;
+		}
+
+		.faq__item[open]::details-content {
+			block-size: auto;
+		}
+	}
+}
+
+.faq__more {
+	margin-block-start: 2rem;
+	color: var(--lp-muted);
+	text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.faq__icon {
+		transition: none;
+	}
+}

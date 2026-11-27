@@ -1,0 +1,60 @@
+<header class="site-header is-on-stage" data-header>
+	<div class="container site-header__inner">
+		<a class="brand" href="#inicio" aria-label="Cadence, voltar ao início">
+			<span class="brand__mark"><img src="../assets/logo-cgear.png" alt="" width="43" height="32"></span>
+			<span class="brand__name">Cadence</span>
+		</a>
+
+		<nav class="site-nav" aria-label="Seções da página">
+			<ul class="site-nav__list">
+				<li><a href="#recursos">Recursos</a></li>
+				<li><a href="#visoes">Visões</a></li>
+				<li><a href="#equipes">Equipes</a></li>
+				<li><a href="#integracoes">Integrações</a></li>
+				<li><a href="#seguranca">Segurança</a></li>
+				<li><a href="#perguntas">Perguntas</a></li>
+			</ul>
+		</nav>
+
+		<div class="site-header__actions">
+			<button class="icon-btn" type="button" data-theme-toggle aria-label="Usar o tema escuro">
+				<i data-icon="moon" class="icon--moon"></i>
+				<i data-icon="sun" class="icon--sun"></i>
+			</button>
+			<a class="site-header__login" href="%APP_URL%/login">Entrar</a>
+			<a class="btn btn--primary btn--sm btn--header" href="%APP_URL%/register">Criar conta grátis</a>
+			<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-celular" aria-label="Abrir o menu" data-menu-toggle></button>
+		</div>
+	</div>
+
+	<div class="mobile-menu" id="menu-celular" hidden data-menu>
+		<nav aria-label="Seções da página">
+			<ul>
+				<li><a href="#recursos">Recursos</a></li>
+				<li><a href="#visoes">Visões</a></li>
+				<li><a href="#equipes">Equipes</a></li>
+				<li><a href="#integracoes">Integrações</a></li>
+				<li><a href="#seguranca">Segurança</a></li>
+				<li><a href="#perguntas">Perguntas</a></li>
+			</ul>
+		</nav>
+		<div class="mobile-menu__toggles">
+			<button type="button" data-theme-toggle>
+				<i data-icon="moon" class="icon--moon"></i>
+				<i data-icon="sun" class="icon--sun"></i>
+				<span data-theme-label>Tema escuro</span>
+			</button>
+			<button type="button" data-motion-toggle>
+				<i data-icon="pause" class="icon--pause"></i>
+				<i data-icon="play" class="icon--play"></i>
+				<span data-motion-label>Pausar animações</span>
+			</button>
+		</div>
+		<div class="mobile-menu__actions">
+			<a class="btn btn--primary btn--block" href="%APP_URL%/register">Criar conta grátis</a>
+			<a class="btn btn--secondary btn--block" href="%APP_URL%/login">Entrar</a>
+		</div>
+	</div>
+
+	<span class="scroll-progress" aria-hidden="true"></span>
+</header>

@@ -1,0 +1,110 @@
+[
+	{
+		"title": "Tarefas",
+		"icon": "list-check",
+		"items": [
+			"Datas de início, término e vencimento",
+			"Lembretes em data marcada ou relativos",
+			"Repetição por intervalo, mensal ou a partir da conclusão",
+			"Cinco níveis de prioridade",
+			"Etiquetas coloridas",
+			"Vários responsáveis",
+			"Progresso em porcentagem",
+			"Subtarefas",
+			"11 tipos de relação",
+			"Checklists com progresso",
+			"Descrição com tabelas, código e imagens",
+			"Comentários com menções, respostas e reações",
+			"Anexos com pré-visualização",
+			"Imagem de capa",
+			"Cor da tarefa",
+			"Identificador por projeto",
+			"Favoritos",
+			"Duplicar",
+			"Mover entre projetos",
+			"Adiar o vencimento em um clique"
+		]
+	},
+	{
+		"title": "Projetos e visões",
+		"icon": "layer-group",
+		"items": [
+			"Lista, Kanban, Gantt e tabela",
+			"Visões extras com filtro próprio",
+			"Subprojetos",
+			"Arquivar e duplicar",
+			"Cor, descrição e imagem de fundo",
+			"Projetos favoritos",
+			"Vistos por último",
+			"Kanban com limite por coluna, coluna de concluído e colunas por filtro",
+			"Gantt com mover, redimensionar, setas de dependência e agrupamento",
+			"Tabela com 16 colunas e ordenação"
+		]
+	},
+	{
+		"title": "Organização e busca",
+		"icon": "magnifying-glass",
+		"items": [
+			"Visão geral",
+			"Em breve por período",
+			"Filtros salvos com linguagem de consulta e datas relativas",
+			"Busca e comandos com Ctrl K",
+			"Adição mágica com prefixos",
+			"Criação em lote colando linhas",
+			"Lixeira de 30 dias"
+		]
+	},
+	{
+		"title": "Colaboração",
+		"icon": "users",
+		"items": [
+			"Compartilhamento com pessoas e equipes",
+			"Três níveis de permissão",
+			"Link público com senha e visão fixa",
+			"Equipes com administradores e membros",
+			"Menções",
+			"Inscrição em tarefas e projetos",
+			"Notificações na hora",
+			"Controle de quem pode encontrar você por nome ou e-mail"
+		]
+	},
+	{
+		"title": "Integrações",
+		"icon": "plug",
+		"items": [
+			"CalDAV",
+			"API REST com documentação OpenAPI",
+			"Webhooks assinados",
+			"Servidor MCP para IA",
+			"Usuários bot",
+			"Feed Atom",
+			"Importação de TickTick, WeKan, Planka e CSV"
+		]
+	},
+	{
+		"title": "Conta e segurança",
+		"icon": "shield-halved",
+		"items": [
+			"Verificação em duas etapas",
+			"Sessões ativas com encerramento",
+			"Tokens de API com escopo e validade",
+			"Tokens dedicados para CalDAV",
+			"Exportação completa dos dados",
+			"Avatar por iniciais, Gravatar ou imagem"
+		]
+	},
+	{
+		"title": "Personalização",
+		"icon": "sliders",
+		"items": [
+			"Tema claro, escuro ou automático",
+			"32 idiomas",
+			"Fuso horário",
+			"Início da semana",
+			"Formatos de data e hora",
+			"Visão padrão dos projetos",
+			"Atalhos de teclado",
+			"Barra lateral redimensionável"
+		]
+	}
+]

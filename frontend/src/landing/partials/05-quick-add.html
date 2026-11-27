@@ -1,0 +1,76 @@
+<section class="section qa-section" id="adicao-magica" aria-labelledby="qa-title">
+	<div class="container split">
+		<div data-reveal>
+			<p class="eyebrow">Adição mágica</p>
+			<h2 class="section-title" id="qa-title">Escreva a tarefa. O Cadence preenche o resto.</h2>
+			<p class="section-lead">Digite tudo em uma linha. Os prefixos viram etiqueta, projeto, prioridade e responsável, sem abrir formulário.</p>
+
+			<ul class="qa-legend" aria-label="Prefixos">
+				<li><span class="qa-prefix qa-prefix--label" aria-hidden="true">*</span><span><span class="visually-hidden">Asterisco: </span>etiqueta</span></li>
+				<li><span class="qa-prefix qa-prefix--project" aria-hidden="true">+</span><span><span class="visually-hidden">Mais: </span>projeto</span></li>
+				<li><span class="qa-prefix qa-prefix--priority" aria-hidden="true">!</span><span><span class="visually-hidden">Exclamação: </span>prioridade de 1 a 5</span></li>
+				<li><span class="qa-prefix qa-prefix--assignee" aria-hidden="true">@</span><span><span class="visually-hidden">Arroba: </span>responsável</span></li>
+			</ul>
+
+			<ul class="qa-notes">
+				<li><i data-icon="r:calendar"></i><span><strong>Datas na mesma linha.</strong> Em formato numérico (<code>17.02.2027 at 14:00</code>) ou em inglês (<code>tomorrow</code>, <code>next monday</code>, <code>every 2 weeks</code>).</span></li>
+				<li><i data-icon="list-ul"></i><span><strong>Colou uma lista?</strong> Cada linha vira uma tarefa, e as linhas recuadas viram subtarefas.</span></li>
+				<li><i data-icon="right-left"></i><span><strong>Vem do Todoist?</strong> Ative o modo Todoist e use os prefixos de lá.</span></li>
+			</ul>
+		</div>
+
+		<div class="mock-card qa-card" data-reveal data-qa data-loop>
+			<div class="mock-card__head">
+				<span>Visão geral</span>
+				<span class="avatar-stack" aria-hidden="true">
+					<span class="avatar avatar--sm avatar--m">M</span>
+					<span class="avatar avatar--sm avatar--r">R</span>
+					<span class="avatar avatar--sm avatar--b">B</span>
+				</span>
+			</div>
+			<div class="qa-demo">
+				<form class="qa-field" data-qa-form>
+					<div class="qa-field__control">
+						<i data-icon="plus" class="qa-field__icon"></i>
+						<div class="qa-mirror" aria-hidden="true" data-qa-mirror></div>
+						<input class="qa-input" id="qa-input" type="text" placeholder="Adicionar uma tarefa…" autocomplete="off" spellcheck="false" maxlength="140" aria-describedby="qa-help" data-qa-input>
+						<label class="visually-hidden" for="qa-input">Escreva uma tarefa para testar a adição mágica</label>
+					</div>
+					<button class="btn qa-add" type="submit"><i data-icon="plus"></i><span class="qa-add__text">Adicionar</span></button>
+				</form>
+				<p class="qa-help" id="qa-help"><i data-icon="hand-pointer"></i> Experimente: clique no campo e escreva a sua.</p>
+
+				<div class="qa-chips" data-qa-chips>
+					<span class="qa-chips__empty">Os campos reconhecidos aparecem aqui.</span>
+				</div>
+
+				<template data-qa-icons>
+					<span data-kind="label"><i data-icon="tag"></i></span>
+					<span data-kind="project"><i data-icon="layer-group"></i></span>
+					<span data-kind="priority"><i data-icon="circle-exclamation"></i></span>
+				</template>
+
+				<div class="qa-list">
+					<p class="qa-list__caption">Tarefas</p>
+					<ul data-qa-list>
+						<li class="mock-row">
+							<span class="check"></span>
+							<span class="mock-row__title">Layout da página inicial</span>
+							<span class="mock-row__meta"><span class="qa-row-project"><span class="dot dot--orange"></span>Site novo</span><span class="label label--design">design</span><span class="avatar avatar--sm avatar--b">B</span></span>
+						</li>
+						<li class="mock-row">
+							<span class="check"></span>
+							<span class="mock-row__title">Textos e revisão</span>
+							<span class="mock-row__meta"><span class="qa-row-project"><span class="dot dot--orange"></span>Site novo</span><span class="label label--cliente">cliente</span><span class="avatar avatar--sm avatar--m">M</span></span>
+						</li>
+						<li class="mock-row">
+							<span class="check"></span>
+							<span class="mock-row__title">Fotos do cardápio</span>
+							<span class="mock-row__meta"><span class="qa-row-project"><span class="dot dot--green"></span>Cardápio digital</span><span class="avatar avatar--sm avatar--r">R</span></span>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

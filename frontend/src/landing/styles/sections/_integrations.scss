@@ -1,0 +1,425 @@
+// The second stage: Cadence in the middle, the tools it talks to around it.
+.integrations .section-head {
+	margin-block-end: clamp(2rem, 4vw, 3rem);
+}
+
+// Nodes sit on a hexagon. The same percentages place them in the square map of phones and in the wide map
+// of larger screens; each map has its own SVG so the lines are never stretched.
+.int-map {
+	position: relative;
+	direction: ltr;
+	inline-size: min(100%, 25rem);
+	aspect-ratio: 1;
+	margin-inline: auto;
+	margin-block-end: clamp(3rem, 6vw, 4.5rem);
+
+	@media screen and (min-width: $tablet) {
+		inline-size: 100%;
+		max-inline-size: 64rem;
+		aspect-ratio: 5 / 2;
+	}
+}
+
+.int-lines {
+	position: absolute;
+	inset: 0;
+	inline-size: 100%;
+	block-size: 100%;
+	overflow: visible;
+	fill: none;
+	stroke-linecap: round;
+}
+
+.int-lines--wide {
+	display: none;
+}
+
+@media screen and (min-width: $tablet) {
+	.int-lines--round {
+		display: none;
+	}
+
+	.int-lines--wide {
+		display: block;
+	}
+}
+
+.int-spoke {
+	stroke: hsla(0, 0%, 100%, .34);
+	stroke-dasharray: 1;
+	stroke-width: 1.5;
+	transition: stroke-dashoffset .8s var(--lp-ease) calc(.2s + var(--n) * 90ms);
+
+	.js .int-map:not(.is-visible) & {
+		stroke-dashoffset: 1;
+	}
+}
+
+// A spark leaves the hub on every beat and runs down one spoke, in turn.
+.int-pulse {
+	stroke: var(--stage-accent);
+	stroke-dasharray: .07 1.2;
+	stroke-dashoffset: .07;
+	stroke-width: 3;
+	filter: drop-shadow(0 0 3px hsla(40, 100%, 60%, .9));
+
+	.is-visible & {
+		animation: int-pulse calc(var(--lp-beat) * 6) linear calc(1.4s + var(--n) * var(--lp-beat)) infinite;
+	}
+}
+
+@keyframes int-pulse {
+	0% {
+		stroke-dashoffset: .07;
+	}
+
+	16.66%,
+	100% {
+		stroke-dashoffset: -1;
+	}
+}
+
+.int-hub {
+	position: absolute;
+	inset-block-start: 50%;
+	inset-inline-start: 50%;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	inline-size: 4rem;
+	block-size: 4rem;
+	border-radius: 1.125rem;
+	background: #ffffff;
+	box-shadow: 0 1.5rem 3rem -1rem hsla(236, 80%, 8%, .7);
+	translate: -50% -50%;
+
+	img {
+		inline-size: 2.75rem;
+		block-size: auto;
+	}
+
+	// A ring that leaves the hub on the beat, like the pulse of the login stage.
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		border-radius: inherit;
+		box-shadow: 0 0 0 2px hsla(40, 100%, 60%, .7);
+		opacity: 0;
+		animation: int-ring var(--lp-beat) ease-out infinite;
+	}
+
+	@media screen and (min-width: $tablet) {
+		inline-size: 5rem;
+		block-size: 5rem;
+		border-radius: 1.375rem;
+
+		img {
+			inline-size: 3.375rem;
+		}
+	}
+}
+
+@keyframes int-ring {
+	0% {
+		opacity: .9;
+		scale: 1;
+	}
+
+	100% {
+		opacity: 0;
+		scale: 1.45;
+	}
+}
+
+.int-node {
+	position: absolute;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: .625rem;
+	translate: -50% -50%;
+	transition: opacity .4s ease calc(.5s + var(--n) * 90ms), scale .5s var(--lp-ease) calc(.5s + var(--n) * 90ms);
+
+	.js .int-map:not(.is-visible) & {
+		opacity: 0;
+		scale: .8;
+	}
+}
+
+.int-node__icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	inline-size: 2.75rem;
+	block-size: 2.75rem;
+	border: 1px solid hsla(0, 0%, 100%, .2);
+	border-radius: 50%;
+	background: hsla(232, 80%, 16%, .55);
+	box-shadow: 0 .75rem 1.5rem -.75rem hsla(236, 80%, 8%, .7);
+	color: #ffffff;
+	font-size: 1.0625rem;
+	backdrop-filter: blur(6px);
+}
+
+.int-node__name {
+	display: none;
+	color: #ffffff;
+	font-family: $vikunja-font;
+	font-size: .9375rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+// On larger screens each node becomes a glass card with its name.
+@media screen and (min-width: $tablet) {
+	.int-node {
+		padding: .4375rem 1rem .4375rem .4375rem;
+		border: 1px solid hsla(0, 0%, 100%, .18);
+		border-radius: 2rem;
+		background: hsla(232, 80%, 16%, .5);
+		box-shadow: 0 1rem 2rem -1rem hsla(236, 80%, 8%, .7);
+		backdrop-filter: blur(6px);
+	}
+
+	.int-node__icon {
+		inline-size: 2.25rem;
+		block-size: 2.25rem;
+		border: 0;
+		background: hsla(0, 0%, 100%, .14);
+		box-shadow: none;
+		font-size: .9375rem;
+		backdrop-filter: none;
+	}
+
+	.int-node__name {
+		display: block;
+	}
+}
+
+// Positions on the hexagon, in percent of the map, and the order in which spokes and sparks run.
+$int-nodes: (
+	1: (88%, 50%),
+	2: (69%, 81%),
+	3: (31%, 81%),
+	4: (12%, 50%),
+	5: (31%, 19%),
+	6: (69%, 19%),
+);
+
+@each $index, $position in $int-nodes {
+	.int-node--#{$index} {
+		--n: #{$index - 1};
+
+		inset-block-start: nth($position, 2);
+		inset-inline-start: nth($position, 1);
+	}
+
+	.int-spoke:nth-of-type(#{$index}),
+	.int-pulse:nth-of-type(#{$index}) {
+		--n: #{$index - 1};
+	}
+}
+
+// The points on the stage, right under the map.
+.int-points {
+	margin-block-start: 0;
+
+	.point__icon {
+		background: hsla(0, 0%, 100%, .12);
+		color: #ffffff;
+	}
+
+	.point__title {
+		color: #ffffff;
+	}
+
+	.point__text {
+		color: var(--stage-muted);
+	}
+}
+
+.int-code {
+	max-inline-size: 48rem;
+	margin: clamp(3rem, 6vw, 4.5rem) auto 0;
+}
+
+// The code window: three examples taken from the app itself.
+.code-window {
+	overflow: hidden;
+	border-radius: var(--lp-radius-xl);
+	background: hsla(234, 70%, 10%, .62);
+	color: hsla(0, 0%, 100%, .9);
+}
+
+.code-window__bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .75rem;
+	padding: .625rem .75rem .625rem .875rem;
+	border-block-end: 1px solid hsla(0, 0%, 100%, .1);
+}
+
+.code-window__dots {
+	display: none;
+	gap: .375rem;
+	margin-inline-end: .5rem;
+
+	span {
+		inline-size: .625rem;
+		block-size: .625rem;
+		border-radius: 50%;
+		background: hsla(0, 0%, 100%, .2);
+	}
+
+	@media screen and (width >= 30rem) {
+		display: flex;
+	}
+}
+
+.code-window__tabs {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: .25rem;
+	min-inline-size: 0;
+}
+
+.code-window__tab {
+	padding: .375rem .75rem;
+	border: 0;
+	border-radius: var(--lp-radius-sm);
+	background: transparent;
+	color: hsla(0, 0%, 100%, .72);
+	font-size: .8125rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color $transition, color $transition;
+
+	&:hover {
+		color: #ffffff;
+	}
+
+	&[aria-selected='true'] {
+		background: hsla(0, 0%, 100%, .14);
+		color: #ffffff;
+	}
+}
+
+.code-window__copy {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: .375rem;
+	padding: .375rem .625rem;
+	border: 1px solid hsla(0, 0%, 100%, .2);
+	border-radius: var(--lp-radius-sm);
+	background: transparent;
+	color: #ffffff;
+	font-size: .75rem;
+	font-weight: 600;
+	cursor: pointer;
+
+	&:hover {
+		background: hsla(0, 0%, 100%, .1);
+	}
+
+	&.is-done {
+		border-color: var(--stage-accent);
+		color: var(--stage-accent);
+	}
+}
+
+.code-window__panel {
+	padding: 1rem 1.125rem 1.25rem;
+
+	&:focus-visible {
+		outline-offset: -3px;
+	}
+}
+
+.code-window__caption {
+	margin-block-end: .75rem;
+	color: var(--stage-muted);
+	font-size: .8125rem;
+}
+
+.code {
+	margin: 0;
+	overflow-x: auto;
+	color: hsla(0, 0%, 100%, .92);
+	font-size: .8125rem;
+	line-height: 1.75;
+	tab-size: 2;
+
+	code {
+		font: inherit;
+	}
+}
+
+// Lines are typed in on their first showing. Each line is as wide as its text, so the reveal moves one
+// character per step; the script sets the length, duration and delay of every line.
+.code-line {
+	display: inline-block;
+	clip-path: inset(0);
+
+	.js .code-window__panel:not(.is-typed) & {
+		clip-path: inset(0 100% 0 0);
+	}
+
+	.code-window__panel.is-typed & {
+		transition: clip-path var(--dur, 0ms) steps(var(--chars, 1), end) var(--delay, 0ms);
+	}
+}
+
+.tok-cmd {
+	color: var(--stage-accent);
+}
+
+.tok-flag,
+.tok-key {
+	color: hsl(205, 100%, 80%);
+}
+
+.tok-str {
+	color: hsl(150, 70%, 74%);
+}
+
+.tok-num {
+	color: hsl(330, 100%, 82%);
+}
+
+.tok-dim {
+	color: hsla(0, 0%, 100%, .55);
+}
+
+.int-note {
+	margin-block-start: 1rem;
+	color: var(--stage-muted);
+	font-size: .875rem;
+	text-align: center;
+
+	a {
+		color: #ffffff;
+		font-weight: 600;
+		overflow-wrap: anywhere;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.int-spoke,
+	.int-node,
+	.code-line {
+		transition: none !important;
+	}
+
+	.int-pulse {
+		display: none;
+	}
+
+	.int-hub::after {
+		animation: none;
+	}
+}
