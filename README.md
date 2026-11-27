@@ -51,6 +51,7 @@ maintainers of this repository instead of opening a public issue.
 ## License
 
 Cadence is a modified version of Vikunja, copyright 2018-present Vikunja and contributors.
+MaquinaCode has modified it since November 2026; the git history records every change.
 
 Most of this repository is licensed under [AGPL‑3.0‑or‑later](LICENSE).
 The contents of [`desktop/`](desktop/) are licensed under

@@ -18,6 +18,9 @@ const PREFIXED_SCSS_STYLES = `@use "sass:math";
 const DEV_APP_URL = 'http://localhost:4173'
 const DEV_SITE_URL = 'http://127.0.0.1:4174'
 
+// The page ships code taken from Vikunja (AGPL-3.0), so it always points to its source.
+const DEFAULT_SOURCE_URL = 'https://github.com/maquina-code/cadence'
+
 interface LandingUrls {
 	APP_URL: string
 	SITE_URL: string
@@ -70,7 +73,7 @@ function resolveUrls(env: Record<string, string>, isBuild: boolean): LandingUrls
 		SITE_URL: readUrl(env, 'VITE_SITE_URL', DEV_SITE_URL, isBuild) ?? DEV_SITE_URL,
 		PRIVACY_URL: readUrl(env, 'VITE_PRIVACY_URL', null, false),
 		TERMS_URL: readUrl(env, 'VITE_TERMS_URL', null, false),
-		SOURCE_URL: readUrl(env, 'VITE_SOURCE_URL', null, false),
+		SOURCE_URL: readUrl(env, 'VITE_SOURCE_URL', DEFAULT_SOURCE_URL, false),
 	}
 }
 

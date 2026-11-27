@@ -26,13 +26,5 @@
 	{
 		"question": "Dá para integrar com outros sistemas?",
 		"answer": "Sim. Há uma API REST documentada, webhooks assinados e um servidor MCP para assistentes de IA."
-	},
-	{
-		"question": "Posso instalar no meu próprio servidor?",
-		"answer": "Pode. O Cadence é software livre e roda em Docker como um único serviço, com SQLite, PostgreSQL ou MySQL."
-	},
-	{
-		"question": "O Cadence tem relação com o Vikunja?",
-		"answer": "Sim. O Cadence é baseado no Vikunja, um projeto de código aberto, e mantém a mesma licença AGPL-3.0."
 	}
 ]

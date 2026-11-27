@@ -1776,7 +1776,9 @@
     "version": "Versão: {version}",
     "frontendVersion": "Versão do frontend: {version}",
     "apiVersion": "Versão da API: {version}",
-    "proActive": "Pro ativo"
+    "proActive": "Pro ativo",
+    "license": "O Cadence é software livre, sob a licença GNU AGPL-3.0, baseado no Vikunja.",
+    "sourceCode": "Código-fonte"
   },
   "timeTracking": {
     "title": "Controle de tempo",

@@ -20,6 +20,14 @@
 				<p v-if="proActive">
 					{{ $t('about.proActive') }}
 				</p>
+				<p class="about-license">
+					{{ $t('about.license') }}
+					<a
+						:href="SOURCE_CODE"
+						target="_blank"
+						rel="noopener"
+					>{{ $t('about.sourceCode') }}</a>
+				</p>
 			</div>
 			<template #footer>
 				<XButton
@@ -37,6 +45,7 @@
 import {computed} from 'vue'
 
 import {VERSION as frontendVersion} from '@/version.json'
+import {SOURCE_CODE} from '@/urls'
 
 import {useConfigStore} from '@/stores/config'
 import {useGoBack} from '@/composables/useGoBack'
@@ -47,3 +56,10 @@ const apiVersion = computed(() => configStore.version)
 const versionsEqual = computed(() => apiVersion.value === frontendVersion)
 const proActive = computed(() => configStore.enabled_pro_features.length > 0)
 </script>
+
+<style lang="scss" scoped>
+.about-license {
+	margin-block-start: 1rem;
+	color: var(--text-muted);
+}
+</style>
