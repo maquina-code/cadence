@@ -832,6 +832,33 @@ func (err ErrProjectAttachmentDoesNotExist) HTTPError() web.HTTPError {
 	}
 }
 
+// ErrInvalidProjectNoteColor represents an error where a note is given a colour outside the palette
+type ErrInvalidProjectNoteColor struct {
+	Color string
+}
+
+// IsErrInvalidProjectNoteColor checks if an error is ErrInvalidProjectNoteColor.
+func IsErrInvalidProjectNoteColor(err error) bool {
+	_, ok := err.(ErrInvalidProjectNoteColor)
+	return ok
+}
+
+func (err ErrInvalidProjectNoteColor) Error() string {
+	return fmt.Sprintf("Invalid project note color [Color: %s]", err.Color)
+}
+
+// ErrCodeInvalidProjectNoteColor holds the unique world-error code of this error
+const ErrCodeInvalidProjectNoteColor = 3024
+
+// HTTPError holds the http error description
+func (err ErrInvalidProjectNoteColor) HTTPError() web.HTTPError {
+	return web.HTTPError{
+		HTTPCode: http.StatusBadRequest,
+		Code:     ErrCodeInvalidProjectNoteColor,
+		Message:  "A note can only be yellow, orange, pink, purple, blue or green.",
+	}
+}
+
 // ==============
 // Task errors
 // ==============

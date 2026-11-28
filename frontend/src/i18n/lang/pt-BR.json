@@ -685,7 +685,17 @@
       "createSuccess": "A nota foi criada.",
       "updateSuccess": "A nota foi salva.",
       "deleteSuccess": "A nota foi excluída.",
-      "onlyCreatorCanChangeVisibility": "Somente quem criou esta nota pode alterar quem a vê."
+      "onlyCreatorCanChangeVisibility": "Somente quem criou esta nota pode alterar quem a vê.",
+
+      "color": "Cor da nota",
+      "colors": {
+        "yellow": "Amarelo",
+        "orange": "Laranja",
+        "pink": "Rosa",
+        "purple": "Roxo",
+        "blue": "Azul",
+        "green": "Verde"
+      }
     },
     "webhooks": {
       "title": "WebHooks",
@@ -1735,6 +1745,7 @@
     "3020": "A hierarquia deste projeto é grande demais para ser movida para baixo do projeto pai escolhido.",
     "3022": "Esta nota do projeto não existe.",
     "3023": "Este arquivo do projeto não existe.",
+    "3024": "Uma nota só pode ser amarela, laranja, rosa, roxa, azul ou verde.",
     "4001": "O título da tarefa não pode ficar vazio.",
     "4002": "A tarefa não existe.",
     "4003": "Todas as tarefas da edição em massa devem pertencer ao mesmo projeto.",

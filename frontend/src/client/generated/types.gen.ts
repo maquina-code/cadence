@@ -1891,6 +1891,10 @@ export type ProjectNote = {
      */
     readonly $schema?: string;
     /**
+     * The colour of the note: one of yellow, orange, pink, purple, blue or green. Empty leaves the choice to the client.
+     */
+    color?: string;
+    /**
      * The body of the note. May contain HTML.
      */
     content?: string;
@@ -1929,6 +1933,10 @@ export type ProjectNoteReadBody = {
      * A URL to the JSON Schema for this object.
      */
     readonly $schema?: string;
+    /**
+     * The colour of the note: one of yellow, orange, pink, purple, blue or green. Empty leaves the choice to the client.
+     */
+    color?: string;
     /**
      * The body of the note. May contain HTML.
      */
@@ -5168,6 +5176,10 @@ export type ProjectDuplicateWritable = {
 
 export type ProjectNoteWritable = {
     /**
+     * The colour of the note: one of yellow, orange, pink, purple, blue or green. Empty leaves the choice to the client.
+     */
+    color?: string;
+    /**
      * The body of the note. May contain HTML.
      */
     content?: string;
@@ -5182,6 +5194,10 @@ export type ProjectNoteWritable = {
 };
 
 export type ProjectNoteReadBodyWritable = {
+    /**
+     * The colour of the note: one of yellow, orange, pink, purple, blue or green. Empty leaves the choice to the client.
+     */
+    color?: string;
     /**
      * The body of the note. May contain HTML.
      */

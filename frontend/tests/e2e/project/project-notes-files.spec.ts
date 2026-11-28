@@ -125,6 +125,36 @@ test.describe('Project notes', () => {
 		await expect(renamed).toHaveCount(0)
 	})
 
+	test('picks a colour for a note and changes it from the note itself', async ({authenticatedPage: page, apiContext, userToken}) => {
+		const storedColor = async (title: string) => {
+			const stored = await apiContext.get('/api/v2/projects/1/notes', {headers: {Authorization: `Bearer ${userToken}`}})
+			const body = await stored.json()
+			return body.items.find((n: {title: string}) => n.title === title)?.color
+		}
+
+		await page.goto('/projects/1/notes')
+		await page.getByTestId('project-notes-create').click()
+		const composer = page.locator('.note-composer .note-form')
+		await composer.getByLabel('Title').fill('Coloured note')
+		await composer.getByRole('button', {name: 'Green'}).click()
+		await expect(composer).toHaveClass(/is-green/)
+		const created = page.waitForResponse(r => r.url().includes('/projects/1/notes') && r.request().method() === 'POST')
+		await composer.getByRole('button', {name: 'Save'}).click()
+		expect((await created).status()).toBe(201)
+
+		const note = page.locator('#main-content .note-card', {hasText: 'Coloured note'})
+		await expect(note).toHaveClass(/is-green/)
+		expect(await storedColor('Coloured note')).toBe('green')
+
+		await note.getByRole('button', {name: 'Note colour'}).click()
+		const updated = page.waitForResponse(r => /\/projects\/1\/notes\/\d+/.test(r.url()) && r.request().method() === 'PUT')
+		await note.getByRole('button', {name: 'Pink'}).click()
+		expect((await updated).status()).toBe(200)
+		await page.reload()
+		await expect(note).toHaveClass(/is-pink/)
+		expect(await storedColor('Coloured note')).toBe('pink')
+	})
+
 	test('asks for a title before saving', async ({authenticatedPage: page, apiContext, userToken}) => {
 		await page.goto('/projects/1/notes')
 		await page.getByTestId('project-notes-create').click()

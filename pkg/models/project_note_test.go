@@ -243,7 +243,7 @@ func TestProjectNote_Create(t *testing.T) {
 	s := db.NewSession()
 	defer s.Close()
 
-	n := &ProjectNote{ProjectID: 1, Title: "New", Content: "<p>hi</p>", IsPrivate: true}
+	n := &ProjectNote{ProjectID: 1, Title: "New", Content: "<p>hi</p>", IsPrivate: true, Color: "green"}
 	require.NoError(t, n.Create(s, &user.User{ID: 1}))
 	require.NoError(t, s.Commit())
 	assert.NotZero(t, n.ID)
@@ -254,7 +254,19 @@ func TestProjectNote_Create(t *testing.T) {
 		"title":         "New",
 		"is_private":    true,
 		"created_by_id": 1,
+		"color":         "green",
 	}, false)
+}
+
+func TestProjectNote_CreateWithInvalidColor(t *testing.T) {
+	db.LoadAndAssertFixtures(t)
+	s := db.NewSession()
+	defer s.Close()
+
+	n := &ProjectNote{ProjectID: 1, Title: "New", Color: "red"}
+	err := n.Create(s, &user.User{ID: 1})
+	require.Error(t, err)
+	assert.True(t, IsErrInvalidProjectNoteColor(err))
 }
 
 func TestProjectNote_Update(t *testing.T) {
@@ -278,6 +290,26 @@ func TestProjectNote_Update(t *testing.T) {
 		require.NoError(t, s.Commit())
 		assert.False(t, n.IsPrivate)
 		db.AssertExists(t, "project_notes", map[string]any{"id": 3, "title": "Edited", "is_private": false}, false)
+	})
+	t.Run("changes the colour", func(t *testing.T) {
+		db.LoadAndAssertFixtures(t)
+		s := db.NewSession()
+		defer s.Close()
+
+		n := &ProjectNote{ID: 1, ProjectID: 1, Title: "Shared note", Color: "pink"}
+		require.NoError(t, n.Update(s, &user.User{ID: 1}))
+		require.NoError(t, s.Commit())
+		db.AssertExists(t, "project_notes", map[string]any{"id": 1, "color": "pink"}, false)
+	})
+	t.Run("rejects a colour outside the palette", func(t *testing.T) {
+		db.LoadAndAssertFixtures(t)
+		s := db.NewSession()
+		defer s.Close()
+
+		n := &ProjectNote{ID: 1, ProjectID: 1, Title: "Shared note", Color: "#ff0000"}
+		err := n.Update(s, &user.User{ID: 1})
+		require.Error(t, err)
+		assert.True(t, IsErrInvalidProjectNoteColor(err))
 	})
 	t.Run("creator with read access cannot share a private note", func(t *testing.T) {
 		db.LoadAndAssertFixtures(t)

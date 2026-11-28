@@ -4,10 +4,11 @@ import {useResizeObserver} from '@vueuse/core'
 
 import BaseButton from '@/components/base/BaseButton.vue'
 import User from '@/components/misc/User.vue'
+import NoteColorPicker from '@/components/project/partials/NoteColorPicker.vue'
 import VisibilityBadge from '@/components/project/partials/VisibilityBadge.vue'
 import type {ProjectNote} from '@/client/generated'
 import {isEditorContentEmpty} from '@/helpers/editorContentEmpty'
-import {noteColor} from '@/helpers/projectNoteWall'
+import {noteColor, type NoteColor} from '@/helpers/projectNoteWall'
 import {sanitizeProjectDescription} from '@/helpers/sanitizeProjectDescription'
 import {formatDateLong, formatDisplayDate} from '@/helpers/time/formatDate'
 
@@ -16,12 +17,20 @@ const props = defineProps<{
 	canModify: boolean,
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
 	edit: [],
 	delete: [],
+	color: [color: NoteColor],
 }>()
 
-const color = computed(() => noteColor(props.note.id))
+const color = computed(() => noteColor(props.note))
+const pickingColor = ref(false)
+
+function pickColor(picked: NoteColor) {
+	pickingColor.value = false
+	// Picking the automatic colour stores it too, so it stops depending on the id.
+	if (props.note.color !== picked) emit('color', picked)
+}
 const html = computed(() => {
 	const content = props.note.content ?? ''
 	return isEditorContentEmpty(content) ? '' : sanitizeProjectDescription(content)
@@ -100,7 +109,17 @@ const titleId = useId()
 				<div
 					v-if="canModify"
 					class="note-card-actions"
+					:class="{'is-open': pickingColor}"
 				>
+					<BaseButton
+						v-tooltip="$t('project.notes.color')"
+						:aria-label="$t('project.notes.color')"
+						:aria-expanded="pickingColor"
+						class="note-card-action"
+						@click="pickingColor = !pickingColor"
+					>
+						<Icon icon="fill-drip" />
+					</BaseButton>
 					<BaseButton
 						v-tooltip="$t('menu.edit')"
 						:aria-label="$t('menu.edit')"
@@ -119,6 +138,12 @@ const titleId = useId()
 					</BaseButton>
 				</div>
 			</div>
+			<NoteColorPicker
+				v-if="pickingColor"
+				class="note-card-colors"
+				:selected="color"
+				@pick="pickColor"
+			/>
 		</footer>
 	</article>
 </template>
@@ -343,10 +368,15 @@ const titleId = useId()
 		opacity: 0;
 
 		.note-card:hover &,
-		.note-card:focus-within & {
+		.note-card:focus-within &,
+		&.is-open {
 			opacity: 1;
 		}
 	}
+}
+
+.note-card-colors {
+	padding-block: .25rem .5rem;
 }
 
 .note-card-action {
