@@ -776,6 +776,62 @@ func (err *ErrProjectMoveTooLarge) HTTPError() web.HTTPError {
 	}
 }
 
+// ErrProjectNoteDoesNotExist represents an error where a project note does not exist or is hidden from the user
+type ErrProjectNoteDoesNotExist struct {
+	ID        int64
+	ProjectID int64
+}
+
+// IsErrProjectNoteDoesNotExist checks if an error is ErrProjectNoteDoesNotExist.
+func IsErrProjectNoteDoesNotExist(err error) bool {
+	_, ok := err.(ErrProjectNoteDoesNotExist)
+	return ok
+}
+
+func (err ErrProjectNoteDoesNotExist) Error() string {
+	return fmt.Sprintf("Project note does not exist [ID: %d, ProjectID: %d]", err.ID, err.ProjectID)
+}
+
+// ErrCodeProjectNoteDoesNotExist holds the unique world-error code of this error
+const ErrCodeProjectNoteDoesNotExist = 3022
+
+// HTTPError holds the http error description
+func (err ErrProjectNoteDoesNotExist) HTTPError() web.HTTPError {
+	return web.HTTPError{
+		HTTPCode: http.StatusNotFound,
+		Code:     ErrCodeProjectNoteDoesNotExist,
+		Message:  "This project note does not exist.",
+	}
+}
+
+// ErrProjectAttachmentDoesNotExist represents an error where a project file does not exist or is hidden from the user
+type ErrProjectAttachmentDoesNotExist struct {
+	ID        int64
+	ProjectID int64
+}
+
+// IsErrProjectAttachmentDoesNotExist checks if an error is ErrProjectAttachmentDoesNotExist.
+func IsErrProjectAttachmentDoesNotExist(err error) bool {
+	_, ok := err.(ErrProjectAttachmentDoesNotExist)
+	return ok
+}
+
+func (err ErrProjectAttachmentDoesNotExist) Error() string {
+	return fmt.Sprintf("Project attachment does not exist [ID: %d, ProjectID: %d]", err.ID, err.ProjectID)
+}
+
+// ErrCodeProjectAttachmentDoesNotExist holds the unique world-error code of this error
+const ErrCodeProjectAttachmentDoesNotExist = 3023
+
+// HTTPError holds the http error description
+func (err ErrProjectAttachmentDoesNotExist) HTTPError() web.HTTPError {
+	return web.HTTPError{
+		HTTPCode: http.StatusNotFound,
+		Code:     ErrCodeProjectAttachmentDoesNotExist,
+		Message:  "This project file does not exist.",
+	}
+}
+
 // ==============
 // Task errors
 // ==============

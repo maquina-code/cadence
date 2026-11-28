@@ -37,6 +37,27 @@
 				<Icon icon="circle-info" />
 			</BaseButton>
 
+			<template v-if="currentProject.id > 0">
+				<BaseButton
+					v-tooltip="$t('project.files.title')"
+					:to="{ name: 'project.files', params: { projectId: currentProject.id } }"
+					class="project-title-button"
+					data-cy="project-files-button"
+				>
+					<span class="is-sr-only">{{ $t('project.files.title') }}</span>
+					<Icon icon="paperclip" />
+				</BaseButton>
+				<BaseButton
+					v-tooltip="$t('project.notes.title')"
+					:to="{ name: 'project.notes', params: { projectId: currentProject.id } }"
+					class="project-title-button"
+					data-cy="project-notes-button"
+				>
+					<span class="is-sr-only">{{ $t('project.notes.title') }}</span>
+					<Icon icon="file" />
+				</BaseButton>
+			</template>
+
 			<ProjectSettingsDropdown
 				v-if="canWriteCurrentProject && currentProject.id !== -1"
 				class="project-title-dropdown"

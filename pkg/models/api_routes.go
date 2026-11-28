@@ -209,6 +209,8 @@ func isStandardCRUDRoute(routeGroupName string, routeParts []string, _ string) b
 		"projects_shares":      true,
 		"projects_webhooks":    true,
 		"projects_buckets":     true,
+		"projects_notes":       true,
+		"projects_attachments": true,
 		"tasks_attachments":    true,
 		"tasks_assignees":      true,
 		"tasks_labels":         true,
