@@ -281,6 +281,15 @@
   --code-section: #3a86ff;
   --code-keyword: #8338ec;
 
+  // Sticky-note surfaces for project notes. Secondary text on them uses --grey-600 and
+  // --nav-active-color: --text-muted and --primary miss 4.5:1 on some of these.
+  --note-yellow: hsl(48, 100%, 86%);
+  --note-orange: hsl(28, 100%, 88%);
+  --note-pink: hsl(345, 90%, 91%);
+  --note-purple: hsl(265, 80%, 92%);
+  --note-blue: hsl(205, 90%, 89%);
+  --note-green: hsl(135, 55%, 87%);
+
   &.dark {
     @media screen {
       // Light mode colours reversed for dark mode
@@ -349,6 +358,14 @@
       --scheme-invert: var(--grey-900);
       --scheme-invert-bis: var(--grey-900);
       --scheme-invert-ter: var(--grey-800);
+
+      // Deep tints, so the light dark-mode text stays readable on a sticky note
+      --note-yellow: hsl(48, 40%, 21%);
+      --note-orange: hsl(26, 42%, 22%);
+      --note-pink: hsl(345, 34%, 24%);
+      --note-purple: hsl(265, 30%, 26%);
+      --note-blue: hsl(208, 40%, 23%);
+      --note-green: hsl(140, 30%, 20%);
 
       // Code colors
       --code-variable: #f98181;

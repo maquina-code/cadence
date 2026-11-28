@@ -53,6 +53,7 @@ import {
 	faListOl,
 	faLock,
 	faMinus,
+	faNoteSticky,
 	faPaperclip,
 	faPaste,
 	faPen,
@@ -174,6 +175,7 @@ library.add(faList)
 library.add(faListOl)
 library.add(faLock)
 library.add(faMinus)
+library.add(faNoteSticky)
 library.add(faPaperclip)
 library.add(faPaste)
 library.add(faPen)

@@ -1,7 +1,7 @@
 import {
-	keepPreviousData,
 	queryOptions,
 	useMutation,
+	type Query,
 } from '@tanstack/vue-query'
 import {
 	projectAttachmentsDelete,
@@ -26,8 +26,10 @@ export const projectFileKeys = {
 	list: (projectId: number, page: number) => [...projectFileKeys.project(projectId), page] as const,
 }
 
+type ProjectFilesKey = ReturnType<typeof projectFileKeys.list>
+
 export function projectFilesQuery(projectId: number, page: number) {
-	return queryOptions({
+	return queryOptions<ProjectFilePage, Error, ProjectFilePage, ProjectFilesKey>({
 		queryKey: projectFileKeys.list(projectId, page),
 		queryFn: async ({signal}): Promise<ProjectFilePage> => {
 			const {data} = await projectAttachmentsList({
@@ -37,7 +39,11 @@ export function projectFilesQuery(projectId: number, page: number) {
 			})
 			return toPaginated(data, page)
 		},
-		placeholderData: keepPreviousData,
+		// Not keepPreviousData: it would show the previous project's files.
+		placeholderData: (
+			previousData: ProjectFilePage | undefined,
+			previousQuery: Query<ProjectFilePage, Error, ProjectFilePage, ProjectFilesKey> | undefined,
+		) => previousQuery?.queryKey[2] === projectId ? previousData : undefined,
 	})
 }
 

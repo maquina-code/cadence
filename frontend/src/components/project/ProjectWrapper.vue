@@ -10,7 +10,15 @@
 			{{ getProjectTitle(currentProject) }}
 		</h1>
 
+		<!-- Pseudo projects (favorites, saved filters) only have tasks. -->
+		<ProjectSectionTabs
+			v-if="projectId > 0"
+			:project-id="projectId"
+			:active="section"
+		/>
+
 		<div
+			v-if="section === PROJECT_SECTIONS.TASKS"
 			ref="switchViewContainerRef"
 			class="switch-view-container d-print-none"
 			:class="{'is-justify-content-flex-end': views.length === 1}"
@@ -94,6 +102,7 @@ import Icon from '@/components/misc/Icon'
 import Message from '@/components/misc/Message.vue'
 import CustomTransition from '@/components/misc/CustomTransition.vue'
 import SwitchView from '@/components/misc/SwitchView.vue'
+import ProjectSectionTabs from '@/components/project/ProjectSectionTabs.vue'
 
 import {getProjectTitle} from '@/helpers/getProjectTitle'
 import {useTitle} from '@/composables/useTitle'
@@ -103,12 +112,18 @@ import {useCurrentProject} from '@/composables/useCurrentProject'
 
 import type {ProjectView} from '@/client/generated'
 import {normalizeProject} from '@/client/queries/projects'
+import {PROJECT_SECTIONS, type ProjectSection} from '@/constants/projectSections'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
 	isLoadingProject: boolean,
 	projectId: number,
-	viewId: number,
-}>()
+	// Only the task views have one.
+	viewId?: number,
+	section?: ProjectSection,
+}>(), {
+	viewId: undefined,
+	section: PROJECT_SECTIONS.TASKS,
+})
 
 const {t} = useI18n()
 
@@ -140,7 +155,28 @@ useResizeObserver(switchViewContainerRef, () => {
 })
 
 const currentProject = computed(() => queriedProject.value ?? normalizeProject({id: 0}))
-useTitle(() => currentProject.value?.id ? getProjectTitle(currentProject.value) : '')
+
+const sectionTitle = computed(() => {
+	switch (props.section) {
+		case PROJECT_SECTIONS.NOTES:
+			return t('project.notes.title')
+		case PROJECT_SECTIONS.FILES:
+			return t('project.files.title')
+	}
+
+	return ''
+})
+
+useTitle(() => {
+	if (!currentProject.value?.id) {
+		return ''
+	}
+
+	const projectTitle = getProjectTitle(currentProject.value)
+	return sectionTitle.value === ''
+		? projectTitle
+		: `${sectionTitle.value} – ${projectTitle}`
+})
 
 const views = computed(() => currentProject.value.views)
 
@@ -181,6 +217,12 @@ function getViewRoute(view: ProjectView) {
 </script>
 
 <style lang="scss" scoped>
+// The kanban board is sized against the viewport, so it has to know the tabs sit above it.
+// :has(), because the tabs decide for themselves whether they render.
+.loader-container:has(> .project-sections) {
+	--project-sections-offset: #{$project-sections-space};
+}
+
 .switch-view-container {
 	position: relative;
 	min-block-size: $switch-view-height;

@@ -647,6 +647,9 @@
         "title": "Favorites"
       }
     },
+    "sections": {
+      "label": "Project sections"
+    },
     "visibility": {
       "label": "Visible to",
       "private": "Only me",
@@ -659,10 +662,8 @@
     "files": {
       "title": "Files",
       "upload": "Upload files",
+      "dropHint": "You can also drop files anywhere on this page.",
       "none": "There are no files in this project yet.",
-      "name": "Name",
-      "size": "Size",
-      "uploadedBy": "Uploaded by",
       "delete": "Delete file",
       "deleteText": "Are you sure you want to delete this file? This cannot be undone.",
       "deleteSuccess": "The file was deleted.",
@@ -672,17 +673,18 @@
     "notes": {
       "title": "Notes",
       "create": "New note",
+      "takeNote": "Take a note…",
       "none": "There are no notes in this project yet.",
       "noteTitle": "Title",
-      "titlePlaceholder": "Give your note a title",
       "contentPlaceholder": "Write your note here…",
+      "showMore": "Show more",
+      "showLess": "Show less",
       "titleRequired": "Please give the note a title.",
       "delete": "Delete note",
       "deleteText": "Are you sure you want to delete this note? This cannot be undone.",
       "createSuccess": "The note was created.",
       "updateSuccess": "The note was saved.",
       "deleteSuccess": "The note was deleted.",
-      "updatedBy": "Updated {date} by {user}",
       "onlyCreatorCanChangeVisibility": "Only the person who created this note can change who sees it."
     },
     "webhooks": {

@@ -374,18 +374,12 @@ const router = createRouter({
 			path: '/projects/:projectId(\\d+)/files',
 			name: 'project.files',
 			component: () => import('@/views/project/ProjectFiles.vue'),
-			meta: {
-				showAsModal: true,
-			},
 			props: route => ({ projectId: Number(route.params.projectId as string) }),
 		},
 		{
 			path: '/projects/:projectId(\\d+)/notes',
 			name: 'project.notes',
 			component: () => import('@/views/project/ProjectNotes.vue'),
-			meta: {
-				showAsModal: true,
-			},
 			props: route => ({ projectId: Number(route.params.projectId as string) }),
 		},
 		{

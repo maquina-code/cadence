@@ -226,6 +226,8 @@ const props = withDefaults(defineProps<{
 	enableMentions?: boolean,
 	projectId?: number,
 	storageKey?: string,
+	// Skips the preview altogether, for forms that bring their own save and cancel.
+	alwaysEditing?: boolean,
 }>(), {
 	uploadCallback: undefined,
 	isEditEnabled: true,
@@ -237,6 +239,7 @@ const props = withDefaults(defineProps<{
 	enableMentions: false,
 	projectId: 0,
 	storageKey: '',
+	alwaysEditing: false,
 })
 
 const emit = defineEmits(['save'])
@@ -258,7 +261,7 @@ const defaultSetContentOptions: SetContentOptions = {
 type Mode = 'edit' | 'preview'
 
 const internalMode = ref<Mode>('preview')
-const isEditing = computed(() => internalMode.value === 'edit' && props.isEditEnabled)
+const isEditing = computed(() => (internalMode.value === 'edit' || props.alwaysEditing) && props.isEditEnabled)
 const contentHasChanged = ref<boolean>(false)
 
 // TipTap crashes when inserting an image into an empty editor.

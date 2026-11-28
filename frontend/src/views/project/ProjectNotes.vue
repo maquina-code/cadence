@@ -1,287 +1,353 @@
 <script lang="ts" setup>
-import {computed, ref, watch, watchEffect} from 'vue'
-import {useI18n} from 'vue-i18n'
-import {useTitle} from '@vueuse/core'
+import {computed, ref, shallowRef, watch} from 'vue'
+import {useResizeObserver} from '@vueuse/core'
 import {useQuery} from '@tanstack/vue-query'
 
-import CreateEdit from '@/components/misc/CreateEdit.vue'
+import BaseButton from '@/components/base/BaseButton.vue'
 import PaginationEmit from '@/components/misc/PaginationEmit.vue'
-import FormField from '@/components/input/FormField.vue'
-import Editor from '@/components/input/AsyncEditor'
-import VisibilitySelect from '@/components/project/partials/VisibilitySelect.vue'
-import VisibilityBadge from '@/components/project/partials/VisibilityBadge.vue'
+import ProjectInTrashNotice from '@/components/project/ProjectInTrashNotice.vue'
+import ProjectWrapper from '@/components/project/ProjectWrapper.vue'
+import ProjectNoteCard from '@/components/project/partials/ProjectNoteCard.vue'
+import ProjectNoteForm from '@/components/project/partials/ProjectNoteForm.vue'
 import type {ProjectNote} from '@/client/generated'
-import {projectQuery} from '@/client/queries/projects'
 import {
 	projectNotesQuery,
-	useCreateProjectNoteMutation,
 	useDeleteProjectNoteMutation,
-	useUpdateProjectNoteMutation,
 } from '@/client/queries/projectNotes'
 import {useClampedPage} from '@/composables/useClampedPage'
 import {useDelayedLoading} from '@/composables/useDelayedLoading'
-import {PERMISSIONS} from '@/constants/permissions'
-import {getDisplayName} from '@/helpers/user'
-import {sanitizeProjectDescription} from '@/helpers/sanitizeProjectDescription'
-import {formatDateShort} from '@/helpers/time/formatDate'
+import {captureFocus} from '@/composables/useFocusAfterRemoval'
+import {useProjectSection} from '@/composables/useProjectSection'
+import {PROJECT_SECTIONS} from '@/constants/projectSections'
+import {buildNoteWall, noteColumnCount} from '@/helpers/projectNoteWall'
 import {useAuthStore} from '@/stores/auth'
-import {useBaseStore} from '@/stores/base'
 
 const props = defineProps<{projectId: number}>()
 
 defineOptions({name: 'ProjectNotes'})
 
-const {t} = useI18n({useScope: 'global'})
-useTitle(() => t('project.notes.title'))
+// Keep in step with the wall's gap below.
+const NOTE_GAP = 16
+const NOTE_MIN_WIDTH = 240
+const NOTE_MAX_COLUMNS = 6
 
 const authStore = useAuthStore()
-const baseStore = useBaseStore()
-const currentUserId = computed(() => authStore.info?.id ?? null)
-
-const {data: project} = useQuery(computed(() => ({...projectQuery(props.projectId), enabled: props.projectId > 0})))
-watchEffect(() => {
-	if (project.value?.id === props.projectId) baseStore.setCurrentProject(project.value)
-})
-const canWrite = computed(() => (project.value?.max_permission ?? PERMISSIONS.READ) >= PERMISSIONS.READ_WRITE && !project.value?.is_archived)
+const {
+	isLoadingProject,
+	projectInTrash,
+	isProjectUnavailable,
+	canWrite,
+} = useProjectSection(() => props.projectId)
 
 const currentPage = ref(1)
-const {data, isPending, isPlaceholderData} = useQuery(computed(() => projectNotesQuery(props.projectId, currentPage.value)))
-useClampedPage(currentPage, {data, isPlaceholderData})
+const {
+	data,
+	isPending,
+	isPlaceholderData,
+} = useQuery(computed(() => projectNotesQuery(props.projectId, currentPage.value)))
+useClampedPage(currentPage, {
+	data,
+	isPlaceholderData,
+})
 const notes = computed(() => data.value?.items ?? [])
 const totalPages = computed(() => data.value?.total_pages ?? 0)
 const showLoader = useDelayedLoading(computed(() => isPending.value || isPlaceholderData.value))
 
-const createMutation = useCreateProjectNoteMutation()
-const updateMutation = useUpdateProjectNoteMutation()
-const deleteMutation = useDeleteProjectNoteMutation()
-const saving = computed(() => createMutation.isPending.value || updateMutation.isPending.value)
-
-// null: no form open. 0: a new note. Anything else: the id of the note being edited.
-const editingId = ref<number | null>(null)
-const draftTitle = ref('')
-const draftContent = ref('')
-const draftIsPrivate = ref(true)
-const titleError = ref(false)
-const editingNote = computed(() => notes.value.find(n => n.id === editingId.value) ?? null)
-const canChangeVisibility = computed(() => editingId.value === 0 || editingNote.value?.created_by?.id === currentUserId.value)
-
-watch(canWrite, value => {
-	if (editingId.value === null) draftIsPrivate.value = !value
-}, {immediate: true})
-
-function isOwn(note: ProjectNote) {
-	return note.created_by?.id === currentUserId.value
-}
+// A link share can't own private notes, so without write access it has nothing to create.
+const canCreate = computed(() => canWrite.value || !authStore.authLinkShare)
 
 function canModify(note: ProjectNote) {
-	return note.is_private ? isOwn(note) : canWrite.value
+	return note.is_private
+		? note.created_by?.id === authStore.info?.id
+		: canWrite.value
 }
 
-function startCreate() {
-	editingId.value = 0
-	draftTitle.value = ''
-	draftContent.value = ''
-	draftIsPrivate.value = !canWrite.value
-	titleError.value = false
+const composing = ref(false)
+const composerTrigger = ref<InstanceType<typeof BaseButton> | null>(null)
+
+function closeComposer() {
+	const restoreFocus = captureFocus()
+	composing.value = false
+	restoreFocus(() => composerTrigger.value?.$el)
 }
 
-function startEdit(note: ProjectNote) {
-	if (!note.id) return
-	editingId.value = note.id
-	draftTitle.value = note.title ?? ''
-	draftContent.value = note.content ?? ''
-	draftIsPrivate.value = note.is_private ?? false
-	titleError.value = false
+// Several notes can be open at once, each keeping its own draft.
+const editingIds = ref<number[]>([])
+const wallRef = ref<HTMLElement | null>(null)
+const wallWidth = ref(0)
+// Measured as soon as the wall exists, or it would start out as a single column.
+watch(wallRef, wallElement => {
+	if (wallElement) wallWidth.value = wallElement.clientWidth
+}, {flush: 'post'})
+useResizeObserver(wallRef, ([entry]) => {
+	// Re-rendering the columns within the observer callback throws "ResizeObserver loop completed"
+	requestAnimationFrame(() => wallWidth.value = entry.contentRect.width)
+})
+const wall = computed(() => buildNoteWall(
+	notes.value,
+	editingIds.value,
+	noteColumnCount(wallWidth.value, NOTE_MIN_WIDTH, NOTE_GAP, NOTE_MAX_COLUMNS),
+))
+
+function startEditing(note: ProjectNote) {
+	if (note.id === undefined || editingIds.value.includes(note.id)) return
+	editingIds.value = [...editingIds.value, note.id]
 }
 
-function cancel() {
-	editingId.value = null
+function noteAction(id: number | undefined) {
+	return wallRef.value?.querySelector<HTMLElement>(`[data-note-id="${id}"] .note-card-action`)
 }
 
-async function save() {
-	if (draftTitle.value.trim() === '') {
-		titleError.value = true
-		return
+function stopEditing(note: ProjectNote) {
+	const restoreFocus = captureFocus()
+	editingIds.value = editingIds.value.filter(id => id !== note.id)
+	restoreFocus(() => noteAction(note.id))
+}
+
+// Another page or project has other notes; an id left open would reopen on the way back.
+watch([() => props.projectId, currentPage], () => {
+	editingIds.value = []
+})
+watch(() => props.projectId, () => {
+	currentPage.value = 1
+	composing.value = false
+})
+
+const deleteMutation = useDeleteProjectNoteMutation()
+// Focus is captured on the click that opens the dialog, not on the dialog's own button.
+const deleteDialog = shallowRef<{
+	note: ProjectNote,
+	moveFocus: ReturnType<typeof captureFocus>,
+} | null>(null)
+
+function confirmDelete(note: ProjectNote) {
+	deleteDialog.value = {
+		note,
+		moveFocus: captureFocus(),
 	}
-	const body = {
-		title: draftTitle.value.trim(),
-		content: draftContent.value,
-		is_private: draftIsPrivate.value,
-	}
+}
+
+async function doDelete() {
+	const dialog = deleteDialog.value
+	deleteDialog.value = null
+	const id = dialog?.note.id
+	if (!dialog || id === undefined) return
+
+	// Read before the request: the note is gone from the list once it returns.
+	const ids = notes.value.map(note => note.id)
+	const index = ids.indexOf(id)
+	const neighbours = [
+		...ids.slice(index + 1),
+		...ids.slice(0, index).reverse(),
+	]
+	editingIds.value = editingIds.value.filter(editing => editing !== id)
 	try {
-		if (editingId.value === 0) {
-			await createMutation.mutateAsync({projectId: props.projectId, body})
-		} else if (editingId.value !== null) {
-			await updateMutation.mutateAsync({projectId: props.projectId, id: editingId.value, body})
-		}
+		await deleteMutation.mutateAsync({
+			projectId: props.projectId,
+			id,
+		})
 	} catch {
 		return
 	}
-	editingId.value = null
-}
-
-const noteToDelete = ref<ProjectNote | null>(null)
-function doDelete() {
-	if (noteToDelete.value?.id) {
-		deleteMutation.mutate({projectId: props.projectId, id: noteToDelete.value.id})
-		if (editingId.value === noteToDelete.value.id) editingId.value = null
-	}
-	noteToDelete.value = null
+	// The deleted note took the focus with it: on to the next note, else the one before.
+	await dialog.moveFocus(
+		...neighbours.map(neighbour => () => noteAction(neighbour)),
+		() => composerTrigger.value?.$el,
+	)
 }
 </script>
 
-<!-- eslint-disable vue/no-v-html -->
 <template>
-	<CreateEdit
-		:title="$t('project.notes.title')"
-		:has-primary-action="false"
-		:wide="true"
+	<div
+		v-if="projectInTrash"
+		class="content is-max-width-desktop"
 	>
+		<ProjectInTrashNotice :in-trash="projectInTrash" />
+	</div>
+	<ProjectWrapper
+		v-else-if="!isProjectUnavailable"
+		class="project-notes"
+		:is-loading-project="isLoadingProject"
+		:project-id="projectId"
+		:section="PROJECT_SECTIONS.NOTES"
+	>
+		<h2 class="is-sr-only">
+			{{ $t('project.notes.title') }}
+		</h2>
+
 		<div
-			class="loader-container"
+			v-if="canCreate"
+			class="note-composer d-print-none"
+		>
+			<ProjectNoteForm
+				v-if="composing"
+				:project-id="projectId"
+				:can-write="canWrite"
+				@close="closeComposer"
+			/>
+			<BaseButton
+				v-else
+				ref="composerTrigger"
+				v-cy="'project-notes-create'"
+				class="note-composer-trigger"
+				@click="composing = true"
+			>
+				{{ $t('project.notes.takeNote') }}
+				<Icon icon="plus" />
+			</BaseButton>
+		</div>
+
+		<div
+			ref="wallRef"
+			class="note-wall loader-container"
 			:class="{'is-loading': showLoader}"
 		>
-			<XButton
-				v-if="editingId === null"
-				icon="plus"
-				class="mbe-4"
-				data-cy="project-notes-create"
-				@click="startCreate"
+			<div
+				v-if="!isPending && notes.length === 0"
+				class="note-wall-empty"
 			>
-				{{ $t('project.notes.create') }}
-			</XButton>
-
-			<form
-				v-if="editingId !== null"
-				class="project-note-form box"
-				@submit.prevent="save"
-			>
-				<FormField
-					v-model="draftTitle"
-					:label="$t('project.notes.noteTitle')"
-					:placeholder="$t('project.notes.titlePlaceholder')"
-					:error="titleError ? $t('project.notes.titleRequired') : null"
-					maxlength="250"
-					required
-					@input="titleError = false"
+				<Icon
+					icon="note-sticky"
+					class="note-wall-empty-icon"
 				/>
-				<div class="field">
-					<Editor
-						:key="editingId"
-						v-model="draftContent"
-						:placeholder="$t('project.notes.contentPlaceholder')"
-						:project-id="projectId"
-					/>
-				</div>
-				<VisibilitySelect
-					v-model="draftIsPrivate"
-					:can-share="canWrite || (editingNote?.is_private === false)"
-					:disabled="!canChangeVisibility"
-				/>
-				<p
-					v-if="!canChangeVisibility"
-					class="help mbe-3"
+				<p>{{ $t('project.notes.none') }}</p>
+				<XButton
+					v-if="canCreate && !composing"
+					variant="secondary"
+					icon="plus"
+					@click="composing = true"
 				>
-					{{ $t('project.notes.onlyCreatorCanChangeVisibility') }}
-				</p>
-				<div class="buttons">
-					<XButton
-						variant="secondary"
-						@click="cancel"
-					>
-						{{ $t('misc.cancel') }}
-					</XButton>
-					<XButton
-						icon="check"
-						:loading="saving"
-						@click="save"
-					>
-						{{ $t('misc.save') }}
-					</XButton>
-				</div>
-			</form>
+					{{ $t('project.notes.create') }}
+				</XButton>
+			</div>
 
-			<p
-				v-if="!isPending && notes.length === 0 && editingId === null"
-				class="has-text-centered has-text-grey is-italic p-4"
+			<template
+				v-for="block in wall"
+				:key="block.key"
 			>
-				{{ $t('project.notes.none') }}
-			</p>
-
-			<article
-				v-for="note in notes"
-				v-show="note.id !== editingId"
-				:key="note.id"
-				class="project-note box"
-			>
-				<header class="project-note-header">
-					<h3 class="title is-5 mbe-0">
-						{{ note.title }}
-					</h3>
-					<VisibilityBadge :is-private="note.is_private ?? false" />
+				<ProjectNoteForm
+					v-if="block.type === 'editor'"
+					:project-id="projectId"
+					:note="block.note"
+					:can-write="canWrite"
+					@close="stopEditing(block.note)"
+				/>
+				<div
+					v-else
+					class="note-columns"
+				>
 					<div
-						v-if="canModify(note)"
-						class="project-note-actions"
+						v-for="(column, index) in block.columns"
+						:key="index"
+						class="note-column"
 					>
-						<XButton
-							variant="secondary"
-							icon="pen"
-							:aria-label="$t('menu.edit')"
-							@click="startEdit(note)"
-						/>
-						<XButton
-							danger
-							icon="trash-alt"
-							class="mis-2"
-							:aria-label="$t('project.notes.delete')"
-							@click="noteToDelete = note"
+						<ProjectNoteCard
+							v-for="note in column"
+							:key="note.id"
+							:data-note-id="note.id"
+							:note="note"
+							:can-modify="canModify(note)"
+							@edit="startEditing(note)"
+							@delete="confirmDelete(note)"
 						/>
 					</div>
-				</header>
-				<p class="help mbe-2">
-					{{ $t('project.notes.updatedBy', {date: formatDateShort(note.updated), user: getDisplayName(note.created_by ?? {})}) }}
-				</p>
-				<div
-					v-if="note.content"
-					class="content"
-					data-user-content
-					v-html="sanitizeProjectDescription(note.content)"
-				/>
-			</article>
-
-			<PaginationEmit
-				:total-pages="totalPages"
-				:current-page="currentPage"
-				@pageChanged="currentPage = $event"
-			/>
-
-			<Modal
-				:enabled="noteToDelete !== null"
-				@close="noteToDelete = null"
-				@submit="doDelete()"
-			>
-				<template #header>
-					<span>{{ $t('project.notes.delete') }}</span>
-				</template>
-				<template #text>
-					<p>{{ $t('project.notes.deleteText') }}</p>
-				</template>
-			</Modal>
+				</div>
+			</template>
 		</div>
-	</CreateEdit>
+
+		<PaginationEmit
+			:total-pages="totalPages"
+			:current-page="currentPage"
+			@pageChanged="currentPage = $event"
+		/>
+
+		<Modal
+			:enabled="deleteDialog !== null"
+			@close="deleteDialog = null"
+			@submit="doDelete()"
+		>
+			<template #header>
+				<span>{{ $t('project.notes.delete') }}</span>
+			</template>
+			<template #text>
+				<p>{{ $t('project.notes.deleteText') }}</p>
+			</template>
+		</Modal>
+	</ProjectWrapper>
 </template>
 
 <style lang="scss" scoped>
-.project-note-header {
-	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: .5rem;
-	margin-block-end: .25rem;
+.note-composer {
+	max-inline-size: 42rem;
+	margin: 0 auto 1.5rem;
 }
 
-.project-note-actions {
-	margin-inline-start: auto;
+.note-composer-trigger {
 	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	inline-size: 100%;
+	min-block-size: 3rem;
+	padding: .75rem 1rem;
+	border: 1px solid var(--card-border-color);
+	border-radius: $radius-large;
+	background: var(--white);
+	box-shadow: var(--shadow-sm);
+	font-weight: 600;
+	text-align: start;
+	color: var(--text-muted);
+	transition: box-shadow $transition, color $transition;
+
+	&:hover {
+		box-shadow: var(--shadow-md);
+		color: var(--text-strong);
+	}
+}
+
+.note-wall {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+
+	&.is-loading {
+		min-block-size: 8rem;
+	}
+}
+
+// A surface of its own: on a project background bare text would be unreadable.
+.note-wall-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: .75rem;
+	inline-size: 100%;
+	max-inline-size: 42rem;
+	margin-inline: auto;
+	padding: 2.5rem 1.5rem;
+	border: 1px dashed var(--grey-300);
+	border-radius: $radius-large;
+	background: var(--white);
+	text-align: center;
+	color: var(--text-muted);
+}
+
+.note-wall-empty-icon {
+	font-size: 2rem;
+	color: var(--grey-400);
+}
+
+.note-columns {
+	display: flex;
+	align-items: flex-start;
+	gap: 1rem;
+}
+
+.note-column {
+	flex: 1 1 0;
+	min-inline-size: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
 }
 </style>
