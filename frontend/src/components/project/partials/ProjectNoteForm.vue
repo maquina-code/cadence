@@ -2,6 +2,7 @@
 import {computed, onMounted, ref, useId} from 'vue'
 
 import Editor from '@/components/input/AsyncEditor'
+import NoteColorPicker from '@/components/project/partials/NoteColorPicker.vue'
 import VisibilitySelect from '@/components/project/partials/VisibilitySelect.vue'
 import type {ProjectNote} from '@/client/generated'
 import {
@@ -9,7 +10,7 @@ import {
 	useUpdateProjectNoteMutation,
 } from '@/client/queries/projectNotes'
 import {isEditorContentEmpty} from '@/helpers/editorContentEmpty'
-import {noteColor} from '@/helpers/projectNoteWall'
+import {isNoteColor, noteColor} from '@/helpers/projectNoteWall'
 import {useAuthStore} from '@/stores/auth'
 
 const props = defineProps<{
@@ -40,11 +41,19 @@ function seedDraft() {
 		isPrivate: props.note === undefined
 			? !props.canWrite
 			: props.note.is_private ?? false,
+		// Kept empty until one is picked, so a note without a colour keeps its automatic one.
+		color: props.note?.color ?? '',
 	}
 }
 
 const isOwn = computed(() => props.note === undefined || props.note.created_by?.id === authStore.info?.id)
-const color = computed(() => props.note === undefined ? null : noteColor(props.note.id))
+// A new note stays white until a colour is picked.
+const color = computed(() => props.note === undefined && !isNoteColor(draft.value.color)
+	? null
+	: noteColor({
+		id: props.note?.id,
+		color: draft.value.color,
+	}))
 
 const formRef = ref<HTMLFormElement | null>(null)
 const titleRef = ref<HTMLInputElement | null>(null)
@@ -87,6 +96,7 @@ async function save() {
 		title,
 		content: isEditorContentEmpty(draft.value.content) ? '' : draft.value.content,
 		is_private: draft.value.isPrivate,
+		color: draft.value.color,
 	}
 	try {
 		if (props.note?.id) {
@@ -146,6 +156,11 @@ async function save() {
 			always-editing
 			:placeholder="$t('project.notes.contentPlaceholder')"
 			:project-id="projectId"
+		/>
+
+		<NoteColorPicker
+			:selected="color"
+			@pick="draft.color = $event"
 		/>
 
 		<div class="note-form-footer">

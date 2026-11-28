@@ -10,19 +10,28 @@ import {
 const notes = (...ids: number[]) => ids.map(id => ({id}))
 
 describe('noteColor', () => {
-	it('gives a note the same colour every time', () => {
-		expect(noteColor(7)).toBe(noteColor(7))
-		expect(NOTE_COLORS).toContain(noteColor(7))
+	it('uses the colour picked for the note', () => {
+		expect(noteColor({id: 1, color: 'green'})).toBe('green')
+		expect(noteColor({id: 2, color: 'green'})).toBe('green')
 	})
 
-	it('spreads consecutive notes over the whole palette', () => {
-		const colors = new Set(notes(1, 2, 3, 4, 5, 6).map(note => noteColor(note.id)))
+	it('gives a note without a colour the same one every time', () => {
+		expect(noteColor({id: 7})).toBe(noteColor({id: 7, color: ''}))
+		expect(NOTE_COLORS).toContain(noteColor({id: 7}))
+	})
+
+	it('ignores a colour outside the palette', () => {
+		expect(noteColor({id: 7, color: 'red'})).toBe(noteColor({id: 7}))
+	})
+
+	it('spreads consecutive notes without a colour over the whole palette', () => {
+		const colors = new Set(notes(1, 2, 3, 4, 5, 6).map(note => noteColor(note)))
 
 		expect(colors.size).toBe(NOTE_COLORS.length)
 	})
 
 	it('still returns a colour without an id', () => {
-		expect(NOTE_COLORS).toContain(noteColor(undefined))
+		expect(NOTE_COLORS).toContain(noteColor({}))
 	})
 })
 

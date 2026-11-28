@@ -9,9 +9,16 @@ export const NOTE_COLORS = [
 
 export type NoteColor = typeof NOTE_COLORS[number]
 
-// A note has no colour of its own in the API, so it gets a stable one from its id.
-export function noteColor(id: number | undefined): NoteColor {
-	return NOTE_COLORS[Math.abs(id ?? 0) % NOTE_COLORS.length]
+export function isNoteColor(value: string | undefined): value is NoteColor {
+	return (NOTE_COLORS as readonly string[]).includes(value ?? '')
+}
+
+// The colour picked for the note, else a stable one from its id: notes stored
+// before colours could be picked have none.
+export function noteColor(note: {id?: number, color?: string}): NoteColor {
+	return isNoteColor(note.color)
+		? note.color
+		: NOTE_COLORS[Math.abs(note.id ?? 0) % NOTE_COLORS.length]
 }
 
 export function noteColumnCount(wallWidth: number, minColumnWidth: number, gap: number, maxColumns: number): number {

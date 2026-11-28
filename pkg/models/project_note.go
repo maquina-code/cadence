@@ -17,6 +17,7 @@
 package models
 
 import (
+	"slices"
 	"time"
 
 	"code.vikunja.io/api/pkg/db"
@@ -33,6 +34,8 @@ type ProjectNote struct {
 	ProjectID int64  `xorm:"bigint not null index" json:"project_id" param:"project" readOnly:"true" doc:"The id of the project this note belongs to. Taken from the URL, not the body."`
 	Title     string `xorm:"varchar(250) not null" json:"title" valid:"required,runelength(1|250)" minLength:"1" maxLength:"250" doc:"The title of the note."`
 	Content   string `xorm:"text null" json:"content" valid:"dbtext" doc:"The body of the note. May contain HTML."`
+	// A name from the sticky-note palette, not a hex value: clients pick the shade per theme.
+	Color string `xorm:"varchar(20) not null default ''" json:"color" maxLength:"20" doc:"The colour of the note: one of yellow, orange, pink, purple, blue or green. Empty leaves the choice to the client."`
 	// Whether only the creator can see this note.
 	IsPrivate bool `xorm:"not null default false" json:"is_private" doc:"true: only the creator sees this note, and read access to the project is enough to create it. false: everyone who can read the project sees it, and changing it needs write access. Only the creator can change this value."`
 
@@ -67,8 +70,29 @@ func getProjectNoteSimple(s *xorm.Session, n *ProjectNote) error {
 	return nil
 }
 
+// ProjectNoteColors are the colours a note can have, besides none.
+var ProjectNoteColors = []string{
+	"yellow",
+	"orange",
+	"pink",
+	"purple",
+	"blue",
+	"green",
+}
+
+func validateProjectNoteColor(color string) error {
+	if color == "" || slices.Contains(ProjectNoteColors, color) {
+		return nil
+	}
+	return ErrInvalidProjectNoteColor{Color: color}
+}
+
 // Create adds a note to a project
 func (n *ProjectNote) Create(s *xorm.Session, a web.Auth) (err error) {
+	if err := validateProjectNoteColor(n.Color); err != nil {
+		return err
+	}
+
 	n.ID = 0
 	n.Created = time.Time{}
 	n.Updated = time.Time{}
@@ -140,12 +164,16 @@ func (n *ProjectNote) ReadAll(s *xorm.Session, a web.Auth, search string, page i
 
 // Update changes a note's title, content and, for its creator, its visibility.
 func (n *ProjectNote) Update(s *xorm.Session, a web.Auth) error {
+	if err := validateProjectNoteColor(n.Color); err != nil {
+		return err
+	}
+
 	saved := &ProjectNote{ID: n.ID, ProjectID: n.ProjectID}
 	if err := getProjectNoteSimple(s, saved); err != nil {
 		return err
 	}
 
-	cols := []string{"title", "content"}
+	cols := []string{"title", "content", "color"}
 	if saved.CreatedByID == a.GetID() {
 		if n.IsPrivate && !saved.IsPrivate {
 			// Making a note private is the same as creating a private one.

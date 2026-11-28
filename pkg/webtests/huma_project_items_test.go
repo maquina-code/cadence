@@ -105,6 +105,25 @@ func TestHumaProjectNotes(t *testing.T) {
 		assert.Contains(t, rec.Body.String(), `"title":"Renamed"`)
 		assert.Contains(t, rec.Body.String(), "Visible to everyone in project 1")
 	})
+	t.Run("Patch the colour", func(t *testing.T) {
+		e, err := setupTestEnv()
+		require.NoError(t, err)
+		token := humaTokenFor(t, &testuser1)
+		rec := humaRequest(t, e, http.MethodPatch, "/api/v2/projects/1/notes/1", `{"color":"blue"}`, token, "application/merge-patch+json")
+		require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
+
+		rec = humaRequest(t, e, http.MethodGet, "/api/v2/projects/1/notes/1", "", token, "")
+		require.Equal(t, http.StatusOK, rec.Code, "body: %s", rec.Body.String())
+		assert.Contains(t, rec.Body.String(), `"color":"blue"`)
+		assert.Contains(t, rec.Body.String(), `"title":"Shared note"`)
+	})
+	t.Run("Colour outside the palette", func(t *testing.T) {
+		e, err := setupTestEnv()
+		require.NoError(t, err)
+		rec := humaRequest(t, e, http.MethodPost, "/api/v2/projects/1/notes", `{"title":"Red","color":"red"}`, humaTokenFor(t, &testuser1), "")
+		assert.Equal(t, http.StatusBadRequest, rec.Code, "body: %s", rec.Body.String())
+		assert.Contains(t, rec.Body.String(), `"code":3024`)
+	})
 	t.Run("Update shared note with read access", func(t *testing.T) {
 		e, err := setupTestEnv()
 		require.NoError(t, err)

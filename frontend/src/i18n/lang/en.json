@@ -685,7 +685,17 @@
       "createSuccess": "The note was created.",
       "updateSuccess": "The note was saved.",
       "deleteSuccess": "The note was deleted.",
-      "onlyCreatorCanChangeVisibility": "Only the person who created this note can change who sees it."
+      "onlyCreatorCanChangeVisibility": "Only the person who created this note can change who sees it.",
+
+      "color": "Note colour",
+      "colors": {
+        "yellow": "Yellow",
+        "orange": "Orange",
+        "pink": "Pink",
+        "purple": "Purple",
+        "blue": "Blue",
+        "green": "Green"
+      }
     },
     "webhooks": {
       "title": "Webhooks",
@@ -1735,6 +1745,7 @@
     "3020": "This project hierarchy is too large to be moved below the chosen parent project.",
     "3022": "This project note does not exist.",
     "3023": "This project file does not exist.",
+    "3024": "A note can only be yellow, orange, pink, purple, blue or green.",
     "4001": "The task title cannot be empty.",
     "4002": "The task does not exist.",
     "4003": "All bulk editing tasks must belong to the same project.",

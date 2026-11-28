@@ -13,13 +13,14 @@ import type {ProjectNote} from '@/client/generated'
 import {
 	projectNotesQuery,
 	useDeleteProjectNoteMutation,
+	useRecolorProjectNoteMutation,
 } from '@/client/queries/projectNotes'
 import {useClampedPage} from '@/composables/useClampedPage'
 import {useDelayedLoading} from '@/composables/useDelayedLoading'
 import {captureFocus} from '@/composables/useFocusAfterRemoval'
 import {useProjectSection} from '@/composables/useProjectSection'
 import {PROJECT_SECTIONS} from '@/constants/projectSections'
-import {buildNoteWall, noteColumnCount} from '@/helpers/projectNoteWall'
+import {buildNoteWall, noteColumnCount, type NoteColor} from '@/helpers/projectNoteWall'
 import {useAuthStore} from '@/stores/auth'
 
 const props = defineProps<{projectId: number}>()
@@ -112,6 +113,16 @@ watch(() => props.projectId, () => {
 	currentPage.value = 1
 	composing.value = false
 })
+
+const recolorMutation = useRecolorProjectNoteMutation()
+
+function recolor(note: ProjectNote, color: NoteColor) {
+	recolorMutation.mutate({
+		projectId: props.projectId,
+		note,
+		color,
+	})
+}
 
 const deleteMutation = useDeleteProjectNoteMutation()
 // Focus is captured on the click that opens the dialog, not on the dialog's own button.
@@ -249,6 +260,7 @@ async function doDelete() {
 							:can-modify="canModify(note)"
 							@edit="startEditing(note)"
 							@delete="confirmDelete(note)"
+							@color="recolor(note, $event)"
 						/>
 					</div>
 				</div>

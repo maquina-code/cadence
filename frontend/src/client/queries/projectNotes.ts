@@ -67,6 +67,36 @@ export function updateProjectNoteMutationOptions() {
 	})
 }
 
+// The note is sent whole because PUT replaces it; is_private is ignored for anyone but its creator.
+export function recolorProjectNoteMutationOptions() {
+	return contextMutationOptions({
+		mutationFn: async ({projectId, note, color}: {projectId: number, note: ProjectNote, color: string}) =>
+			(await projectNotesUpdate({
+				path: {
+					project: projectId,
+					note: note.id ?? 0,
+				},
+				body: {
+					title: note.title ?? '',
+					content: note.content ?? '',
+					is_private: note.is_private ?? false,
+					color,
+				},
+			})).data,
+		// Shown on the click, not after the round trip; no toast, a colour is no news.
+		optimistic: {
+			queryKeys: ({projectId}) => [projectNoteKeys.project(projectId)],
+			update: ({projectId, note, color}, client) => {
+				client.setQueriesData<ProjectNotePage>({queryKey: projectNoteKeys.project(projectId)}, page => page && ({
+					...page,
+					items: page.items.map(item => item.id === note.id ? {...item, color} : item),
+				}))
+			},
+		},
+		onSettled: ({projectId}, client) => client.invalidateQueries({queryKey: projectNoteKeys.project(projectId)}),
+	})
+}
+
 export function deleteProjectNoteMutationOptions() {
 	return contextMutationOptions({
 		mutationFn: async ({projectId, id}: {projectId: number, id: number}) =>
@@ -79,4 +109,5 @@ export function deleteProjectNoteMutationOptions() {
 
 export function useCreateProjectNoteMutation() { return useMutation(createProjectNoteMutationOptions()) }
 export function useUpdateProjectNoteMutation() { return useMutation(updateProjectNoteMutationOptions()) }
+export function useRecolorProjectNoteMutation() { return useMutation(recolorProjectNoteMutationOptions()) }
 export function useDeleteProjectNoteMutation() { return useMutation(deleteProjectNoteMutationOptions()) }
