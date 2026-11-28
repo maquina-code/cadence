@@ -37,6 +37,9 @@ $button-height: 2.25rem;
 // 1.8rem font-size × 1.125 line-height, .3rem padding, 1px border
 $task-title-height: calc(1.8rem * 1.125 + .6rem + 2px);
 $switch-view-height: 2.69rem;
+// The Tasks / Notes / Files bar of a project, with the margin under it.
+$project-sections-height: 2.75rem;
+$project-sections-space: calc(#{$project-sections-height} + 1rem);
 
 $navbar-height: 4rem;
 $navbar-width: 300px;

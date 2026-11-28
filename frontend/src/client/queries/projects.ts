@@ -176,7 +176,7 @@ export function projectQuery(id: number) {
 			return normalizeProject(data)
 		},
 		enabled: id !== 0,
-		// All consumers suppress trash errors; ProjectView renders the notice.
+		// All consumers suppress trash errors; the project pages (ProjectView, notes, files) render the notice.
 		meta: {handlesError: isProjectInTrashError},
 	})
 }

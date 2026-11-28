@@ -1,7 +1,7 @@
 import {
-	keepPreviousData,
 	queryOptions,
 	useMutation,
+	type Query,
 } from '@tanstack/vue-query'
 import {
 	projectNotesCreate,
@@ -28,8 +28,10 @@ export const projectNoteKeys = {
 	list: (projectId: number, page: number) => [...projectNoteKeys.project(projectId), page] as const,
 }
 
+type ProjectNotesKey = ReturnType<typeof projectNoteKeys.list>
+
 export function projectNotesQuery(projectId: number, page: number) {
-	return queryOptions({
+	return queryOptions<ProjectNotePage, Error, ProjectNotePage, ProjectNotesKey>({
 		queryKey: projectNoteKeys.list(projectId, page),
 		queryFn: async ({signal}): Promise<ProjectNotePage> => {
 			const {data} = await projectNotesList({
@@ -39,7 +41,11 @@ export function projectNotesQuery(projectId: number, page: number) {
 			})
 			return toPaginated(data, page)
 		},
-		placeholderData: keepPreviousData,
+		// Not keepPreviousData: it would show the previous project's notes.
+		placeholderData: (
+			previousData: ProjectNotePage | undefined,
+			previousQuery: Query<ProjectNotePage, Error, ProjectNotePage, ProjectNotesKey> | undefined,
+		) => previousQuery?.queryKey[2] === projectId ? previousData : undefined,
 	})
 }
 

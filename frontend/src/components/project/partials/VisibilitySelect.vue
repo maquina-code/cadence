@@ -20,30 +20,32 @@ const value = computed({
 </script>
 
 <template>
-	<div class="field">
-		<label
-			class="label"
-			:for="id"
-		>
-			{{ $t('project.visibility.label') }}
-		</label>
-		<div class="control">
-			<div class="select">
-				<select
-					:id="id"
-					v-model="value"
-					:disabled="props.disabled"
-				>
-					<option
-						value="shared"
-						:disabled="!props.canShare"
+	<div class="field visibility-select">
+		<div class="visibility-select-row">
+			<label
+				class="label"
+				:for="id"
+			>
+				{{ $t('project.visibility.label') }}
+			</label>
+			<div class="control">
+				<div class="select">
+					<select
+						:id="id"
+						v-model="value"
+						:disabled="props.disabled"
 					>
-						{{ $t('project.visibility.shared') }}
-					</option>
-					<option value="private">
-						{{ $t('project.visibility.private') }}
-					</option>
-				</select>
+						<option
+							value="shared"
+							:disabled="!props.canShare"
+						>
+							{{ $t('project.visibility.shared') }}
+						</option>
+						<option value="private">
+							{{ $t('project.visibility.private') }}
+						</option>
+					</select>
+				</div>
 			</div>
 		</div>
 		<p class="help">
@@ -51,3 +53,17 @@ const value = computed({
 		</p>
 	</div>
 </template>
+
+<style lang="scss" scoped>
+// The label sits beside the select: this goes into toolbars and form footers, not full-width forms.
+.visibility-select-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: .25rem .75rem;
+
+	.label {
+		margin-block-end: 0;
+	}
+}
+</style>

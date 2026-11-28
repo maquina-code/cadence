@@ -30,4 +30,23 @@ describe('TipTap edit button', () => {
 	])('isEditEnabled=%s with %j bottom actions shows edit: %s', async (isEditEnabled, actions, expected) => {
 		expect(await editButtonShown(isEditEnabled, actions)).toBe(expected)
 	})
+
+	// A form with its own save and cancel opens existing content ready to type into.
+	it('skips the preview of existing content when alwaysEditing is set', async () => {
+		const wrapper = mount(TipTap, {
+			props: {
+				modelValue: '<p>hello</p>',
+				alwaysEditing: true,
+			},
+			global: {plugins: [i18n]},
+			attachTo: document.body,
+		})
+		await flushPromises()
+
+		expect(wrapper.findAll('button').some(b => b.text() === 'Edit')).toBe(false)
+		expect(wrapper.find('.tiptap__editor').classes()).toContain('tiptap__editor-is-edit-enabled')
+		expect(wrapper.find('[contenteditable]').attributes('contenteditable')).toBe('true')
+
+		wrapper.unmount()
+	})
 })

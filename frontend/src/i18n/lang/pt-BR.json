@@ -647,6 +647,46 @@
         "title": "Favoritos"
       }
     },
+    "sections": {
+      "label": "Seções do projeto"
+    },
+    "visibility": {
+      "label": "Visível para",
+      "private": "Somente eu",
+      "shared": "Todos neste projeto",
+      "privateBadge": "Somente você",
+      "sharedBadge": "Todos",
+      "privateHint": "Somente você verá isto. Acesso de leitura ao projeto é suficiente.",
+      "sharedHint": "Todos que podem ver este projeto verão isto. Você precisa de acesso de escrita ao projeto."
+    },
+    "files": {
+      "title": "Arquivos",
+      "upload": "Enviar arquivos",
+      "dropHint": "Você também pode soltar arquivos em qualquer lugar desta página.",
+      "none": "Ainda não há arquivos neste projeto.",
+      "delete": "Excluir arquivo",
+      "deleteText": "Tem certeza de que deseja excluir este arquivo? Isso não pode ser desfeito.",
+      "deleteSuccess": "O arquivo foi excluído.",
+      "uploadSuccess": "Os arquivos foram enviados.",
+      "uploadFailed": "{name}: {message}"
+    },
+    "notes": {
+      "title": "Notas",
+      "create": "Nova nota",
+      "takeNote": "Criar uma nota…",
+      "none": "Ainda não há notas neste projeto.",
+      "noteTitle": "Título",
+      "contentPlaceholder": "Escreva sua nota aqui…",
+      "showMore": "Mostrar mais",
+      "showLess": "Mostrar menos",
+      "titleRequired": "Dê um título à nota.",
+      "delete": "Excluir nota",
+      "deleteText": "Tem certeza de que deseja excluir esta nota? Isso não pode ser desfeito.",
+      "createSuccess": "A nota foi criada.",
+      "updateSuccess": "A nota foi salva.",
+      "deleteSuccess": "A nota foi excluída.",
+      "onlyCreatorCanChangeVisibility": "Somente quem criou esta nota pode alterar quem a vê."
+    },
     "webhooks": {
       "title": "WebHooks",
       "targetUrl": "URL destino",
@@ -1693,6 +1733,8 @@
     "3018": "Este projeto está na lixeira. Restaure-o primeiro.",
     "3019": "O projeto pai está na lixeira. Restaure-o primeiro.",
     "3020": "A hierarquia deste projeto é grande demais para ser movida para baixo do projeto pai escolhido.",
+    "3022": "Esta nota do projeto não existe.",
+    "3023": "Este arquivo do projeto não existe.",
     "4001": "O título da tarefa não pode ficar vazio.",
     "4002": "A tarefa não existe.",
     "4003": "Todas as tarefas da edição em massa devem pertencer ao mesmo projeto.",
