@@ -57,6 +57,8 @@ func SetupTests() {
 		"labels",
 		"link_shares",
 		"projects",
+		"project_notes",
+		"project_attachments",
 		"project_ancestors",
 		"project_task_counters",
 		"task_index_aliases",

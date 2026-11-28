@@ -1,0 +1,41 @@
+- id: 1
+  project_id: 1
+  title: Shared note
+  content: <p>Visible to everyone in project 1</p>
+  is_private: false
+  created_by_id: 1
+  created: 2018-12-01 15:13:12
+  updated: 2018-12-01 15:13:12
+- id: 2
+  project_id: 1
+  title: Private note
+  content: <p>Only user 1</p>
+  is_private: true
+  created_by_id: 1
+  created: 2018-12-01 15:13:12
+  updated: 2018-12-02 15:13:12
+- id: 3
+  project_id: 3
+  title: Shared note of user 3
+  content: ""
+  is_private: false
+  created_by_id: 3
+  created: 2018-12-01 15:13:12
+  updated: 2018-12-01 15:13:12
+- id: 4
+  project_id: 3
+  title: Private note of user 3
+  content: ""
+  is_private: true
+  created_by_id: 3
+  created: 2018-12-01 15:13:12
+  updated: 2018-12-01 15:13:12
+# User 1 only has read access to project 3
+- id: 5
+  project_id: 3
+  title: Private note of user 1 in a read-only project
+  content: ""
+  is_private: true
+  created_by_id: 1
+  created: 2018-12-01 15:13:12
+  updated: 2018-12-01 15:13:12

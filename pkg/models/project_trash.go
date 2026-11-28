@@ -168,6 +168,11 @@ func hardDeleteProjectTree(s *xorm.Session, p *Project, doer *user.User, ancesto
 		return
 	}
 
+	err = deleteProjectItems(s, p.ID)
+	if err != nil {
+		return
+	}
+
 	_, err = s.Where("default_project_id = ?", p.ID).
 		Cols("default_project_id").
 		Update(&user.User{DefaultProjectID: 0})
