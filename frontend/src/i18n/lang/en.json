@@ -647,6 +647,44 @@
         "title": "Favorites"
       }
     },
+    "visibility": {
+      "label": "Visible to",
+      "private": "Only me",
+      "shared": "Everyone in this project",
+      "privateBadge": "Only you",
+      "sharedBadge": "Everyone",
+      "privateHint": "Only you will see this. Read access to the project is enough.",
+      "sharedHint": "Everyone who can see this project will see this. You need write access to the project."
+    },
+    "files": {
+      "title": "Files",
+      "upload": "Upload files",
+      "none": "There are no files in this project yet.",
+      "name": "Name",
+      "size": "Size",
+      "uploadedBy": "Uploaded by",
+      "delete": "Delete file",
+      "deleteText": "Are you sure you want to delete this file? This cannot be undone.",
+      "deleteSuccess": "The file was deleted.",
+      "uploadSuccess": "The files were uploaded.",
+      "uploadFailed": "{name}: {message}"
+    },
+    "notes": {
+      "title": "Notes",
+      "create": "New note",
+      "none": "There are no notes in this project yet.",
+      "noteTitle": "Title",
+      "titlePlaceholder": "Give your note a title",
+      "contentPlaceholder": "Write your note here…",
+      "titleRequired": "Please give the note a title.",
+      "delete": "Delete note",
+      "deleteText": "Are you sure you want to delete this note? This cannot be undone.",
+      "createSuccess": "The note was created.",
+      "updateSuccess": "The note was saved.",
+      "deleteSuccess": "The note was deleted.",
+      "updatedBy": "Updated {date} by {user}",
+      "onlyCreatorCanChangeVisibility": "Only the person who created this note can change who sees it."
+    },
     "webhooks": {
       "title": "Webhooks",
       "targetUrl": "Target URL",
@@ -1693,6 +1731,8 @@
     "3018": "This project is in the trash. Restore it first.",
     "3019": "The parent project is in the trash. Restore it first.",
     "3020": "This project hierarchy is too large to be moved below the chosen parent project.",
+    "3022": "This project note does not exist.",
+    "3023": "This project file does not exist.",
     "4001": "The task title cannot be empty.",
     "4002": "The task does not exist.",
     "4003": "All bulk editing tasks must belong to the same project.",

@@ -77,6 +77,18 @@
 				{{ $t('menu.share') }}
 			</DropdownItem>
 			<DropdownItem
+				:to="{ name: 'project.files', params: { projectId: project.id } }"
+				icon="paperclip"
+			>
+				{{ $t('project.files.title') }}
+			</DropdownItem>
+			<DropdownItem
+				:to="{ name: 'project.notes', params: { projectId: project.id } }"
+				icon="file"
+			>
+				{{ $t('project.notes.title') }}
+			</DropdownItem>
+			<DropdownItem
 				:to="{ name: 'project.settings.duplicate', params: { projectId: project.id } }"
 				icon="paste"
 			>

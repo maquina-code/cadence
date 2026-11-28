@@ -1470,6 +1470,30 @@ export type PaginatedProject = {
     total_pages?: number;
 };
 
+export type PaginatedProjectAttachment = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items?: Array<ProjectAttachment> | null;
+    page?: number;
+    per_page?: number;
+    total?: number;
+    total_pages?: number;
+};
+
+export type PaginatedProjectNote = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    items?: Array<ProjectNote> | null;
+    page?: number;
+    per_page?: number;
+    total?: number;
+    total_pages?: number;
+};
+
 export type PaginatedProjectView = {
     /**
      * A URL to the JSON Schema for this object.
@@ -1777,6 +1801,48 @@ export type Project = {
     readonly views?: Array<ProjectView> | null;
 };
 
+export type ProjectAttachment = {
+    /**
+     * A timestamp when this file was uploaded. You cannot change this value.
+     */
+    readonly created?: string;
+    /**
+     * The user who uploaded this file.
+     */
+    readonly created_by?: User;
+    /**
+     * Metadata of the uploaded file (name, mime type, size). The bytes are fetched from the download endpoint, not this field.
+     */
+    readonly file?: File;
+    /**
+     * The unique, numeric id of this attachment.
+     */
+    readonly id?: number;
+    /**
+     * true: only the uploader sees this file. false: everyone who can read the project sees it. Set on upload.
+     */
+    readonly is_private?: boolean;
+    /**
+     * The id of the project this attachment belongs to. Taken from the URL, not the body.
+     */
+    readonly project_id?: number;
+};
+
+export type ProjectAttachmentUploadResult = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * Per-file failures. A file that fails here does not fail the whole request; the others still upload.
+     */
+    errors?: Array<AttachmentUploadError> | null;
+    /**
+     * The files that were stored successfully.
+     */
+    success?: Array<ProjectAttachment> | null;
+};
+
 export type ProjectCount = {
     /**
      * A URL to the JSON Schema for this object.
@@ -1817,6 +1883,88 @@ export type ProjectDuplicate = {
      * The id of the project under which the duplicate should be created. Omit or 0 to place the copy at the top level; you need write access to the parent.
      */
     parent_project_id?: number;
+};
+
+export type ProjectNote = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * The body of the note. May contain HTML.
+     */
+    content?: string;
+    /**
+     * A timestamp when this note was created. You cannot change this value.
+     */
+    readonly created?: string;
+    /**
+     * The user who created this note.
+     */
+    readonly created_by?: User;
+    /**
+     * The unique, numeric id of this note.
+     */
+    readonly id?: number;
+    /**
+     * true: only the creator sees this note, and read access to the project is enough to create it. false: everyone who can read the project sees it, and changing it needs write access. Only the creator can change this value.
+     */
+    is_private?: boolean;
+    /**
+     * The id of the project this note belongs to. Taken from the URL, not the body.
+     */
+    readonly project_id?: number;
+    /**
+     * The title of the note.
+     */
+    title?: string;
+    /**
+     * A timestamp when this note was last updated. You cannot change this value.
+     */
+    readonly updated?: string;
+};
+
+export type ProjectNoteReadBody = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * The body of the note. May contain HTML.
+     */
+    content?: string;
+    /**
+     * A timestamp when this note was created. You cannot change this value.
+     */
+    readonly created?: string;
+    /**
+     * The user who created this note.
+     */
+    readonly created_by?: User;
+    /**
+     * The unique, numeric id of this note.
+     */
+    readonly id?: number;
+    /**
+     * true: only the creator sees this note, and read access to the project is enough to create it. false: everyone who can read the project sees it, and changing it needs write access. Only the creator can change this value.
+     */
+    is_private?: boolean;
+    /**
+     * The maximum permission the requesting user has on the note's project (0=read, 1=read/write, 2=admin). A private note can always be changed by its creator, even with read access.
+     */
+    readonly max_permission?: number;
+    /**
+     * The id of the project this note belongs to. Taken from the URL, not the body.
+     */
+    readonly project_id?: number;
+    /**
+     * The title of the note.
+     */
+    title?: string;
+    /**
+     * A timestamp when this note was last updated. You cannot change this value.
+     */
+    readonly updated?: string;
 };
 
 export type ProjectReadBody = {
@@ -4782,6 +4930,22 @@ export type PaginatedProjectWritable = {
     total_pages?: number;
 };
 
+export type PaginatedProjectAttachmentWritable = {
+    items?: Array<ProjectAttachmentWritable> | null;
+    page?: number;
+    per_page?: number;
+    total?: number;
+    total_pages?: number;
+};
+
+export type PaginatedProjectNoteWritable = {
+    items?: Array<ProjectNoteWritable> | null;
+    page?: number;
+    per_page?: number;
+    total?: number;
+    total_pages?: number;
+};
+
 export type PaginatedProjectViewWritable = {
     items?: Array<ProjectViewWritable> | null;
     page?: number;
@@ -4957,6 +5121,21 @@ export type ProjectWritable = {
     title?: string;
 };
 
+export type ProjectAttachmentWritable = {
+    [key: string]: never;
+};
+
+export type ProjectAttachmentUploadResultWritable = {
+    /**
+     * Per-file failures. A file that fails here does not fail the whole request; the others still upload.
+     */
+    errors?: Array<AttachmentUploadError> | null;
+    /**
+     * The files that were stored successfully.
+     */
+    success?: Array<ProjectAttachmentWritable> | null;
+};
+
 export type ProjectCountWritable = {
     /**
      * Live sub-projects at any depth, which move to the trash with the project.
@@ -4985,6 +5164,36 @@ export type ProjectDuplicateWritable = {
      * The id of the project under which the duplicate should be created. Omit or 0 to place the copy at the top level; you need write access to the parent.
      */
     parent_project_id?: number;
+};
+
+export type ProjectNoteWritable = {
+    /**
+     * The body of the note. May contain HTML.
+     */
+    content?: string;
+    /**
+     * true: only the creator sees this note, and read access to the project is enough to create it. false: everyone who can read the project sees it, and changing it needs write access. Only the creator can change this value.
+     */
+    is_private?: boolean;
+    /**
+     * The title of the note.
+     */
+    title?: string;
+};
+
+export type ProjectNoteReadBodyWritable = {
+    /**
+     * The body of the note. May contain HTML.
+     */
+    content?: string;
+    /**
+     * true: only the creator sees this note, and read access to the project is enough to create it. false: everyone who can read the project sees it, and changing it needs write access. Only the creator can change this value.
+     */
+    is_private?: boolean;
+    /**
+     * The title of the note.
+     */
+    title?: string;
 };
 
 export type ProjectReadBodyWritable = {
@@ -8376,6 +8585,153 @@ export type ProjectsDuplicateResponses = {
 
 export type ProjectsDuplicateResponse = ProjectsDuplicateResponses[keyof ProjectsDuplicateResponses];
 
+export type ProjectAttachmentsListData = {
+    body?: never;
+    path: {
+        /**
+         * The id of the project whose files to list.
+         */
+        project: number;
+    };
+    query?: {
+        /**
+         * 1-based page number.
+         */
+        page?: number;
+        /**
+         * Items per page. Defaults to the instance's configured maximum (service.maxitemsperpage, reported as max_items_per_page by /info) and is silently capped at it; asking for more is not an error.
+         */
+        per_page?: number;
+        /**
+         * Search query; filters the list to items matching this string.
+         */
+        q?: string;
+    };
+    url: '/projects/{project}/attachments';
+};
+
+export type ProjectAttachmentsListErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectAttachmentsListError = ProjectAttachmentsListErrors[keyof ProjectAttachmentsListErrors];
+
+export type ProjectAttachmentsListResponses = {
+    /**
+     * OK
+     */
+    200: PaginatedProjectAttachment;
+};
+
+export type ProjectAttachmentsListResponse = ProjectAttachmentsListResponses[keyof ProjectAttachmentsListResponses];
+
+export type ProjectAttachmentsUploadData = {
+    body: {
+        files: Array<Blob | File>;
+        /**
+         * true: only you see these files, and read access to the project is enough. false (default): everyone who can read the project sees them, and uploading needs write access.
+         */
+        is_private?: boolean;
+    };
+    path: {
+        /**
+         * The id of the project to add the files to.
+         */
+        project: number;
+    };
+    query?: never;
+    url: '/projects/{project}/attachments';
+};
+
+export type ProjectAttachmentsUploadErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectAttachmentsUploadError = ProjectAttachmentsUploadErrors[keyof ProjectAttachmentsUploadErrors];
+
+export type ProjectAttachmentsUploadResponses = {
+    /**
+     * Created
+     */
+    201: ProjectAttachmentUploadResult;
+};
+
+export type ProjectAttachmentsUploadResponse = ProjectAttachmentsUploadResponses[keyof ProjectAttachmentsUploadResponses];
+
+export type ProjectAttachmentsDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * The id of the project the file belongs to.
+         */
+        project: number;
+        /**
+         * The id of the file to delete.
+         */
+        attachment: number;
+    };
+    query?: never;
+    url: '/projects/{project}/attachments/{attachment}';
+};
+
+export type ProjectAttachmentsDeleteErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectAttachmentsDeleteError = ProjectAttachmentsDeleteErrors[keyof ProjectAttachmentsDeleteErrors];
+
+export type ProjectAttachmentsDeleteResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type ProjectAttachmentsDeleteResponse = ProjectAttachmentsDeleteResponses[keyof ProjectAttachmentsDeleteResponses];
+
+export type ProjectAttachmentsDownloadData = {
+    body?: never;
+    path: {
+        /**
+         * The id of the project the file belongs to.
+         */
+        project: number;
+        /**
+         * The id of the file to download.
+         */
+        attachment: number;
+    };
+    query?: never;
+    url: '/projects/{project}/attachments/{attachment}';
+};
+
+export type ProjectAttachmentsDownloadErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectAttachmentsDownloadError = ProjectAttachmentsDownloadErrors[keyof ProjectAttachmentsDownloadErrors];
+
+export type ProjectAttachmentsDownloadResponses = {
+    /**
+     * The file bytes. The Content-Type header carries the file's mime type.
+     */
+    200: Blob | File;
+};
+
+export type ProjectAttachmentsDownloadResponse = ProjectAttachmentsDownloadResponses[keyof ProjectAttachmentsDownloadResponses];
+
 export type ProjectsBackgroundDeleteData = {
     body?: never;
     path: {
@@ -8494,6 +8850,225 @@ export type ProjectsBackgroundUploadResponses = {
 };
 
 export type ProjectsBackgroundUploadResponse = ProjectsBackgroundUploadResponses[keyof ProjectsBackgroundUploadResponses];
+
+export type ProjectNotesListData = {
+    body?: never;
+    path: {
+        /**
+         * The id of the project whose notes to list.
+         */
+        project: number;
+    };
+    query?: {
+        /**
+         * How rich-text fields are exchanged. See the API description.
+         */
+        format?: 'html' | 'markdown';
+        /**
+         * 1-based page number.
+         */
+        page?: number;
+        /**
+         * Items per page. Defaults to the instance's configured maximum (service.maxitemsperpage, reported as max_items_per_page by /info) and is silently capped at it; asking for more is not an error.
+         */
+        per_page?: number;
+        /**
+         * Search query; filters the list to items matching this string.
+         */
+        q?: string;
+    };
+    url: '/projects/{project}/notes';
+};
+
+export type ProjectNotesListErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectNotesListError = ProjectNotesListErrors[keyof ProjectNotesListErrors];
+
+export type ProjectNotesListResponses = {
+    /**
+     * OK
+     */
+    200: PaginatedProjectNote;
+};
+
+export type ProjectNotesListResponse = ProjectNotesListResponses[keyof ProjectNotesListResponses];
+
+export type ProjectNotesCreateData = {
+    body: ProjectNoteWritable;
+    path: {
+        project: number;
+    };
+    query?: {
+        /**
+         * How rich-text fields are exchanged. See the API description.
+         */
+        format?: 'html' | 'markdown';
+    };
+    url: '/projects/{project}/notes';
+};
+
+export type ProjectNotesCreateErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectNotesCreateError = ProjectNotesCreateErrors[keyof ProjectNotesCreateErrors];
+
+export type ProjectNotesCreateResponses = {
+    /**
+     * Created
+     */
+    201: ProjectNote;
+};
+
+export type ProjectNotesCreateResponse = ProjectNotesCreateResponses[keyof ProjectNotesCreateResponses];
+
+export type ProjectNotesDeleteData = {
+    body?: never;
+    path: {
+        project: number;
+        note: number;
+    };
+    query?: never;
+    url: '/projects/{project}/notes/{note}';
+};
+
+export type ProjectNotesDeleteErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectNotesDeleteError = ProjectNotesDeleteErrors[keyof ProjectNotesDeleteErrors];
+
+export type ProjectNotesDeleteResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type ProjectNotesDeleteResponse = ProjectNotesDeleteResponses[keyof ProjectNotesDeleteResponses];
+
+export type ProjectNotesReadData = {
+    body?: never;
+    headers?: {
+        /**
+         * Succeeds if the server's resource matches one of the passed values.
+         */
+        'If-Match'?: Array<string> | null;
+        /**
+         * Succeeds if the server's resource matches none of the passed values. On writes, the special value * may be used to match any existing value.
+         */
+        'If-None-Match'?: Array<string> | null;
+        /**
+         * Succeeds if the server's resource date is more recent than the passed date.
+         */
+        'If-Modified-Since'?: string;
+        /**
+         * Succeeds if the server's resource date is older or the same as the passed date.
+         */
+        'If-Unmodified-Since'?: string;
+    };
+    path: {
+        project: number;
+        note: number;
+    };
+    query?: {
+        /**
+         * How rich-text fields are exchanged. See the API description.
+         */
+        format?: 'html' | 'markdown';
+    };
+    url: '/projects/{project}/notes/{note}';
+};
+
+export type ProjectNotesReadErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectNotesReadError = ProjectNotesReadErrors[keyof ProjectNotesReadErrors];
+
+export type ProjectNotesReadResponses = {
+    /**
+     * OK
+     */
+    200: ProjectNoteReadBody;
+};
+
+export type ProjectNotesReadResponse = ProjectNotesReadResponses[keyof ProjectNotesReadResponses];
+
+export type PatchProjectNotesReadData = {
+    body: Array<JsonPatchOp> | null;
+    path: {
+        project: number;
+        note: number;
+    };
+    query?: never;
+    url: '/projects/{project}/notes/{note}';
+};
+
+export type PatchProjectNotesReadErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type PatchProjectNotesReadError = PatchProjectNotesReadErrors[keyof PatchProjectNotesReadErrors];
+
+export type PatchProjectNotesReadResponses = {
+    /**
+     * OK
+     */
+    200: ProjectNote;
+};
+
+export type PatchProjectNotesReadResponse = PatchProjectNotesReadResponses[keyof PatchProjectNotesReadResponses];
+
+export type ProjectNotesUpdateData = {
+    body: ProjectNoteReadBodyWritable;
+    path: {
+        project: number;
+        note: number;
+    };
+    query?: {
+        /**
+         * How rich-text fields are exchanged. See the API description.
+         */
+        format?: 'html' | 'markdown';
+    };
+    url: '/projects/{project}/notes/{note}';
+};
+
+export type ProjectNotesUpdateErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectNotesUpdateError = ProjectNotesUpdateErrors[keyof ProjectNotesUpdateErrors];
+
+export type ProjectNotesUpdateResponses = {
+    /**
+     * OK
+     */
+    200: ProjectNote;
+};
+
+export type ProjectNotesUpdateResponse = ProjectNotesUpdateResponses[keyof ProjectNotesUpdateResponses];
 
 export type SharesListData = {
     body?: never;
