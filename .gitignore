@@ -55,3 +55,6 @@ PLAN.md
 plans/
 /.crush/
 /.playwright-mcp
+
+# Local secrets (production database access)
+.env

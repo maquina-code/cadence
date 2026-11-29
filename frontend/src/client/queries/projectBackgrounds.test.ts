@@ -10,6 +10,7 @@ const sdk = vi.hoisted(() => ({
 	projectsBackgroundGet: vi.fn(),
 	projectsBackgroundUnsplashSet: vi.fn(),
 	projectsBackgroundUpload: vi.fn(),
+	projectsBackgroundColorSet: vi.fn(),
 	projectsBackgroundDelete: vi.fn(),
 	projectsRead: vi.fn(),
 }))
@@ -35,6 +36,7 @@ import {
 	deleteProjectBackgroundMutationOptions,
 	projectBackgroundKeys,
 	projectBackgroundQuery,
+	setColorProjectBackgroundMutationOptions,
 	setUnsplashProjectBackgroundMutationOptions,
 	unsplashAuthor,
 	unsplashBackgroundSearchQuery,
@@ -149,7 +151,7 @@ const mutations = [
 		mock: sdk.projectsBackgroundUnsplashSet,
 		run: () => execute(setUnsplashProjectBackgroundMutationOptions(), {projectId: 7, imageId: 'image-1'}),
 		response: backgroundResponse,
-		expected: {background_information: backgroundInformation, background_blur_hash: blurHash},
+		expected: {background_information: backgroundInformation, background_blur_hash: blurHash, background_color: ''},
 	},
 	{
 		name: 'upload',
@@ -158,14 +160,21 @@ const mutations = [
 			projectId: 7, file: new File(['background'], 'background.png', {type: 'image/png'}),
 		}),
 		response: backgroundResponse,
-		expected: {background_information: backgroundInformation, background_blur_hash: blurHash},
+		expected: {background_information: backgroundInformation, background_blur_hash: blurHash, background_color: ''},
 	},
 	{
 		name: 'delete',
 		mock: sdk.projectsBackgroundDelete,
 		run: () => execute(deleteProjectBackgroundMutationOptions(), {projectId: 7}),
 		response: {id: 7},
-		expected: {background_information: null, background_blur_hash: ''},
+		expected: {background_information: null, background_blur_hash: '', background_color: ''},
+	},
+	{
+		name: 'colour',
+		mock: sdk.projectsBackgroundColorSet,
+		run: () => execute(setColorProjectBackgroundMutationOptions(), {projectId: 7, color: '0c66e4'}),
+		response: {id: 7, background_information: null, background_blur_hash: '', background_color: '0c66e4'},
+		expected: {background_information: null, background_blur_hash: '', background_color: '0c66e4'},
 	},
 ]
 
@@ -201,14 +210,17 @@ describe('project background mutations', () => {
 		sdk.projectsBackgroundUnsplashSet.mockResolvedValue({data: backgroundResponse})
 		sdk.projectsBackgroundUpload.mockResolvedValue({data: backgroundResponse})
 		sdk.projectsBackgroundDelete.mockResolvedValue({data: {id: 7}})
+		sdk.projectsBackgroundColorSet.mockResolvedValue({data: {id: 7, background_color: '0c66e4'}})
 
 		await execute(setUnsplashProjectBackgroundMutationOptions(), {projectId: 7, imageId: 'image-1'})
 		await execute(uploadProjectBackgroundMutationOptions(), {projectId: 7, file})
 		await execute(deleteProjectBackgroundMutationOptions(), {projectId: 7})
+		await execute(setColorProjectBackgroundMutationOptions(), {projectId: 7, color: '0c66e4'})
 
 		expect(sdk.projectsBackgroundUnsplashSet).toHaveBeenCalledWith({path: {project: 7}, body: {id: 'image-1'}})
 		expect(sdk.projectsBackgroundUpload).toHaveBeenCalledWith({path: {project: 7}, body: {background: file}})
 		expect(sdk.projectsBackgroundDelete).toHaveBeenCalledWith({path: {project: 7}})
+		expect(sdk.projectsBackgroundColorSet).toHaveBeenCalledWith({path: {project: 7}, body: {color: '0c66e4'}})
 	})
 
 	it.each(mutations)('does not materialize unmounted caches after $name', async ({mock, run, response}) => {

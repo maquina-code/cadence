@@ -24,6 +24,7 @@ const goBack = vi.hoisted(() => vi.fn())
 const success = vi.hoisted(() => vi.fn())
 const backgrounds = vi.hoisted(() => ({
 	deleteProjectBackground: vi.fn(),
+	setColorProjectBackground: vi.fn(),
 	setUnsplashProjectBackground: vi.fn(),
 	uploadProjectBackground: vi.fn(),
 }))
@@ -33,6 +34,7 @@ vi.mock('@/client/generated', async importOriginal => ({
 	projectsBackgroundDelete: async ({path}: {path: {project: number}}) => ({
 		data: await backgrounds.deleteProjectBackground(path.project),
 	}),
+	projectsBackgroundColorSet: async (input: unknown) => ({data: await backgrounds.setColorProjectBackground(input)}),
 	projectsBackgroundUnsplashSet: async (input: unknown) => ({data: await backgrounds.setUnsplashProjectBackground(input)}),
 	projectsBackgroundUpload: async (input: unknown) => ({data: await backgrounds.uploadProjectBackground(input)}),
 }))
@@ -60,7 +62,7 @@ vi.mock('@tanstack/vue-query', async importOriginal => {
 })
 
 vi.mock('@/stores/config', () => ({
-	useConfigStore: () => ({enabled_background_providers: ['unsplash', 'upload']}),
+	useConfigStore: () => ({enabled_background_providers: ['color', 'unsplash', 'upload']}),
 }))
 
 vi.mock('@/message', () => ({error: vi.fn(), success}))
@@ -79,6 +81,7 @@ vi.mock('vue-i18n', async importOriginal => ({
 }))
 
 import UnsplashBackgroundThumbnail from '@/components/project/partials/UnsplashBackgroundThumbnail.vue'
+import {BACKGROUND_COLORS} from '@/helpers/projectBackgroundColor'
 import ProjectSettingsBackground from './ProjectSettingsBackground.vue'
 
 const CreateEditStub = defineComponent({template: '<div><slot /><slot name="footer" /></div>'})
@@ -100,7 +103,7 @@ function mountView() {
 	return shallowMount(ProjectSettingsBackground, {
 		global: {
 			plugins: [[VueQueryPlugin, {queryClient}]],
-			stubs: {BaseButton: BaseButtonStub, CreateEdit: CreateEditStub, XButton: XButtonStub},
+			stubs: {BaseButton: BaseButtonStub, CreateEdit: CreateEditStub, XButton: XButtonStub, Icon: true},
 			mocks: {$t: (key: string) => key},
 			directives: {focus: () => {}, tooltip: () => {}},
 		},
@@ -130,6 +133,7 @@ describe('ProjectSettingsBackground', () => {
 		refetchSearch.mockClear()
 		success.mockClear()
 		backgrounds.deleteProjectBackground.mockReset()
+		backgrounds.setColorProjectBackground.mockReset()
 		backgrounds.setUnsplashProjectBackground.mockReset()
 		backgrounds.uploadProjectBackground.mockReset()
 	})
@@ -179,6 +183,63 @@ describe('ProjectSettingsBackground', () => {
 
 		expect(thumbnails).toHaveLength(1)
 		expect(thumbnails[0].props('image')).toMatchObject({id: 'with-id'})
+	})
+
+	it('sets a palette colour as the background and caches it', async () => {
+		backgrounds.setColorProjectBackground.mockResolvedValue(project({
+			background_information: null,
+			background_blur_hash: '',
+			background_color: '1f845a',
+		}))
+		const wrapper = mountView()
+
+		const swatches = wrapper.findAll('.color-swatch')
+		// The palette plus the custom colour.
+		expect(swatches).toHaveLength(BACKGROUND_COLORS.length + 1)
+		await swatches[BACKGROUND_COLORS.findIndex(option => option.name === 'green')].trigger('click')
+		await flushPromises()
+
+		expect(backgrounds.setColorProjectBackground).toHaveBeenCalledWith({path: {project: 7}, body: {color: '1f845a'}})
+		expect(queryClient.getQueryData<ProjectResponse>(projectKeys.detail(7)))
+			.toMatchObject({background_information: null, background_blur_hash: '', background_color: '1f845a'})
+		expect(success).toHaveBeenCalled()
+	})
+
+	it('marks the current colour, skips re-sending it and offers to remove it', async () => {
+		state.project = ref(project({background_information: null, background_blur_hash: '', background_color: '0c66e4'}))
+		const wrapper = mountView()
+
+		const pressed = wrapper.findAll('.color-swatch[aria-pressed="true"]')
+		expect(pressed).toHaveLength(1)
+		expect(pressed[0].attributes('style')).toContain('linear-gradient')
+		expect(findButton(wrapper, 'project.background.remove')).toBeDefined()
+
+		await pressed[0].trigger('click')
+		await flushPromises()
+		expect(backgrounds.setColorProjectBackground).not.toHaveBeenCalled()
+	})
+
+	it('sets a custom colour once the native picker is closed', async () => {
+		backgrounds.setColorProjectBackground.mockResolvedValue(project({background_information: null, background_color: '123456'}))
+		const wrapper = mountView()
+
+		const input = wrapper.find<HTMLInputElement>('input[type="color"]')
+		input.element.value = '#123456'
+		await input.trigger('change')
+		await flushPromises()
+
+		expect(backgrounds.setColorProjectBackground).toHaveBeenCalledWith({path: {project: 7}, body: {color: '123456'}})
+	})
+
+	it('shows a custom colour on the custom swatch', () => {
+		state.project = ref(project({background_information: null, background_color: '123456'}))
+		const wrapper = mountView()
+
+		const custom = wrapper.find('.color-swatch.is-custom')
+		expect(custom.classes()).toContain('is-selected')
+		expect(custom.attributes('style')).toContain('linear-gradient')
+		expect(wrapper.find<HTMLInputElement>('input[type="color"]').element.value).toBe('#123456')
+		expect(wrapper.findAll('.color-swatch[aria-pressed="true"]')).toHaveLength(0)
 	})
 
 	it('shows a retry button when the unsplash search failed and refetches on click', async () => {

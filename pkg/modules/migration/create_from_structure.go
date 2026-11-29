@@ -276,6 +276,7 @@ func createProjectWithEverything(s *xorm.Session, project *models.ProjectWithTas
 	tasks := project.Tasks
 	originalBuckets := project.Buckets
 	originalBackgroundInformation := project.BackgroundInformation
+	originalBackgroundColor := project.BackgroundColor
 	needsDefaultBucket := false
 	oldViews := project.Views
 
@@ -343,6 +344,18 @@ func createProjectWithEverything(s *xorm.Session, project *models.ProjectWithTas
 			}
 
 			log.Debugf("[creating structure] Created a background file for project %d", project.ID)
+		}
+	}
+
+	// A background image wins: a project has one background or the other.
+	// ProjectWithTasksAndBuckets shadows BackgroundFileID, hence the explicit Project.
+	if project.Project.BackgroundFileID == 0 && originalBackgroundColor != "" {
+		if _, valid := models.NormalizeBackgroundColor(originalBackgroundColor); valid {
+			if err = project.SetBackgroundColor(s, originalBackgroundColor); err != nil {
+				return err
+			}
+		} else {
+			log.Debugf("[creating structure] Ignoring the invalid background color %q of project %d", originalBackgroundColor, project.ID)
 		}
 	}
 

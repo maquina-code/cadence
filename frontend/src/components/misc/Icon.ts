@@ -22,6 +22,7 @@ import {
 	faCheckDouble,
 	faChessKnight,
 	faChevronDown,
+	faCircleHalfStroke,
 	faCircleInfo,
 	faCloudDownloadAlt,
 	faCloudUploadAlt,
@@ -29,6 +30,7 @@ import {
 	faCoffee,
 	faCog,
 	faCopy,
+	faDesktop,
 	faDownload,
 	faEllipsisH,
 	faEllipsisV,
@@ -53,7 +55,9 @@ import {
 	faListOl,
 	faLock,
 	faMinus,
+	faMoon,
 	faNoteSticky,
+	faPalette,
 	faPaperclip,
 	faPaste,
 	faPen,
@@ -70,6 +74,7 @@ import {
 	faSort,
 	faSortUp,
 	faStar as faStarSolid,
+	faSun as faSunSolid,
 	faStop,
 	faTachometerAlt,
 	faTags,
@@ -145,6 +150,7 @@ library.add(faCheck)
 library.add(faCheckDouble)
 library.add(faChessKnight)
 library.add(faChevronDown)
+library.add(faCircleHalfStroke)
 library.add(faCircleInfo)
 library.add(faCircleQuestion)
 library.add(faClock)
@@ -155,6 +161,7 @@ library.add(faCoffee)
 library.add(faCog)
 library.add(faComments)
 library.add(faCopy)
+library.add(faDesktop)
 library.add(faDownload)
 library.add(faEllipsisH)
 library.add(faEllipsisV)
@@ -176,6 +183,7 @@ library.add(faListOl)
 library.add(faLock)
 library.add(faMinus)
 library.add(faNoteSticky)
+library.add(faPalette)
 library.add(faPaperclip)
 library.add(faPaste)
 library.add(faPen)
@@ -195,7 +203,9 @@ library.add(faSortUp)
 library.add(faStar)
 library.add(faStarSolid)
 library.add(faStop)
+library.add(faMoon)
 library.add(faSun)
+library.add(faSunSolid)
 library.add(faTachometerAlt)
 library.add(faTags)
 library.add(faTasks)

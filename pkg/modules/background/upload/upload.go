@@ -65,6 +65,8 @@ func (p *Provider) Set(s *xorm.Session, img *background.Image, project *models.P
 	}
 
 	project.BackgroundInformation = &models.ProjectBackgroundType{Type: models.ProjectBackgroundUpload}
+	// SetProjectBackground clears a background colour in the db; keep the struct in line.
+	project.BackgroundColor = ""
 
 	return models.SetProjectBackground(s, project.ID, file, project.BackgroundBlurHash)
 }

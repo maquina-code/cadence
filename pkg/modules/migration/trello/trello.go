@@ -298,6 +298,9 @@ func convertTrelloDataToVikunja(organizationName string, trelloData []*trello.Bo
 				log.Debugf("[Trello Migration] Downloaded background %s for board %s", board.Prefs.BackgroundImage, board.ID)
 				project.BackgroundInformation = buf
 			}
+		} else if color, valid := models.NormalizeBackgroundColor(board.Prefs.BackgroundColor); valid {
+			log.Debugf("[Trello Migration] Board %s has the background color %s", board.ID, color)
+			project.BackgroundColor = color
 		} else {
 			log.Debugf("[Trello Migration] Board %s does not have a background image, not copying...", board.ID)
 		}

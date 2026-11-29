@@ -92,6 +92,7 @@ func (pd *ProjectDuplicate) Create(s *xorm.Session, doer web.Auth) (err error) {
 	pd.Project.OwnerID = doer.GetID()
 	pd.Project.Title += " - duplicate"
 	sourceBackgroundFileID, sourceBlurHash := pd.Project.BackgroundFileID, pd.Project.BackgroundBlurHash
+	sourceBackgroundColor := pd.Project.BackgroundColor
 	err = CreateProject(s, pd.Project, doer, false, false)
 	if err != nil {
 		// If there is no available unique project identifier, just reset it.
@@ -121,6 +122,12 @@ func (pd *ProjectDuplicate) Create(s *xorm.Session, doer web.Auth) (err error) {
 	err = duplicateProjectBackground(s, pd, sourceBackgroundFileID, sourceBlurHash, doer)
 	if err != nil {
 		return
+	}
+	if sourceBackgroundFileID == 0 && sourceBackgroundColor != "" {
+		err = pd.Project.SetBackgroundColor(s, sourceBackgroundColor)
+		if err != nil {
+			return
+		}
 	}
 
 	if pd.DuplicateShares {

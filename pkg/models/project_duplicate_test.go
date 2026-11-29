@@ -87,6 +87,32 @@ func TestProjectDuplicate(t *testing.T) {
 		testProjectDuplicate(t, 35, 6)
 	})
 
+	t.Run("duplicate project with a background colour", func(t *testing.T) {
+		files.InitTestFileFixtures(t)
+		db.LoadAndAssertFixtures(t)
+		s := db.NewSession()
+		defer s.Close()
+
+		// Project 35 starts with background file 1; the colour replaces it.
+		source := &Project{ID: 35}
+		has, err := s.Get(source)
+		require.NoError(t, err)
+		require.True(t, has)
+		require.NoError(t, source.SetBackgroundColor(s, "0c66e4"))
+
+		u := &user.User{ID: 6}
+		l := &ProjectDuplicate{ProjectID: 35}
+		can, err := l.CanCreate(s, u)
+		require.NoError(t, err)
+		require.True(t, can)
+		require.NoError(t, l.Create(s, u))
+		require.NoError(t, s.Commit())
+
+		assert.Equal(t, "0c66e4", l.Project.BackgroundColor)
+		assert.Zero(t, l.Project.BackgroundFileID)
+		db.AssertExists(t, "projects", map[string]interface{}{"id": l.Project.ID, "background_color": "0c66e4"}, false)
+	})
+
 	t.Run("buckets above the per-view cap are copied", func(t *testing.T) {
 		files.InitTestFileFixtures(t)
 		db.LoadAndAssertFixtures(t)

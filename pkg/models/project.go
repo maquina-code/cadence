@@ -19,6 +19,7 @@ package models
 import (
 	"fmt"
 	"math"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -65,6 +66,8 @@ type Project struct {
 	BackgroundInformation interface{} `xorm:"-" json:"background_information" readOnly:"true" doc:"Extra information about the background (e.g. attribution). When not null, the background is available at /projects/{projectID}/background."`
 	// Contains a very small version of the project background to use as a blurry preview until the actual background is loaded. Check out https://blurha.sh/ to learn how it works.
 	BackgroundBlurHash string `xorm:"varchar(50) null" json:"background_blur_hash" readOnly:"true" doc:"A small BlurHash preview of the project background, shown until the real background loads. See https://blurha.sh/."`
+	// The colour of a solid colour background, as hex without the leading #. Empty unless the project has one; a project has either a background image or a background colour, never both.
+	BackgroundColor string `xorm:"varchar(6) null" json:"background_color" readOnly:"true" doc:"The colour of a solid-colour project background, as 6 lowercase hex digits without the leading #. Empty unless the project has a colour background; set it with PUT /projects/{project}/backgrounds/color. A project has either a background image (see background_information) or a background colour, never both."`
 
 	// True if a project is a favorite. Favorite projects show up in a separate parent project. This value depends on the user making the call to the api.
 	IsFavorite bool `xorm:"-" json:"is_favorite" doc:"Whether the project is a favorite of the requesting user. This value is per-user and depends on who makes the call."`
@@ -1006,6 +1009,7 @@ func CreateProject(s *xorm.Session, project *Project, auth web.Auth, createBackl
 	project.ID = 0
 	project.BackgroundFileID = 0
 	project.BackgroundBlurHash = ""
+	project.BackgroundColor = ""
 	if doer.IsBot() {
 		project.OwnerID = doer.BotOwnerID
 		owner, err := user.GetUserByID(s, doer.BotOwnerID)
@@ -1488,7 +1492,8 @@ func (p *Project) DeleteBackgroundFileIfExists(s *xorm.Session) (err error) {
 	return err
 }
 
-// SetProjectBackground sets a background file as project background in the db
+// SetProjectBackground sets a background file as project background in the db.
+// It replaces a background colour, if the project had one.
 func SetProjectBackground(s *xorm.Session, projectID int64, background *files.File, blurHash string) (err error) {
 	l := &Project{
 		ID:                 projectID,
@@ -1497,7 +1502,7 @@ func SetProjectBackground(s *xorm.Session, projectID int64, background *files.Fi
 	}
 	_, err = s.
 		Where("id = ?", l.ID).
-		Cols("background_file_id", "background_blur_hash").
+		Cols("background_file_id", "background_blur_hash", "background_color").
 		Update(l)
 	return
 }
@@ -1506,7 +1511,7 @@ func SetProjectBackground(s *xorm.Session, projectID int64, background *files.Fi
 func ClearProjectBackground(s *xorm.Session, projectID int64) (err error) {
 	_, err = s.
 		Where("id = ?", projectID).
-		Cols("background_file_id", "background_blur_hash").
+		Cols("background_file_id", "background_blur_hash", "background_color").
 		Update(&Project{})
 	return
 }
@@ -1521,7 +1526,39 @@ func (p *Project) RemoveBackground(s *xorm.Session) error {
 	}
 	p.BackgroundFileID = 0
 	p.BackgroundBlurHash = ""
+	p.BackgroundColor = ""
 	return nil
+}
+
+var backgroundColorPattern = regexp.MustCompile(`^[0-9a-f]{6}$`)
+
+// NormalizeBackgroundColor turns "#0C66E4" or "0c66e4" into "0c66e4". It reports
+// false for anything that is not six hex digits.
+func NormalizeBackgroundColor(color string) (string, bool) {
+	color = strings.ToLower(strings.TrimPrefix(strings.TrimSpace(color), "#"))
+	return color, backgroundColorPattern.MatchString(color)
+}
+
+// SetBackgroundColor makes a solid colour the project background. It deletes the
+// background image, if there is one: a project has one background or the other.
+func (p *Project) SetBackgroundColor(s *xorm.Session, color string) error {
+	normalized, valid := NormalizeBackgroundColor(color)
+	if !valid {
+		return ErrInvalidData{Message: "The background color must be six hex digits, like 0c66e4."}
+	}
+	if err := p.DeleteBackgroundFileIfExists(s); err != nil {
+		return err
+	}
+	p.BackgroundFileID = 0
+	p.BackgroundBlurHash = ""
+	p.BackgroundInformation = nil
+	p.BackgroundColor = normalized
+	// Updating p itself also moves p.Updated, which the read ETag is built from.
+	_, err := s.
+		Where("id = ?", p.ID).
+		Cols("background_file_id", "background_blur_hash", "background_color").
+		Update(p)
+	return err
 }
 
 const archiveStateUpdateBatch = 500

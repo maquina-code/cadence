@@ -353,6 +353,8 @@ func (p *Provider) Set(s *xorm.Session, image *background.Image, project *models
 	// Set the file in the project
 	project.BackgroundFileID = file.ID
 	project.BackgroundInformation = unsplashPhoto
+	// SetProjectBackground clears a background colour in the db; keep the struct in line.
+	project.BackgroundColor = ""
 
 	// Set it as the project background
 	return models.SetProjectBackground(s, project.ID, file, photo.BlurHash)

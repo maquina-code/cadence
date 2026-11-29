@@ -474,7 +474,24 @@
       "retry": "Tentar novamente",
       "setBackground": "Definir como plano de fundo do projeto",
       "setBackgroundBy": "Definir foto de {author} como plano de fundo do projeto",
-      "noPermission": "Você precisa de acesso de escrita a este projeto para alterar o plano de fundo."
+      "noPermission": "Você precisa de acesso de escrita a este projeto para alterar o plano de fundo.",
+      "colors": "Cores",
+      "photos": "Fotos",
+      "setColor": "Usar {color} como plano de fundo do projeto",
+      "customColor": "Cor personalizada",
+      "colorNames": {
+        "blue": "Azul",
+        "sky": "Céu",
+        "teal": "Verde-azulado",
+        "green": "Verde",
+        "lime": "Lima",
+        "yellow": "Amarelo",
+        "orange": "Laranja",
+        "red": "Vermelho",
+        "pink": "Rosa",
+        "purple": "Roxo",
+        "slate": "Ardósia"
+      }
     },
     "delete": {
       "title": "Excluir \"{project}\"",
@@ -966,7 +983,8 @@
     "toggleChildProjects": "Alternar subprojetos",
     "main": "Navegação principal",
     "search": "Buscar",
-    "savedFilters": "Filtros salvos"
+    "savedFilters": "Filtros salvos",
+    "colorScheme": "Tema: {scheme}"
   },
   "misc": {
     "loading": "Carregando…",

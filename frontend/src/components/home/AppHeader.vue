@@ -1,6 +1,6 @@
 <template>
 	<header
-		:class="{ 'has-background': background, 'menu-active': menuActive, 'is-resizing': isResizing }"
+		:class="{ 'has-background': hasBackground, 'menu-active': menuActive, 'is-resizing': isResizing }"
 		:style="{'--sidebar-width': sidebarWidthStyle}"
 		aria-label="main navigation"
 		class="navbar d-print-none"
@@ -68,6 +68,7 @@
 		<div class="navbar-end">
 			<TimerBadge />
 			<OpenQuickActions />
+			<ColorSchemeSwitcher />
 			<Notifications />
 			<Dropdown>
 				<template #trigger="{ toggleOpen, open }">
@@ -159,6 +160,7 @@ import MenuButton from '@/components/home/MenuButton.vue'
 import OpenQuickActions from '@/components/misc/OpenQuickActions.vue'
 import UserAvatar from '@/components/misc/UserAvatar.vue'
 import ColorBubble from '@/components/misc/ColorBubble.vue'
+import ColorSchemeSwitcher from '@/components/home/ColorSchemeSwitcher.vue'
 
 import { getProjectTitle } from '@/helpers/getProjectTitle'
 import { isEditorContentEmpty } from '@/helpers/editorContentEmpty'
@@ -172,7 +174,7 @@ import {useSidebarResize} from '@/composables/useSidebarResize'
 
 const baseStore = useBaseStore()
 const {currentProject} = useCurrentProject()
-const background = computed(() => baseStore.background)
+const hasBackground = computed(() => baseStore.hasBackground)
 const canWriteCurrentProject = computed(() =>
 	currentProject.value?.max_permission !== null &&
 	currentProject.value?.max_permission !== undefined &&

@@ -3,17 +3,19 @@
 		class="project-card"
 		:class="{
 			'has-light-text': Boolean(background),
-			'has-background': Boolean(blurHashUrl || background)
+			'has-background': Boolean(blurHashUrl || background || backgroundGradient),
+			'has-color-background': Boolean(backgroundGradient),
 		}"
 		:style="{
 			'border-inline-start': project.hex_color ? `0.25rem solid ${project.hex_color}` : undefined,
 			'background-image': blurHashUrl ? `url(${blurHashUrl})` : undefined,
+			'--project-card-text': backgroundTextColor || undefined,
 		}"
 	>
 		<div
 			class="project-background background-fade-in"
-			:class="{'is-visible': background}"
-			:style="{'background-image': background ? `url(${background})` : undefined}"
+			:class="{'is-visible': background || backgroundGradient}"
+			:style="{'background-image': background ? `url(${background})` : backgroundGradient || undefined}"
 		/>
 		<span
 			v-if="project.is_archived"
@@ -76,7 +78,7 @@ const props = defineProps<{
 	project: ProjectResponse,
 }>()
 
-const {background, blurHashUrl} = useProjectBackground(() => props.project)
+const {background, blurHashUrl, backgroundGradient, backgroundTextColor} = useProjectBackground(() => props.project)
 
 const favoriteMutation = usePatchProjectFavoriteMutation()
 
@@ -183,6 +185,21 @@ const textOnlyDescription = computed(() => htmlToPreviewText(props.project.descr
 		1px 1px 5px var(--grey-700),
 		-1px -1px 5px var(--grey-700);
 	color: var(--white);
+}
+
+// A flat colour needs no halo; the text colour is picked against it instead.
+.has-color-background {
+	border-color: transparent;
+
+	.project-title {
+		text-shadow: none;
+		color: var(--project-card-text);
+	}
+
+	.favorite:not(.is-favorite),
+	.settings-dropdown {
+		color: var(--project-card-text);
+	}
 }
 
 .project-actions {

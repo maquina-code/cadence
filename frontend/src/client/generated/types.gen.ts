@@ -308,6 +308,17 @@ export type AuthorizeResponse = {
     state?: string;
 };
 
+export type BackgroundColorInputBody = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * The background colour as 6 hex digits, with or without a leading #.
+     */
+    color: string;
+};
+
 export type BotUser = {
     /**
      * A URL to the JSON Schema for this object.
@@ -1728,6 +1739,10 @@ export type Project = {
      */
     readonly background_blur_hash?: string;
     /**
+     * The colour of a solid-colour project background, as 6 lowercase hex digits without the leading #. Empty unless the project has a colour background; set it with PUT /projects/{project}/backgrounds/color. A project has either a background image (see background_information) or a background colour, never both.
+     */
+    readonly background_color?: string;
+    /**
      * Extra information about the background (e.g. attribution). When not null, the background is available at /projects/{projectID}/background.
      */
     readonly background_information?: unknown;
@@ -1984,6 +1999,10 @@ export type ProjectReadBody = {
      * A small BlurHash preview of the project background, shown until the real background loads. See https://blurha.sh/.
      */
     readonly background_blur_hash?: string;
+    /**
+     * The colour of a solid-colour project background, as 6 lowercase hex digits without the leading #. Empty unless the project has a colour background; set it with PUT /projects/{project}/backgrounds/color. A project has either a background image (see background_information) or a background colour, never both.
+     */
+    readonly background_color?: string;
     /**
      * Extra information about the background (e.g. attribution). When not null, the background is available at /projects/{projectID}/background.
      */
@@ -3468,6 +3487,10 @@ export type TrashedProject = {
      */
     readonly background_blur_hash?: string;
     /**
+     * The colour of a solid-colour project background, as 6 lowercase hex digits without the leading #. Empty unless the project has a colour background; set it with PUT /projects/{project}/backgrounds/color. A project has either a background image (see background_information) or a background colour, never both.
+     */
+    readonly background_color?: string;
+    /**
      * Extra information about the background (e.g. attribution). When not null, the background is available at /projects/{projectID}/background.
      */
     readonly background_information?: unknown;
@@ -4176,7 +4199,7 @@ export type VikunjaInfos = {
      */
     email_reminders_enabled?: boolean;
     /**
-     * The project-background providers enabled on this instance (e.g. upload, unsplash).
+     * The project-background providers enabled on this instance: color, upload and unsplash. color (solid colours) is listed whenever backgrounds are enabled at all.
      */
     enabled_background_providers?: Array<string> | null;
     /**
@@ -4418,6 +4441,13 @@ export type AuthorizeResponseWritable = {
     code?: string;
     redirect_uri?: string;
     state?: string;
+};
+
+export type BackgroundColorInputBodyWritable = {
+    /**
+     * The background colour as 6 hex digits, with or without a leading #.
+     */
+    color: string;
 };
 
 export type BotUserWritable = {
@@ -6074,7 +6104,7 @@ export type VikunjaInfosWritable = {
      */
     email_reminders_enabled?: boolean;
     /**
-     * The project-background providers enabled on this instance (e.g. upload, unsplash).
+     * The project-background providers enabled on this instance: color, upload and unsplash. color (solid colours) is listed whenever backgrounds are enabled at all.
      */
     enabled_background_providers?: Array<string> | null;
     /**
@@ -8804,6 +8834,36 @@ export type ProjectsBackgroundGetResponses = {
 };
 
 export type ProjectsBackgroundGetResponse = ProjectsBackgroundGetResponses[keyof ProjectsBackgroundGetResponses];
+
+export type ProjectsBackgroundColorSetData = {
+    body: BackgroundColorInputBodyWritable;
+    path: {
+        /**
+         * The id of the project to set the background on.
+         */
+        project: number;
+    };
+    query?: never;
+    url: '/projects/{project}/backgrounds/color';
+};
+
+export type ProjectsBackgroundColorSetErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type ProjectsBackgroundColorSetError = ProjectsBackgroundColorSetErrors[keyof ProjectsBackgroundColorSetErrors];
+
+export type ProjectsBackgroundColorSetResponses = {
+    /**
+     * OK
+     */
+    200: Project;
+};
+
+export type ProjectsBackgroundColorSetResponse = ProjectsBackgroundColorSetResponses[keyof ProjectsBackgroundColorSetResponses];
 
 export type ProjectsBackgroundUnsplashSetData = {
     body: ImageWritable;
