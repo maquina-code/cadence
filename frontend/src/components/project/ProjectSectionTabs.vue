@@ -2,7 +2,7 @@
 	<nav
 		v-if="!authStore.authLinkShare"
 		class="project-sections d-print-none"
-		:class="{'has-background': baseStore.background !== ''}"
+		:class="{'has-background': baseStore.hasBackground}"
 		:aria-label="$t('project.sections.label')"
 	>
 		<BaseButton

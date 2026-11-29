@@ -3,6 +3,7 @@ import {infiniteQueryOptions, keepPreviousData, queryOptions, useMutation} from 
 import {
 	backgroundsUnsplashSearch,
 	backgroundsUnsplashThumb,
+	projectsBackgroundColorSet,
 	projectsBackgroundDelete,
 	projectsBackgroundGet,
 	projectsBackgroundUnsplashSet,
@@ -73,13 +74,14 @@ export function unsplashBackgroundThumbnailQuery(imageId: string) {
 	})
 }
 
-type BackgroundFields = Required<Pick<Project, 'background_information' | 'background_blur_hash'>>
+type BackgroundFields = Required<Pick<Project, 'background_information' | 'background_blur_hash' | 'background_color'>>
 type ShouldNotify = (projectId: number) => boolean
 
 function backgroundFromResponse(project: Project): BackgroundFields {
 	return {
 		background_information: project.background_information ?? null,
 		background_blur_hash: project.background_blur_hash ?? '',
+		background_color: project.background_color ?? '',
 	}
 }
 
@@ -131,6 +133,17 @@ export function uploadProjectBackgroundMutationOptions(shouldNotify: ShouldNotif
 	)
 }
 
+export function setColorProjectBackgroundMutationOptions(shouldNotify: ShouldNotify = () => true) {
+	return backgroundMutationOptions(
+		async ({projectId, color}: {projectId: number; color: string}) => (await projectsBackgroundColorSet({
+			path: {project: projectId},
+			body: {color},
+		})).data,
+		shouldNotify,
+		() => i18n.global.t('project.background.success'),
+	)
+}
+
 export function deleteProjectBackgroundMutationOptions(shouldNotify: ShouldNotify = () => true) {
 	return backgroundMutationOptions(
 		async ({projectId}: {projectId: number}) => (await projectsBackgroundDelete({path: {project: projectId}})).data,
@@ -145,6 +158,10 @@ export function useSetUnsplashProjectBackgroundMutation(shouldNotify?: ShouldNot
 
 export function useUploadProjectBackgroundMutation(shouldNotify?: ShouldNotify) {
 	return useMutation(uploadProjectBackgroundMutationOptions(shouldNotify))
+}
+
+export function useSetColorProjectBackgroundMutation(shouldNotify?: ShouldNotify) {
+	return useMutation(setColorProjectBackgroundMutationOptions(shouldNotify))
 }
 
 export function useDeleteProjectBackgroundMutation(shouldNotify?: ShouldNotify) {

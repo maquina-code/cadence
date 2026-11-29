@@ -81,6 +81,15 @@ func RegisterBackgroundRoutes(api huma.API) {
 		},
 	}, backgroundGet)
 
+	Register(api, huma.Operation{
+		OperationID: "projects-background-color-set",
+		Summary:     "Set a solid colour as project background",
+		Description: "Makes a solid colour the project's background. It replaces a background image, whose file is deleted: a project has one background or the other. The colour is stored as 6 lowercase hex digits in background_color, and background_information becomes null. Requires write access to the project. Returns the updated project.",
+		Method:      http.MethodPut,
+		Path:        "/projects/{project}/backgrounds/color",
+		Tags:        tags,
+	}, backgroundColorSet)
+
 	if config.BackgroundsUploadEnabled.GetBool() {
 		Register(api, withUploadLimits(huma.Operation{
 			OperationID: "projects-background-upload",
@@ -221,6 +230,45 @@ func backgroundUnsplashSet(ctx context.Context, in *struct {
 	if err := s.Commit(); err != nil {
 		return nil, translateDomainError(err)
 	}
+
+	return &singleBody[models.Project]{Body: project}, nil
+}
+
+type backgroundColorInput struct {
+	ProjectID int64 `path:"project" doc:"The id of the project to set the background on."`
+	Body      struct {
+		Color string `json:"color" required:"true" pattern:"^#?[0-9a-fA-F]{6}$" example:"0c66e4" doc:"The background colour as 6 hex digits, with or without a leading #."`
+	}
+}
+
+func backgroundColorSet(ctx context.Context, in *backgroundColorInput) (*singleBody[models.Project], error) {
+	a, err := authFromCtx(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	s := db.NewSession()
+	defer s.Close()
+	// Replacing an image deletes its file once the transaction commits.
+	defer events.CleanupPending(s)
+
+	project, err := writableProjectForBackground(s, a, in.ProjectID)
+	if err != nil {
+		_ = s.Rollback()
+		return nil, err
+	}
+	if err := project.SetBackgroundColor(s, in.Body.Color); err != nil {
+		_ = s.Rollback()
+		return nil, translateDomainError(err)
+	}
+	if err := project.ReadOne(s, a); err != nil {
+		_ = s.Rollback()
+		return nil, translateDomainError(err)
+	}
+	if err := s.Commit(); err != nil {
+		return nil, translateDomainError(err)
+	}
+	events.DispatchPending(ctx, s)
 
 	return &singleBody[models.Project]{Body: project}, nil
 }

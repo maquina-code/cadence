@@ -44,7 +44,7 @@ type VikunjaInfos struct {
 	MaxItemsPerPage            int       `json:"max_items_per_page" doc:"The maximum number of items a paginated endpoint returns per page."`
 	AvailableMigrators         []string  `json:"available_migrators" doc:"The migrators enabled on this instance."`
 	TaskAttachmentsEnabled     bool      `json:"task_attachments_enabled" doc:"Whether task attachments are enabled."`
-	EnabledBackgroundProviders []string  `json:"enabled_background_providers" doc:"The project-background providers enabled on this instance (e.g. upload, unsplash)."`
+	EnabledBackgroundProviders []string  `json:"enabled_background_providers" doc:"The project-background providers enabled on this instance: color, upload and unsplash. color (solid colours) is listed whenever backgrounds are enabled at all."`
 	TotpEnabled                bool      `json:"totp_enabled" doc:"Whether TOTP two-factor authentication is enabled."`
 	Legal                      LegalInfo `json:"legal" doc:"Links to the instance's legal documents."`
 	CaldavEnabled              bool      `json:"caldav_enabled" doc:"Whether the CalDAV interface is enabled."`
@@ -203,6 +203,8 @@ func BuildInfo() VikunjaInfos {
 	}
 
 	if config.BackgroundsEnabled.GetBool() {
+		// Solid colours need nothing beyond backgrounds being enabled.
+		info.EnabledBackgroundProviders = append(info.EnabledBackgroundProviders, "color")
 		if config.BackgroundsUploadEnabled.GetBool() {
 			info.EnabledBackgroundProviders = append(info.EnabledBackgroundProviders, "upload")
 		}

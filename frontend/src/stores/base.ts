@@ -41,9 +41,15 @@ export const useBaseStore = defineStore('base', () => {
 		enabled: currentProjectId.value > 0,
 	})), queryClient)
 	const currentProject = computed(() => currentProjectQuery.data.value ?? null)
-	const {background: backgroundUrl, blurHashUrl} = useProjectBackground(currentProject)
+	const {
+		background: backgroundUrl,
+		blurHashUrl,
+		backgroundGradient,
+	} = useProjectBackground(currentProject)
 	const background = computed(() => backgroundUrl.value ?? '')
 	const blurHash = computed(() => blurHashUrl.value ?? '')
+	// An image (or its blur hash while it loads) or a colour: either makes the page sit on a background.
+	const hasBackground = computed(() => background.value !== '' || blurHash.value !== '' || backgroundGradient.value !== '')
 
 	const hasTasks = ref(false)
 	const keyboardShortcutsActive = ref(false)
@@ -157,6 +163,8 @@ export const useBaseStore = defineStore('base', () => {
 		currentProjectViewId: readonly(currentProjectViewId),
 		background: readonly(background),
 		blurHash: readonly(blurHash),
+		backgroundGradient: readonly(backgroundGradient),
+		hasBackground: readonly(hasBackground),
 		hasTasks: readonly(hasTasks),
 		keyboardShortcutsActive: readonly(keyboardShortcutsActive),
 		quickActionsActive: readonly(quickActionsActive),

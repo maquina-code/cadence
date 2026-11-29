@@ -88,6 +88,9 @@ func TestHumaBackgroundDisabledByConfig(t *testing.T) {
 
 	rec := humaRequest(t, e, http.MethodDelete, "/api/v2/projects/35/background", "", humaTokenFor(t, &testuser6), "")
 	assert.Equal(t, http.StatusNotFound, rec.Code, "route must be absent when backgrounds are disabled; body: %s", rec.Body.String())
+
+	rec = humaRequest(t, e, http.MethodPut, "/api/v2/projects/35/backgrounds/color", `{"color":"0c66e4"}`, humaTokenFor(t, &testuser6), "")
+	assert.Equal(t, http.StatusNotFound, rec.Code, "colour route must be absent when backgrounds are disabled; body: %s", rec.Body.String())
 }
 
 // TestHumaUnsplashBackground covers the Unsplash routes' auth and permission

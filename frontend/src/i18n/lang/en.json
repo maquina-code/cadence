@@ -474,7 +474,24 @@
       "retry": "Try again",
       "setBackground": "Set as project background",
       "setBackgroundBy": "Set photo by {author} as project background",
-      "noPermission": "You need write access to this project to change its background."
+      "noPermission": "You need write access to this project to change its background.",
+      "colors": "Colors",
+      "photos": "Photos",
+      "setColor": "Use {color} as the project background",
+      "customColor": "Custom color",
+      "colorNames": {
+        "blue": "Blue",
+        "sky": "Sky",
+        "teal": "Teal",
+        "green": "Green",
+        "lime": "Lime",
+        "yellow": "Yellow",
+        "orange": "Orange",
+        "red": "Red",
+        "pink": "Pink",
+        "purple": "Purple",
+        "slate": "Slate"
+      }
     },
     "delete": {
       "title": "Delete \"{project}\"",
@@ -966,7 +983,8 @@
     "toggleChildProjects": "Toggle sub-projects",
     "main": "Main navigation",
     "search": "Search",
-    "savedFilters": "Saved filters"
+    "savedFilters": "Saved filters",
+    "colorScheme": "Color scheme: {scheme}"
   },
   "misc": {
     "loading": "Loading…",

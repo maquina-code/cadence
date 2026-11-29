@@ -90,4 +90,42 @@ describe('useProjectBackground', () => {
 
 		expect(mounted.state.value.background.value).toBe('blob:1')
 	})
+
+	it('draws a colour background as a gradient without loading an image', () => {
+		getBlobFromBlurHash.mockResolvedValue(null)
+		const currentProject = ref<ProjectResponse | null>(project({
+			background_information: null,
+			background_blur_hash: '',
+			background_color: '0C66E4',
+		}))
+		const mounted = mountBackground(currentProject)
+		wrappers.push(mounted.wrapper)
+
+		expect(mounted.state.value.background.value).toBeUndefined()
+		expect(mounted.state.value.backgroundColor.value).toBe('0c66e4')
+		expect(mounted.state.value.backgroundGradient.value).toMatch(/^radial-gradient\(.*linear-gradient\(135deg, /)
+		expect(mounted.state.value.backgroundTextColor.value).toBe('#fff')
+		const queryOptions = useQuery.mock.calls[0][0] as Ref<{enabled: boolean}>
+		expect(queryOptions.value.enabled).toBe(false)
+	})
+
+	it('prefers the image when a project somehow has both', () => {
+		getBlobFromBlurHash.mockResolvedValue(null)
+		const mounted = mountBackground(ref(project({background_color: '0c66e4'})))
+		wrappers.push(mounted.wrapper)
+
+		expect(mounted.state.value.backgroundColor.value).toBe('')
+		expect(mounted.state.value.backgroundGradient.value).toBe('')
+	})
+
+	it('ignores a colour that is not six hex digits', () => {
+		getBlobFromBlurHash.mockResolvedValue(null)
+		const mounted = mountBackground(ref(project({
+			background_information: null,
+			background_color: 'red); background: url(https://example.com/',
+		})))
+		wrappers.push(mounted.wrapper)
+
+		expect(mounted.state.value.backgroundGradient.value).toBe('')
+	})
 })

@@ -1,10 +1,10 @@
 <template>
 	<div
 		:class="{
-			'has-background': background,
+			'has-background': background || backgroundGradient,
 			'link-share-is-fullwidth': isFullWidth,
 		}"
-		:style="{'background-image': `url(${background})`}"
+		:style="{'background-image': background ? `url(${background})` : backgroundGradient || undefined}"
 		class="link-share-container"
 	>
 		<div class="link-share-view">
@@ -77,6 +77,7 @@ const route = useRoute()
 
 const {currentProject} = useCurrentProject()
 const background = computed(() => baseStore.background)
+const backgroundGradient = computed(() => baseStore.backgroundGradient)
 const logoVisible = computed(() => baseStore.logoVisible)
 const projectLoadError = ref(false)
 

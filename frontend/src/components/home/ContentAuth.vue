@@ -10,14 +10,14 @@
 		</BaseButton>
 		<div
 			class="app-container"
-			:class="{'has-background': background || blurHash}"
+			:class="{'has-background': baseStore.hasBackground}"
 			:style="{'background-image': blurHash && `url(${blurHash})`}"
 		>
 			<div
-				:class="{'is-visible': background}"
+				:class="{'is-visible': background || backgroundGradient}"
 				class="app-container-background background-fade-in d-print-none"
 				:style="{
-					'background-image': background && `url(${background})`,
+					'background-image': background ? `url(${background})` : backgroundGradient || undefined,
 					'filter': backgroundBrightness ? `brightness(${backgroundBrightness}%)` : undefined
 				}"
 			/>
@@ -106,6 +106,7 @@ const {routeWithModal, currentModal, closeModal} = useRouteWithModal()
 const baseStore = useBaseStore()
 const background = computed(() => baseStore.background)
 const blurHash = computed(() => baseStore.blurHash)
+const backgroundGradient = computed(() => baseStore.backgroundGradient)
 const menuActive = computed(() => baseStore.menuActive)
 
 function showKeyboardShortcuts() {
